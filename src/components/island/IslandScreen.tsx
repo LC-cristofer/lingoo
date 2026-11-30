@@ -102,6 +102,10 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
   const areas = useMemo(() => getAreaUnits(), []);
   const unit = areas?.farol ?? null;
   const lines = useMemo(() => getLines(), []);
+  // Warm the cache with the opening's recordings so they are ready when the stage timeline plays them.
+  useEffect(() => {
+    narrator.preload?.([lines.ninoHello, lines.ninoExplore, lines.start]);
+  }, [lines]);
   const unitTitle = useMemo(() => getPath().find((u) => u.unitId === UNIT_ID)?.title ?? "", []);
   const profile = useOptionalProfile()?.profile ?? defaultProfile();
   const p = progressReady ? progress : EMPTY;

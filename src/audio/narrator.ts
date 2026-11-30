@@ -14,6 +14,8 @@ export interface Narrator {
    * With `ifIdle`, it is dropped instead when another narration is still going (it never interrupts one).
    */
   playNarration(narration: Narration, options?: { ifIdle?: boolean }): Promise<void>;
+  /** Warms the browser cache with each segment's recording (fire-and-forget; works before unlock). */
+  preload(narrations: Narration[]): void;
   /** Fire-and-forget sound effect on top of the voice; a no-op before unlock. */
   playSfx(name: SfxName): void;
   /** Silences the voice and any sound effect that is still playing. */
@@ -26,39 +28,28 @@ export interface Narrator {
 }
 
 export interface NarratorDeps {
-  speech?: SpeechSynthesis | null;
   createAudio?: (src: string) => HTMLAudioElement;
-  /** Speech only: after this, the narration resolves (the UI moves on) but the speech is not cut off. */
-  timeoutMs?: number;
 }
 
-function defaultSpeech(): SpeechSynthesis | null {
-  return typeof window !== "undefined" ? (window.speechSynthesis ?? null) : null;
-}
-
-/** An exact voice for the language first, then any voice with the same language prefix. */
-function pickVoice(speech: SpeechSynthesis, wanted: string): SpeechSynthesisVoice | undefined {
-  const voices = speech.getVoices?.() ?? [];
-  const norm = (l: string) => l.replace("_", "-").toLowerCase();
-  const exact = norm(wanted);
-  const prefix = exact.split("-")[0];
-  return (
-    voices.find((v) => norm(v.lang) === exact) ??
-    voices.find((v) => norm(v.lang).split("-")[0] === prefix)
-  );
-}
+/** A tiny silent WAV (one 8 kHz sample): it blesses the voice element for iOS inside the first gesture. */
+const SILENT_SRC =
+  "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACA";
 
 /** Fallback past a src file's own duration, once its metadata is known. */
 const AUDIO_MARGIN_MS = 2_000;
 /** Fallback for a src file whose duration is unknown. */
 const AUDIO_CAP_MS = 120_000;
-/** A narration segment whose audio shows no sign of life by now is treated as failed. */
-const AUDIO_LOAD_TIMEOUT_MS = 3_000;
+/** A narration segment whose audio shows no sign of life by now is skipped, silently. */
+const AUDIO_LOAD_TIMEOUT_MS = 8_000;
+/** A failed play() is retried once after this, or sooner when the file becomes playable. */
+const RETRY_DELAY_MS = 500;
 
 export function createNarrator(deps: NarratorDeps = {}): Narrator {
   const createAudio = deps.createAudio ?? ((src: string) => new Audio(src));
   let unlocked = false;
   let stopCurrent: (() => void) | null = null;
+  /** The one voice element, blessed inside the first gesture and reused by every narration segment. */
+  let voice: HTMLAudioElement | null = null;
 
   const listeners = new Set<(speaking: boolean) => void>();
   let lastSpeaking = false;
@@ -77,7 +68,7 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
     }
   }
 
-  const getSpeech = () => (deps.speech !== undefined ? deps.speech : defaultSpeech());
+  const preloaded = new Set<string>();
 
   /** Sound effects still sounding, so stop() can cut them. */
   const sfxPlaying = new Set<HTMLAudioElement>();
@@ -103,134 +94,109 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
     sfxPlaying.clear();
   }
 
-  interface Item {
-    text: string;
-    src?: string;
-    lang: string;
-    /** On audio failure, speak the text instead (narration segments). */
-    speechFallback: boolean;
-  }
-  /** How a running item registers its halt: a narration registers its halt in its own slot. */
+  /** How a running segment registers its halt: a narration registers its halt in its own slot. */
   interface Slot {
     arm(halt: () => void): void;
     disarm(halt: () => void): void;
     armed(halt: () => void): boolean;
   }
 
-  function run(item: Item, slot: Slot): Promise<void> {
+  function detach(audio: HTMLAudioElement) {
+    audio.onended = null;
+    audio.onerror = null;
+    audio.onloadedmetadata = null;
+    audio.onplaying = null;
+    audio.oncanplay = null;
+  }
+
+  /** Plays one recorded segment on the shared voice element. It never speaks: on failure it ends silently. */
+  function run(src: string, slot: Slot): Promise<void> {
     return new Promise<void>((resolve) => {
-      let cleanup: () => void = () => {};
+      const audio = voice;
+      if (!audio) return resolve();
       let released = false;
       let timer: ReturnType<typeof setTimeout> | undefined;
       let loadTimer: ReturnType<typeof setTimeout> | undefined;
-      // Unblocks whoever awaits. On the safety timeout the output keeps going:
+      let retryTimer: ReturnType<typeof setTimeout> | undefined;
+      // Unblocks whoever awaits. On the safety timeout the audio keeps going:
       // the halt stays armed, so a later stop() or narration still silences it.
       const release = () => {
         clearTimeout(timer);
         clearTimeout(loadTimer);
+        clearTimeout(retryTimer);
         if (released) return;
         released = true;
         resolve();
       };
-      // The output is over: ended, failed or never started.
+      // The segment is over: ended, failed or never started.
       const finish = () => {
+        detach(audio);
         slot.disarm(halt);
         release();
       };
-      // Interrupted by stop() or a newer narration: silence the output, then finish.
+      // Interrupted by stop() or a newer narration: silence the voice, then finish.
       const halt = () => {
         try {
-          cleanup();
+          audio.pause();
         } catch {
           // ignore
         }
         finish();
       };
-      const safety = (ms: number) => {
-        clearTimeout(timer);
-        timer = setTimeout(release, ms);
-      };
       slot.arm(halt);
 
-      const startSpeech = () => {
-        const speech = getSpeech();
-        if (!speech || typeof SpeechSynthesisUtterance === "undefined") {
-          finish();
-          return;
-        }
-        const words = item.text.trim().split(/\s+/).filter(Boolean).length;
-        safety(deps.timeoutMs ?? Math.max(4000, 400 * words));
-        const utterance = new SpeechSynthesisUtterance(item.text);
-        utterance.lang = item.lang;
-        utterance.rate = 0.85;
-        const voice = pickVoice(speech, item.lang);
-        if (voice) utterance.voice = voice;
-        utterance.onend = finish;
-        utterance.onerror = finish;
-        // Chrome and Safari drop an utterance spoken right after cancel(): speak in a later task,
-        // and only if this run is still the current one.
-        const deferred = setTimeout(() => {
-          if (!slot.armed(halt)) return;
-          try {
-            speech.speak(utterance);
-          } catch {
-            finish();
-          }
-        }, 0);
-        cleanup = () => {
-          clearTimeout(deferred);
-          if (speech.speaking || speech.pending) speech.cancel();
-        };
-      };
-
       try {
-        if (item.src) {
-          const audio = createAudio(item.src);
-          let failed = false;
-          const failure = () => {
-            // A failed load fires error AND rejects play(): only the first one counts.
-            if (failed) return;
-            if (released || !slot.armed(halt)) return finish();
-            failed = true;
-            clearTimeout(loadTimer);
-            if (!item.speechFallback) return finish();
-            try {
-              audio.pause();
-            } catch {
-              // ignore
-            }
-            audio.onended = null;
-            audio.onerror = null;
-            audio.onloadedmetadata = null;
-            audio.onplaying = null;
-            try {
-              startSpeech();
-            } catch {
-              finish();
-            }
-          };
-          cleanup = () => audio.pause();
-          audio.onended = finish;
-          audio.onerror = failure;
-          // A song file can be long: wait for its real length, never the word-based guess.
-          const alive = () => clearTimeout(loadTimer);
-          audio.onplaying = alive;
-          audio.onloadedmetadata = () => {
-            alive();
-            if (!released && Number.isFinite(audio.duration) && audio.duration > 0) {
-              safety(audio.duration * 1000 + AUDIO_MARGIN_MS);
-            }
-          };
-          safety(AUDIO_CAP_MS);
-          if (item.speechFallback) loadTimer = setTimeout(failure, AUDIO_LOAD_TIMEOUT_MS);
+        let retried = false;
+        let retryPending = false;
+        const tryPlay = () => {
           try {
             Promise.resolve(audio.play()).catch(failure);
           } catch {
             failure();
           }
-          return;
-        }
-        startSpeech();
+        };
+        const failure = () => {
+          // A failed load fires error AND rejects play(): the first one schedules the single retry.
+          if (retryPending) return;
+          if (released || !slot.armed(halt)) return finish();
+          if (retried) return finish(); // the retry failed too: stay silent, move on
+          retryPending = true;
+          const retry = () => {
+            if (!retryPending) return;
+            retryPending = false;
+            retried = true;
+            clearTimeout(retryTimer);
+            audio.oncanplay = null;
+            if (released || !slot.armed(halt)) return finish();
+            tryPlay();
+          };
+          audio.oncanplay = retry;
+          retryTimer = setTimeout(retry, RETRY_DELAY_MS);
+        };
+        const alive = () => clearTimeout(loadTimer);
+        audio.onended = finish;
+        audio.onerror = failure;
+        audio.onplaying = alive;
+        // A song file can be long: wait for its real length, never a word-based guess.
+        audio.onloadedmetadata = () => {
+          alive();
+          if (!released && Number.isFinite(audio.duration) && audio.duration > 0) {
+            clearTimeout(timer);
+            timer = setTimeout(release, audio.duration * 1000 + AUDIO_MARGIN_MS);
+          }
+        };
+        timer = setTimeout(release, AUDIO_CAP_MS);
+        // No sign of life in time: give up silently so the flow moves on (and Nino's mouth stops).
+        loadTimer = setTimeout(() => {
+          try {
+            audio.pause();
+          } catch {
+            // ignore
+          }
+          finish();
+        }, AUDIO_LOAD_TIMEOUT_MS);
+        audio.src = src;
+        tryPlay();
       } catch {
         finish();
       }
@@ -270,7 +236,7 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
         // A segment that hit its safety timeout may still be sounding: silence it first.
         const lingering = inner as (() => void) | null;
         if (lingering) lingering();
-        await run({ text: seg.text, src: audioSrc(seg), lang: seg.lang, speechFallback: true }, slot);
+        await run(audioSrc(seg), slot);
       }
     } finally {
       if (stopCurrent === halt && !inner) stopCurrent = null;
@@ -296,16 +262,30 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
     unlock() {
       if (unlocked) return;
       unlocked = true;
-      // iOS Safari only lets speechSynthesis start inside a user gesture: speak a silent,
-      // empty utterance now, so later narration (after navigation or a timer) is allowed.
+      // iOS only lets a media element play outside a gesture once it has played inside one:
+      // bless the single voice element now with a silent clip, then pause it.
       try {
-        const speech = getSpeech();
-        if (!speech || typeof SpeechSynthesisUtterance === "undefined") return;
-        const primer = new SpeechSynthesisUtterance("");
-        primer.volume = 0;
-        speech.speak(primer);
+        const el = createAudio(SILENT_SRC);
+        voice = el;
+        Promise.resolve(el.play()).catch(() => {});
+        el.pause();
       } catch {
-        // priming is best-effort
+        // blessing is best-effort
+      }
+    },
+    preload(narrations) {
+      if (typeof fetch === "undefined") return;
+      for (const narration of narrations) {
+        for (const seg of narration as Segment[]) {
+          const src = audioSrc(seg);
+          if (preloaded.has(src)) continue;
+          preloaded.add(src);
+          try {
+            Promise.resolve(fetch(src)).catch(() => {});
+          } catch {
+            // warming the cache is best-effort
+          }
+        }
       }
     },
     playNarration,
