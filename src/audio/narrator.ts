@@ -31,9 +31,9 @@ export interface NarratorDeps {
   createAudio?: (src: string) => HTMLAudioElement;
 }
 
-/** A tiny silent WAV (one 8 kHz sample): it blesses the voice element for iOS inside the first gesture. */
+/** A tiny silent WAV (two 8 kHz samples): it blesses the voice element for iOS inside the first gesture. */
 const SILENT_SRC =
-  "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACA";
+  "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
 
 /** Fallback past a src file's own duration, once its metadata is known. */
 const AUDIO_MARGIN_MS = 2_000;
@@ -50,6 +50,7 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
   let stopCurrent: (() => void) | null = null;
   /** The one voice element, blessed inside the first gesture and reused by every narration segment. */
   let voice: HTMLAudioElement | null = null;
+  let blessed = false;
 
   const listeners = new Set<(speaking: boolean) => void>();
   let lastSpeaking = false;
@@ -115,6 +116,7 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
       const audio = voice;
       if (!audio) return resolve();
       let released = false;
+      let done = false;
       let timer: ReturnType<typeof setTimeout> | undefined;
       let loadTimer: ReturnType<typeof setTimeout> | undefined;
       let retryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -130,12 +132,16 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
       };
       // The segment is over: ended, failed or never started.
       const finish = () => {
-        detach(audio);
+        if (done) return;
+        done = true;
+        // Only clear handlers this segment still owns: the shared element may already serve the next one.
+        if (audio.onended === finish) detach(audio);
         slot.disarm(halt);
         release();
       };
       // Interrupted by stop() or a newer narration: silence the voice, then finish.
       const halt = () => {
+        if (done) return;
         try {
           audio.pause();
         } catch {
@@ -156,13 +162,14 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
           }
         };
         const failure = () => {
+          if (done) return; // a finished or superseded segment must never touch the shared element
           // A failed load fires error AND rejects play(): the first one schedules the single retry.
           if (retryPending) return;
           if (released || !slot.armed(halt)) return finish();
           if (retried) return finish(); // the retry failed too: stay silent, move on
           retryPending = true;
           const retry = () => {
-            if (!retryPending) return;
+            if (done || !retryPending) return;
             retryPending = false;
             retried = true;
             clearTimeout(retryTimer);
@@ -179,6 +186,7 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
         audio.onplaying = alive;
         // A song file can be long: wait for its real length, never a word-based guess.
         audio.onloadedmetadata = () => {
+          if (done) return;
           alive();
           if (!released && Number.isFinite(audio.duration) && audio.duration > 0) {
             clearTimeout(timer);
@@ -188,6 +196,7 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
         timer = setTimeout(release, AUDIO_CAP_MS);
         // No sign of life in time: give up silently so the flow moves on (and Nino's mouth stops).
         loadTimer = setTimeout(() => {
+          if (done) return;
           try {
             audio.pause();
           } catch {
@@ -260,17 +269,22 @@ export function createNarrator(deps: NarratorDeps = {}): Narrator {
 
   return {
     unlock() {
-      if (unlocked) return;
+      if (unlocked && blessed) return;
       unlocked = true;
       // iOS only lets a media element play outside a gesture once it has played inside one:
-      // bless the single voice element now with a silent clip, then pause it.
+      // bless the single voice element now with a silent clip, then pause it. If the blessing
+      // is refused, the next unlock() call (the next gesture) tries again.
       try {
-        const el = createAudio(SILENT_SRC);
+        const el = voice ?? createAudio(SILENT_SRC);
         voice = el;
-        Promise.resolve(el.play()).catch(() => {});
+        if (el.src !== SILENT_SRC && !el.src) el.src = SILENT_SRC;
+        blessed = true;
+        Promise.resolve(el.play()).catch((e: unknown) => {
+          if ((e as { name?: string } | null)?.name === "NotAllowedError") blessed = false;
+        });
         el.pause();
       } catch {
-        // blessing is best-effort
+        blessed = false;
       }
     },
     preload(narrations) {
