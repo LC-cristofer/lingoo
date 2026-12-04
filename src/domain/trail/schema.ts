@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { AREA_LINES, AREAS, type Area, type AreaLineKey } from "@/domain/letras/area";
 
 export const langSchema = z.enum(["pt-BR", "en-US"]);
 const segmentSchema = z.object({
@@ -206,9 +207,13 @@ export const pathSchema = z.array(
     hasContent: z.boolean(),
     /** The island and the area (place on it) the unit belongs to; the stop ids do not carry them. */
     island: z.enum(["descoberta"]).default("descoberta"),
-    area: z.enum(["farol", "letras"]).default("farol"),
+    area: z.enum(AREAS as [Area, ...Area[]]).default("farol"),
   }),
 );
+
+/** The simple places' lines (see AREA_LINES): optional, so a place can open before its lines are recorded. */
+export const AREA_LINE_KEYS = Object.values(AREA_LINES).flatMap((l) => Object.values(l)) as AreaLineKey[];
+const areaLines = Object.fromEntries(AREA_LINE_KEYS.map((k) => [k, narrationSchema.optional()])) as Record<AreaLineKey, z.ZodOptional<typeof narrationSchema>>;
 
 export const linesSchema = z.object({
   praise: z.array(narrationSchema).min(1),
@@ -250,6 +255,7 @@ export const linesSchema = z.object({
   nestSaved: narrationSchema,
   goodnight: narrationSchema,
   pauseSuggest: narrationSchema,
+  ...areaLines,
 });
 
 export type Lang = z.infer<typeof langSchema>;

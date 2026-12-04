@@ -23,6 +23,9 @@
 .nn-special { display: grid; gap: var(--sp-3); padding-top: var(--sp-2); }
 .nn-sub { margin: 0; display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-body); line-height: 1.2; color: var(--cocoa); }
 .nn-area[data-area="letras"] .nn-sub::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--area-letras); }
+.nn-area[data-area="numeros"] .nn-sub::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--area-numeros); }
+.nn-area[data-area="cores"] .nn-sub::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--area-cores); }
+.nn-area[data-area="lago"] .nn-sub::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--area-mundo); }
 .nn-special-title { justify-self: start; min-height: 48px; padding: 0 var(--sp-4); border: 0; border-radius: var(--r-pill); background: var(--paper); box-shadow: inset 0 0 0 2px var(--line); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-body); color: var(--cocoa); cursor: pointer; }
 
 /* memory training */

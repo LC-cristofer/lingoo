@@ -10,7 +10,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "audio:lines": "tsx tools/audio/extract-lines.ts",
-    "content:letras": "tsx tools/content/build-letras.ts"
+    "content:letras": "tsx tools/content/build-letras.ts",
+    "content:areas": "tsx tools/content/build-areas.ts"
   },
   "dependencies": {
     "next": "16.4.5",

@@ -1,0 +1,5 @@
+/* The inside of a simple place (Torre dos Números, Jardim das Cores, Lago das Descobertas). The world screens' base
+   (stage, card, hits) is nestoy.css; this only adds what is specific to the area screen. */
+
+/* The camera is set at the suggested platform before the first picture shows, so the child never sees the door and then a jump. */
+.ar-screen:not([data-camera="set"]) .nz-stage { visibility: hidden; }

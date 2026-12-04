@@ -1,3 +1,7 @@
+import { buildSimpleUnit } from "@/domain/areas/simple-build";
+import { parseSimpleBank } from "@/domain/areas/simple-bank";
+import { islandStates, placeLevel, placeLevelBefore } from "@/domain/nestoy/island-view";
+import testBank from "../areas/test-bank.json";
 import { describe, expect, it } from "vitest";
 import { getUnit } from "@/domain/trail/content";
 import { addCards } from "@/domain/trail/memory";
@@ -96,4 +100,51 @@ describe("suggestedPlace", () => {
 
 it("launch states: the tree is ready", () => {
   expect(LAUNCH_STATES).toEqual({ letras: "pronto", numeros: "futuro", cores: "futuro", lago: "futuro" });
+});
+
+// ---- the simple places (a fake Torre dos Números built from the test bank) ----
+
+const numeros = buildSimpleUnit(parseSimpleBank(testBank));
+const numIds = numeros.stops.map((s) => s.id);
+const withTower: AreaUnits = { farol: unit, letras, numeros };
+const tower = (n: number, p = emptyProgress(), h = 10): Progress => finish(p, numIds.slice(0, n), h);
+
+describe("placeLevel", () => {
+  it("0/1/2/3/5/6 done -> 1/2/2/3/3/4 (the farol's thresholds) and ignores other areas", () => {
+    expect([0, 1, 2, 3, 5, 6].map((n) => placeLevel(tower(n), numeros))).toEqual([1, 2, 2, 3, 3, 4]);
+    expect(placeLevel(tree(24, done(6)), numeros)).toBe(1);
+  });
+  it("placeLevelBefore is the level without that stop", () => {
+    expect(placeLevelBefore(tower(1), numeros, numIds[0])).toBe(1);
+    expect(placeLevelBefore(tower(3), numeros, numIds[2])).toBe(2);
+    expect(placeLevelBefore(tower(6), numeros, numIds[5])).toBe(3);
+  });
+});
+
+describe("a simple place on the island", () => {
+  it("its thread sits at its own place; without it the threads are as before", () => {
+    expect(wovenThreads(tower(1), withTower)).toEqual([false, false, true]);
+    expect(wovenThreads(tower(1, done(1)), withTower)).toEqual([true, false, true]);
+    expect(nestThreads(tower(2, tree(1, done(1))), withTower)).toBe(3);
+    expect(wovenThreads(done(1), withTower)).toEqual([true, false, false]);
+    expect(wovenThreads(tower(1), areas)).toEqual([false, false]); // no tower unit: its stops count for nothing
+  });
+  it("lastPlayedByArea covers it", () => {
+    const p = tower(1, done(1), 12);
+    expect(lastPlayedByArea(p, withTower)).toEqual({ farol: at(10).toISOString(), numeros: at(12).toISOString() });
+  });
+  it("is suggested when it is the least recently played area with a stop to play", () => {
+    const sug = (p: Progress, a = withTower) => suggestedPlace(p, a, "2026-11-18", lastPlayedByArea(p, a));
+    expect(sug(emptyProgress())).toBe("farol"); // a tie keeps the farol
+    const both = finish(done(1), [treeIds[0]], 11);
+    expect(sug(both)).toBe("numeros"); // never played
+    expect(sug(tower(1, both, 12))).toBe("farol");
+    expect(sug(tower(6, both, 9))).toBe("farol"); // nothing left in the tower: as without it
+    expect(sug(tower(6, both, 9))).toBe(sug(both, areas));
+    expect(sug(finish(done(2), [treeIds[0]], 11), withTower)).toBe("numeros");
+  });
+  it("is ready on the island only when it has its unit", () => {
+    expect(islandStates(areas)).toEqual(LAUNCH_STATES);
+    expect(islandStates(withTower)).toEqual({ ...LAUNCH_STATES, numeros: "pronto" });
+  });
 });

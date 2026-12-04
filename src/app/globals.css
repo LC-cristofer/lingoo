@@ -9,6 +9,7 @@
 @import "../components/island/island.css";
 @import "../components/ninho/ninho.css";
 @import "../components/arvore/arvore.css";
+@import "../components/area/area.css";
 @import "../components/parents/parents.css";
 
 /* The useful tokens, mirrored for Tailwind utilities (the values live in src/styles/tokens.css). */

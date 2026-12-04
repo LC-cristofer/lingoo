@@ -6,6 +6,7 @@ import letras2Json from "../../../content/units/letras-2.json";
 import letras3Json from "../../../content/units/letras-3.json";
 import letras4Json from "../../../content/units/letras-4.json";
 import {
+  AREA_LINE_KEYS,
   parseLines,
   parsePath,
   parseUnit,
@@ -98,5 +99,10 @@ export function allNarrations(include: (unitId: string) => boolean = () => true)
   out.push(...Object.values(l.stopGo));
   out.push(l.legacySection, l.legacyFox);
   out.push(l.ninoHello, l.ninoExplore, l.placeFarol, l.farolClimb, l.placeArvore, l.arvoreClimb, l.callAdult, l.farolGrew, l.arvoreGrew, l.nestSaved, l.goodnight, l.pauseSuggest);
+  // The simple places' lines, once recorded (each is optional).
+  for (const key of AREA_LINE_KEYS) {
+    const line = l[key];
+    if (line) out.push(line);
+  }
   return out;
 }

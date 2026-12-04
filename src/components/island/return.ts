@@ -2,21 +2,23 @@
    Plain async functions over a Stage (testable with a manual clock). Ported from tools/visual/ilha/src/app.js
    (backOutside, bedtime). A caller that interrupts a flow calls `stage.tl.cancelAll()`. */
 import { poseState } from "@/art/nino/poses";
-import { farolCloseCam, overviewCam, type Cam, type Viewport } from "@/world/camera";
-import { NEST, type PlaceId } from "@/world/island";
-import { areaOfStop } from "@/domain/letras/area";
-import { arvoreLevel, arvoreLevelBefore, farolLevel, levelBefore, THREAD_INDEX, wovenThreads, type AreaUnits } from "@/domain/nestoy/island-view";
+import { farolCloseCam, focusCam, overviewCam, type Cam, type Viewport } from "@/world/camera";
+import { NEST, PLACE_ANCHORS, type PlaceId } from "@/world/island";
+import { AREA_LINES, areaOfStop, isSimpleArea, SIMPLE_AREAS, type SimpleArea } from "@/domain/letras/area";
+import {
+  arvoreLevel, arvoreLevelBefore, farolLevel, levelBefore, placeLevel, placeLevelBefore, THREAD_INDEX, unitsOfArea, wovenThreads, type AreaUnits,
+} from "@/domain/nestoy/island-view";
 import type { Progress } from "@/domain/trail/progress";
 import type { Stage } from "@/world/stage";
 import {
-  ARVORE_STAND, arvoreWorld, BOAT_DOCKED, blendPose, camTo, farolWorld, FAROL_PENNANTS, FAROL_STAND, hopInPlace, NEST_FRONT, NINO_ISLAND_SCALE, pulseLamp, setNight, shakeTree, speakLine,
+  ARVORE_STAND, arvoreWorld, BOAT_DOCKED, blendPose, camTo, farolWorld, FAROL_PENNANTS, FAROL_STAND, hopInPlace, NEST_FRONT, NINO_ISLAND_SCALE, PLACE_ROUTE, PLACE_STAND, pulseLamp, setNight, shakeTree, speakLine,
   type Say, type Sfx,
 } from "./flows";
 import { arm } from "./opening";
 
 type Level = 1 | 2 | 3 | 4;
-/** Coming back from a stop of the farol or of the tree: that place's level before and after, a first thread of its area, a sticker. */
-export type ReturnOpts = { place: "farol" | "arvore"; from: Level; to: Level; newThread: boolean; sticker: boolean };
+/** Coming back from a stop of the farol, the tree or a simple place: that place's level before and after, a first thread of its area, a sticker. */
+export type ReturnOpts = { place: "farol" | "arvore" | SimpleArea; from: Level; to: Level; newThread: boolean; sticker: boolean };
 
 const PLACES: PlaceId[] = ["ninho", "letras", "numeros", "cores", "lago", "farol"];
 const FADE_MS = 350;
@@ -26,18 +28,32 @@ const FADE_REDUCED_MS = 400;
 export function returnPlan(p: Progress, areas: AreaUnits, stopId: string | null): ReturnOpts | null {
   if (!stopId) return null;
   const area = areaOfStop(stopId);
-  const units = area === "farol" ? [areas.farol] : areas.letras;
+  const units = unitsOfArea(areas, area);
   const stop = units.flatMap((u) => u.stops).find((s) => s.id === stopId);
   if (!stop || !Object.hasOwn(p.completedStops, stopId)) return null;
   const without: Progress = { ...p, completedStops: Object.fromEntries(Object.entries(p.completedStops).filter(([k]) => k !== stopId)) };
   const i = THREAD_INDEX[area];
+  const [from, to] =
+    area === "farol" ? [levelBefore(p, areas.farol, stopId), farolLevel(p, areas.farol)]
+    : area === "letras" ? [arvoreLevelBefore(p, areas.letras, stopId), arvoreLevel(p, areas.letras)]
+    : [placeLevelBefore(p, units[0], stopId), placeLevel(p, units[0])];
   return {
-    place: area === "farol" ? "farol" : "arvore",
-    from: area === "farol" ? levelBefore(p, areas.farol, stopId) : arvoreLevelBefore(p, areas.letras, stopId),
-    to: area === "farol" ? farolLevel(p, areas.farol) : arvoreLevel(p, areas.letras),
+    place: area === "letras" ? "arvore" : area,
+    from,
+    to,
     newThread: !wovenThreads(without, areas)[i] && wovenThreads(p, areas)[i],
     sticker: stop.kind === "challenge" && !!stop.sticker,
   };
+}
+
+/** A simple place's growth as it is at `level` (the island draws it from `fx.placeLevel`). */
+export function settlePlace(stage: Stage, area: SimpleArea, level: Level): void {
+  stage.fx.placeLevel[area] = level;
+}
+
+/** The close-up a simple place's return opens on: the place, framed like a tap on it. */
+export function placeCloseCam(area: SimpleArea, vp: Viewport): Cam {
+  return focusCam(PLACE_ANCHORS[area], vp);
 }
 
 /** The tree's growth layers as they are at `level`. */
@@ -70,17 +86,19 @@ export function settleFarol(stage: Stage, level: Level): void {
 export async function playReturn(stage: Stage, vp: Viewport, o: ReturnOpts, say: Say, sfx: Sfx, onNest?: () => void): Promise<void> {
   const { tl, fx, env } = stage, st = stage.nino.st, reduced = env.reduced;
   const tree = o.place === "arvore";
+  const simple = isSimpleArea(o.place) ? o.place : null;
   // the world as it was before the stop
   if (tree) settleArvore(stage, o.from);
+  else if (simple) settlePlace(stage, simple, o.from);
   else settleFarol(stage, o.from);
-  const threadAt = THREAD_INDEX[tree ? "letras" : "farol"];
+  const threadAt = THREAD_INDEX[tree ? "letras" : simple ?? "farol"];
   if (o.newThread) fx.thread[threadAt] = 0;
   // arrival: at the place's door, under the cream fade
   for (const id of PLACES) fx.pins[id] = 0; // the pins come back once the camera pulls out
   stage.moveNino("actors");
-  const stand = tree ? ARVORE_STAND : FAROL_STAND;
+  const stand = tree ? ARVORE_STAND : simple ? PLACE_STAND[simple] : FAROL_STAND;
   Object.assign(st, poseState("idle"), { x: stand.x, y: stand.y, s: NINO_ISLAND_SCALE, alpha: 1, facing: -1, lift: 0, walk: 0, talking: false });
-  Object.assign(stage.cam, tree ? arvoreCloseCam(vp) : farolCloseCam(vp));
+  Object.assign(stage.cam, tree ? arvoreCloseCam(vp) : simple ? placeCloseCam(simple, vp) : farolCloseCam(vp));
   fx.intro.fade = 1;
   await tl.tween(fx.intro, { fade: 0 }, reduced ? FADE_REDUCED_MS : FADE_MS, "lin");
   // the place transforms
@@ -100,7 +118,17 @@ export async function playReturn(stage: Stage, vp: Viewport, o: ReturnOpts, say:
     await tl.wait(1400);
     await speakLine(stage, say, "arvoreGrew");
     await blendPose(stage, "idle", 300, "io");
-  } else if (o.to > o.from) {
+  } else if (simple && o.to > o.from) {
+    // the place shows its new level while Nino cheers
+    await tl.wait(300);
+    sfx("grow");
+    settlePlace(stage, simple, o.to);
+    void blendPose(stage, "happy", 200, "out");
+    if (!reduced) void hopInPlace(stage);
+    await tl.wait(900);
+    await speakLine(stage, say, AREA_LINES[simple].grew);
+    await blendPose(stage, "idle", 300, "io");
+  } else if (!simple && o.to > o.from) {
     await tl.wait(300);
     sfx("grow");
     env.farolLevel = o.to;
@@ -132,7 +160,7 @@ export async function playReturn(stage: Stage, vp: Viewport, o: ReturnOpts, say:
         await tl.wait(1000);
       }
     })();
-    await stage.walk(tree ? "letras" : "farol", true);
+    await stage.walk(tree ? "letras" : simple ? PLACE_ROUTE[simple] : "farol", true);
     walking = false;
     await tl.tween(st, { x: NEST_FRONT.x, y: NEST_FRONT.y }, 200, "io");
     Object.assign(st, { facing: 1, walk: 0 });
@@ -179,6 +207,13 @@ export async function playBedtime(stage: Stage, vp: Viewport, say: Say, sfx: Sfx
     if (Math.hypot(st.x - ARVORE_STAND.x, st.y - ARVORE_STAND.y) < 40) {
       await stage.walk("letras", true); // he was left at the tree
       st.walk = 0;
+    }
+    for (const area of SIMPLE_AREAS) {
+      const at = PLACE_STAND[area];
+      if (Math.hypot(st.x - at.x, st.y - at.y) < 40) {
+        await stage.walk(PLACE_ROUTE[area], true); // he was left at a simple place
+        st.walk = 0;
+      }
     }
     if (Math.hypot(st.x - NEST_FRONT.x, st.y - NEST_FRONT.y) > 10) {
       st.walk = 1; st.facing = NEST_FRONT.x < st.x ? -1 : 1;

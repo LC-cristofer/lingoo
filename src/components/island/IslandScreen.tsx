@@ -15,7 +15,8 @@ import { useTrailProgress } from "@/components/trail/TrailProgressProvider";
 import { useToday } from "@/components/trail/useToday";
 import { useOptionalProfile } from "@/components/nestoy/ProfileProvider";
 import { suggestedStop } from "@/domain/letras/access";
-import { arvoreLevel, farolLevel, getAreaUnits, lastPlayedByArea, LAUNCH_STATES, suggestedPlace, wovenThreads } from "@/domain/nestoy/island-view";
+import { AREA_ENTER, AREA_HOME, AREA_LINES, isSimpleArea, SIMPLE_AREAS, type SimpleArea } from "@/domain/letras/area";
+import { arvoreLevel, farolLevel, getAreaUnits, islandStates, lastPlayedByArea, placeLevel, suggestedPlace, wovenThreads } from "@/domain/nestoy/island-view";
 import { defaultProfile } from "@/domain/nestoy/profile";
 import { isNight, openingMode, pauseDue } from "@/domain/nestoy/settings";
 import { getLines, getPath } from "@/domain/trail/content";
@@ -23,11 +24,11 @@ import { dateKey, emptyProgress } from "@/domain/trail/progress";
 import { focusCam, nestCloseCam, overviewCam, type Viewport } from "@/world/camera";
 import { PLACE_ANCHORS, type PlaceId, type PlaceState } from "@/world/island";
 import type { Stage } from "@/world/stage";
-import { diveIntoArvore, diveIntoFarol, focusPlace, goToArvore, goToFarol, settle, toOverview, type LineKey, type Say, type Sfx } from "./flows";
+import { diveIntoArvore, diveIntoFarol, diveIntoPlace, focusPlace, goToArvore, goToFarol, goToPlace, settle, toOverview, type LineKey, type Say, type Sfx } from "./flows";
 import { Opening } from "./Opening";
 import { PauseOverlay } from "./PauseOverlay";
 import { playOpening, showIsland, skipOpening, wakeEarly } from "./opening";
-import { playBedtime, playReturn, returnPlan, settleArvore, settleFarol, wakeToIsland } from "./return";
+import { playBedtime, playReturn, returnPlan, settleArvore, settleFarol, settlePlace, wakeToIsland } from "./return";
 import { Pins, PLACE_NAMES } from "./Pins";
 import { readSession, SESSION_KEY, writeSession } from "./session-guard";
 import { TopBar } from "./TopBar";
@@ -35,7 +36,6 @@ import { TopBar } from "./TopBar";
 const UNIT_ID = "forest-animals";
 const EMPTY = emptyProgress();
 const SIDE_QUERY = "(orientation: landscape) and (max-height: 520px)";
-const STATES: Record<PlaceId, PlaceState> = { ninho: "pronto", farol: "pronto", ...LAUNCH_STATES };
 /** Where a place's body sits relative to its pin anchor (world units) and how far a tap still counts. */
 const BODY: Record<PlaceId, { dx: number; dy: number; r: number }> = {
   ninho: { dx: 0, dy: 70, r: 130 },
@@ -58,8 +58,10 @@ const sideNow = () => typeof window !== "undefined" && !!window.matchMedia && wi
 const bedtimeKey = (now: Date) => `lingoo:bedtime:${dateKey(new Date(now.getTime() - 6 * 3_600_000))}`;
 
 type Phase = "boot" | "opening" | "return" | "island" | "night" | "sleep" | "pause";
-type Act = "enter" | "enterArvore" | "pause" | "wake";
-type View = { title: string; text: string; chip: string; tone: ChipTone; act?: Act };
+type Act = "enter" | "enterArvore" | "enterPlace" | "pause" | "wake";
+/** `area`: the simple place an "enterPlace" card enters. */
+type View = { title: string; text: string; chip: string; tone: ChipTone; act?: Act; area?: SimpleArea };
+type Place = "farol" | "arvore" | SimpleArea;
 const EXPLORE: View = { title: "Vamos explorar?", text: "Toque num lugar da ilha.", chip: "", tone: "ok" };
 
 function SunIcon() {
@@ -108,6 +110,14 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
   const level = unit ? farolLevel(p, unit) : 1;
   const treeLevel = areas ? arvoreLevel(p, areas.letras) : 1;
   const woven = areas ? wovenThreads(p, areas) : [false, false];
+  // A simple place is ready once it has its unit; its level grows with its stops.
+  const states = useMemo(() => islandStates(areas), [areas]);
+  const pinStates = useMemo<Record<PlaceId, PlaceState>>(() => ({ ninho: "pronto", farol: "pronto", ...states }), [states]);
+  const placeLevels: Partial<Record<SimpleArea, 1 | 2 | 3 | 4>> = {};
+  for (const a of SIMPLE_AREAS) {
+    const u = areas?.[a];
+    if (u) placeLevels[a] = placeLevel(p, u);
+  }
   const suggestion = areas && today ? suggestedPlace(p, areas, today, lastPlayedByArea(p, areas)) : "farol";
   const suggested: PlaceId = suggestion === "arvore" ? "letras" : suggestion;
   // The card for the tree names the branch it suggests (as inside the tree).
@@ -123,7 +133,7 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
   const [chrome, setChrome] = useState({ top: false, card: false });
   const [intro, setIntro] = useState(false); // the full opening runs: logo and "Pular"
   const [away, setAway] = useState(false);
-  const [returning, setReturning] = useState<"farol" | "arvore" | null>(null); // the place the return opens on
+  const [returning, setReturning] = useState<Place | null>(null); // the place the return opens on
   const [night, setNight] = useState(false);
   const [stage, setStage] = useState<Stage | null>(null);
   const [track, setTrack] = useState<Track | null>(null); // the trail music starts at arrival, never during the opening
@@ -172,9 +182,9 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
   const pendingVolta = useRef<string | null>(null); // the stop to show the return for, until it has played
   const skipRef = useRef<() => void>(() => {});
   const tickRef = useRef<() => void>(() => {});
-  const live = useRef({ settings, level, treeLevel, progress: p, volta, mode, update });
+  const live = useRef({ settings, level, treeLevel, placeLevels, progress: p, volta, mode, update });
   useEffect(() => {
-    live.current = { settings, level, treeLevel, progress: p, volta, mode, update };
+    live.current = { settings, level, treeLevel, placeLevels, progress: p, volta, mode, update };
   });
   const setPhase = useCallback((next: Phase) => {
     phaseRef.current = next;
@@ -251,6 +261,7 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
     setNight(startNight);
     settleFarol(s, lv);
     settleArvore(s, tlv);
+    for (const [a, l] of Object.entries(live.current.placeLevels) as [SimpleArea, 1 | 2 | 3 | 4][]) settlePlace(s, a, l);
     ambience.play(startNight ? "night" : "day");
     if (readSession(SESSION_KEY) === null) writeSession(SESSION_KEY, String(Date.now()));
 
@@ -303,8 +314,10 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
     const say: Say = async (key: LineKey) => {
       if (cancelled) return;
       if (key === "nestSaved") showNestCard();
+      const line = lines[key];
+      if (!line) return; // a place's line not recorded yet: Nino stays silent
       setSpeaks(true);
-      await narrator.playNarration(lines[key]);
+      await narrator.playNarration(line);
       if (!cancelled) setSpeaks(false);
     };
 
@@ -425,6 +438,19 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
       await done();
       await speak(token, lines.placeArvore);
       if (token === flowRef.current) Object.assign(s.nino.st, poseState("idle"));
+    } else if (isSimpleArea(id) && areas?.[id]) {
+      // A ready simple place: as the tree, Nino walks there, the card offers to go in and he says the place's line.
+      const area = id;
+      setView({ title: PLACE_NAMES[area], text: `Inglês · ${areas[area]!.title}`, chip: "Pronto", tone: "ok" });
+      await goToPlace(s, area, vp);
+      if (token !== flowRef.current) return;
+      setPose("point");
+      Object.assign(s.nino.st, poseState("point"));
+      setView((v) => ({ ...v, act: "enterPlace", area }));
+      await done();
+      const line = lines[AREA_LINES[area].place];
+      if (line) await speak(token, line);
+      if (token === flowRef.current) Object.assign(s.nino.st, poseState("idle"));
     } else {
       setView({ title: PLACE_NAMES[id], text: "Um lugar novo vai nascer aqui.", chip: "Em breve", tone: "futuro" });
       setPose("help");
@@ -432,9 +458,9 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
       await focusPlace(s, id, vp);
       await done();
     }
-  }, [interrupt, lines, rest, restartSession, router, speak, unitTitle, treeText]);
+  }, [areas, interrupt, lines, rest, restartSession, router, speak, unitTitle, treeText]);
 
-  const enterPlace = useCallback(async (place: "farol" | "arvore") => {
+  const enterPlace = useCallback(async (place: Place) => {
     const s = stageRef.current, vp = vpRef.current;
     if (!s || !vp) return;
     if (awayRef.current) return;
@@ -446,9 +472,9 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
     const fade = (v: number) => {
       if (veilRef.current) veilRef.current.style.opacity = v.toFixed(3);
     };
-    await (place === "farol" ? diveIntoFarol(s, fade) : diveIntoArvore(s, fade));
+    await (place === "farol" ? diveIntoFarol(s, fade) : place === "arvore" ? diveIntoArvore(s, fade) : diveIntoPlace(s, place, fade));
     if (token !== flowRef.current) return;
-    router.push(place === "farol" ? "/farol" : "/arvore");
+    router.push(place === "farol" ? AREA_HOME.farol : place === "arvore" ? AREA_HOME.letras : AREA_HOME[place]);
   }, [interrupt, router]);
 
   // ---- the night and the pause ----
@@ -470,8 +496,10 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
     setTrack(null);
     const say: Say = async (key) => {
       if (token !== flowRef.current) return;
+      const line = lines[key];
+      if (!line) return;
       setSpeaks(true);
-      await narrator.playNarration(lines[key]);
+      await narrator.playNarration(line);
       if (token === flowRef.current) setSpeaks(false);
     };
     await playBedtime(s, vp, say, sfx);
@@ -579,6 +607,7 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
   const action =
     view.act === "enter" ? { label: "Entrar no farol", onPress: () => void enterPlace("farol") }
     : view.act === "enterArvore" ? { label: "Entrar na árvore", onPress: () => void enterPlace("arvore") }
+    : view.act === "enterPlace" && view.area ? { label: AREA_ENTER[view.area], onPress: () => void enterPlace(view.area!) }
     : view.act === "pause" ? { label: "Pausar", onPress: doPause, icon: <PauseIcon /> }
     : view.act === "wake" ? { label: "Brincar mais um pouco", onPress: () => void wakeUp(), icon: <SunIcon /> }
     : undefined;
@@ -597,10 +626,10 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
     >
       {/* While the break overlay is up everything behind it is inert: no focus, no taps, no reading. */}
       <div className="nz-inert-wrap" inert={phase === "pause"}>
-        <StageView scene="island" states={LAUNCH_STATES} threads={woven} farolLevel={level} arvoreLevel={treeLevel} insets={insets} onStage={onStageMount} onViewport={onViewport} />
+        <StageView scene="island" states={states} threads={woven} farolLevel={level} arvoreLevel={treeLevel} insets={insets} onStage={onStageMount} onViewport={onViewport} />
         <div className="nz-island-sky" data-testid="island-sky" onClick={tapWorld} />
         <span ref={zzRef} className="nz-zz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
-        <Pins stage={stage} states={STATES} glow={ready ? glow : null} onPress={(id) => void pressPlace(id)} />
+        <Pins stage={stage} states={pinStates} glow={ready ? glow : null} onPress={(id) => void pressPlace(id)} />
         <TopBar
           ref={barRef}
           night={night}

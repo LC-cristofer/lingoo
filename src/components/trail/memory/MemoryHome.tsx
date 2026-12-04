@@ -21,7 +21,7 @@ import { MemoryRound } from "./MemoryRound";
 
 type Kind = "loading" | "none" | "due" | "empty-tomorrow" | "empty-later";
 
-/** Every unit with content, by id: the farol's and the tree's branches (a card names its unit). */
+/** Every unit with content, by id: the farol's, the tree's branches and each place's (a card names its unit; a round trains one unit). */
 function trainingUnits(): Map<string, Unit> {
   const out = new Map<string, Unit>();
   for (const entry of getPath()) {

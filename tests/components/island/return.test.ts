@@ -5,8 +5,11 @@ import { createStage, type Stage } from "@/world/stage";
 
 vi.mock("@/audio/narrator", () => ({ narrator: { playSfx: vi.fn() } }));
 
-import { ARVORE_STAND, NEST_FRONT, type LineKey } from "@/components/island/flows";
-import { arvoreCloseCam, playBedtime, playReturn, returnPlan, settleArvore, settleFarol, wakeToIsland } from "@/components/island/return";
+import { ARVORE_STAND, NEST_FRONT, PLACE_STAND, type LineKey } from "@/components/island/flows";
+import { arvoreCloseCam, placeCloseCam, playBedtime, playReturn, returnPlan, settleArvore, settleFarol, wakeToIsland } from "@/components/island/return";
+import { buildSimpleUnit } from "@/domain/areas/simple-build";
+import { parseSimpleBank } from "@/domain/areas/simple-bank";
+import testBank from "../../domain/areas/test-bank.json";
 import { stopExitHref } from "@/components/trail/exit-target";
 import { getAreaUnits } from "@/domain/nestoy/island-view";
 import { getUnit } from "@/domain/trail/content";
@@ -245,5 +248,54 @@ describe("returnPlan at the tree", () => {
   it("an unfinished or unknown letras stop: null", () => {
     expect(returnPlan(progress([]), areas, "letras-1/lesson-1")).toBeNull();
     expect(returnPlan(progress(["letras-9/song"]), areas, "letras-9/song")).toBeNull();
+  });
+});
+
+describe("a simple place's return (a fake Torre dos Números)", () => {
+  const numeros = buildSimpleUnit(parseSimpleBank(testBank));
+  const areas = { ...getAreaUnits()!, numeros };
+  const ids = numeros.stops.map((s) => s.id);
+  const progress = (done: string[]): Progress => ({ completedStops: Object.fromEntries(done.map((id) => [id, "2026-11-18T10:00:00.000Z"])), stickers: {}, daysPlayed: [], memory: {}, version: 3, legacy: null });
+  const farol = areas.farol.stops.map((s) => s.id);
+
+  it("a first numeros-1 stop (after farol and tree progress): its own new thread, the return opens on the tower", () => {
+    const p = progress([farol[0], farol[1], "letras-1/song", ids[0]]);
+    expect(returnPlan(p, areas, ids[0])).toEqual({ place: "numeros", from: 1, to: 2, newThread: true, sticker: false });
+  });
+  it("the third stop and the challenge: levels like the farol's, the challenge keeps its sticker", () => {
+    expect(returnPlan(progress(ids.slice(0, 3)), areas, ids[2])).toEqual({ place: "numeros", from: 2, to: 3, newThread: false, sticker: false });
+    expect(returnPlan(progress(ids), areas, "numeros-1/challenge")).toEqual({ place: "numeros", from: 3, to: 4, newThread: false, sticker: true });
+  });
+  it("a replay opens no return (no growth, no thread); without the tower unit its stops open nothing", () => {
+    expect(stopExitHref(ids[1], "done", true, false)).toBe("/");
+    expect(returnPlan(progress(ids.slice(0, 3)), areas, null)).toBeNull();
+    expect(returnPlan(progress([ids[0]]), getAreaUnits()!, ids[0])).toBeNull();
+  });
+
+  it("playReturn: opens on the place, it grows, its thread is woven at index 2, Nino walks home along its path", async () => {
+    make({ threads: [false, false, false] });
+    const p = playReturn(stage, vp, { place: "numeros", from: 1, to: 2, newThread: true, sticker: false }, say, sfx);
+    expect(stage.fx.placeLevel.numeros).toBe(1);
+    expect(stage.fx.thread[2]).toBe(0);
+    expect(stage.cam).toMatchObject(placeCloseCam("numeros", vp));
+    expect(stage.nino.st.x).toBe(PLACE_STAND.numeros.x);
+    await run(p);
+    expect(stage.fx.placeLevel.numeros).toBe(2);
+    expect(stage.fx.thread[2]).toBe(1);
+    expect(stage.fx.thread[0]).toBe(0);
+    expect(stage.fx.thread[1]).toBe(0);
+    expect(stage.env.farolLevel).toBe(1);
+    expect(stage.fx.arvore).toEqual([0, 0, 0]);
+    expect(said).toEqual(["numerosGrew"]);
+    for (const name of ["grow", "steps", "thread"]) expect(sfx).toHaveBeenCalledWith(name);
+    expect(stage.nino.st.x).toBeCloseTo(NEST_FRONT.x, 1);
+  });
+
+  it("same level: nothing grows and nobody says so", async () => {
+    make();
+    await run(playReturn(stage, vp, { place: "lago", from: 2, to: 2, newThread: false, sticker: false }, say, sfx));
+    expect(stage.fx.placeLevel.lago).toBe(2);
+    expect(said).toEqual([]);
+    expect(sfx).not.toHaveBeenCalledWith("grow");
   });
 });

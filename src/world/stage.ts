@@ -2,6 +2,7 @@
    drives all motion (camera, day/night, ambient loops, Nino). React never re-renders per frame:
    only viewBox, SVG attributes, transform and opacity change. Ported from tools/visual/ilha/src/app.js. */
 import { createNinoRig, type NinoRig } from "@/art/nino/rig";
+import type { AreaInterior } from "./area-interiors";
 import { ARVORE_INTERIOR_DOOR, buildArvoreInterior } from "./arvore-interior";
 import { FAROL_INTERIOR_DOOR, buildFarolInterior } from "./farol-interior";
 import { NEST, ROUTES, buildIsland, threadWoven, type IslandStates, type PlaceId, type Threads } from "./island";
@@ -27,6 +28,8 @@ export type Stage = {
     pennant: number[]; boatX: number; thread: number[]; lampPulse: number; hammerFast: boolean; wiggle: Partial<Record<PlaceId, number>>;
     /** How much of the tree's growth layers shows (0 hidden, 1 shown): letter-fruits (level 2), birds and lanterns (3), flowers (4). */
     arvore: number[];
+    /** Each simple place's growth level on the island (1 to 4; set by the island and the return, drawn by the place's art). */
+    placeLevel: Partial<Record<PlaceId, number>>;
     /** The tree answering a tap or a growth: its crown sways harder (0 to 1). */
     treeShake: number;
     /** How much each place's pin has appeared (0 hidden, 1 shown; the opening pops them one by one). */
@@ -44,9 +47,11 @@ export type Stage = {
 };
 
 export type StageOptions = {
-  scene: "island" | "farol" | "arvore"; states: IslandStates; threads: Threads; farolLevel: 1 | 2 | 3 | 4; reduced: boolean; clock?: "raf" | "manual";
+  scene: "island" | "farol" | "arvore" | "area"; states: IslandStates; threads: Threads; farolLevel: 1 | 2 | 3 | 4; reduced: boolean; clock?: "raf" | "manual";
   /** The Árvore das Letras' growth on the island (1 when omitted). */
   arvoreLevel?: 1 | 2 | 3 | 4;
+  /** The inside of a simple place (scene "area"). */
+  interior?: AreaInterior;
 };
 
 function svgEl(html: string, id: string, cls = "stage-layer"): SVGSVGElement {
@@ -74,13 +79,14 @@ export function createStage(host: HTMLElement, o: StageOptions): Stage {
   const isIsland = o.scene === "island";
   const env = { night: 0, farolLevel: o.farolLevel as number, reduced: o.reduced };
   const fx: Stage["fx"] = {
-    pennant: [1, 1, 0, 0, 0], boatX: 120, thread: [0, 1, 2, 3].map(i => (threadWoven(o.threads, i) ? 1 : 0)), lampPulse: 0, hammerFast: false, wiggle: {},
+    pennant: [1, 1, 0, 0, 0], boatX: 120, thread: [0, 1, 2, 3, 4].map(i => (threadWoven(o.threads, i) ? 1 : 0)), lampPulse: 0, hammerFast: false, wiggle: {}, placeLevel: {},
     arvore: [2, 3, 4].map(l => ((o.arvoreLevel ?? 1) >= l ? 1 : 0)), treeShake: 0,
     pins: { ninho: 1, letras: 1, numeros: 1, cores: 1, lago: 1, farol: 1 }, intro: { logo: 0, skip: 0, fade: 0 },
   };
   let vp: Viewport = { w: host.clientWidth || 390, h: host.clientHeight || 844, top: 108, bottom: 150 };
   // the interiors start at their door at D 0.5 (the prototype's icam was 500,2280,0.45)
-  const door = o.scene === "arvore" ? ARVORE_INTERIOR_DOOR : FAROL_INTERIOR_DOOR;
+  if (o.scene === "area" && !o.interior) throw new Error('the "area" scene needs its interior');
+  const door = o.scene === "area" ? o.interior!.door : o.scene === "arvore" ? ARVORE_INTERIOR_DOOR : FAROL_INTERIOR_DOOR;
   const cam: Cam = isIsland ? overviewCam(vp) : { X: 500, Y: door.y - 140, D: 0.5 };
 
   // ---- DOM ----
@@ -104,7 +110,7 @@ export function createStage(host: HTMLElement, o: StageOptions): Stage {
     layers = [[far, LAYER_K.far], [mid, LAYER_K.mid], [isl, LAYER_K.island], [near, LAYER_K.near]].map(([el, k]) => ({ el: el as SVGSVGElement, k: k as number }));
     layers.forEach(l => wrap.appendChild(l.el));
   } else {
-    inter = svgEl(o.scene === "arvore" ? buildArvoreInterior() : buildFarolInterior(), "Lint");
+    inter = svgEl(o.scene === "area" ? o.interior!.build() : o.scene === "arvore" ? buildArvoreInterior() : buildFarolInterior(), "Lint");
     layers = [{ el: inter, k: 0 }];
     wrap.appendChild(inter);
   }

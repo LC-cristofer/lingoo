@@ -6,7 +6,8 @@ import { narrator, type SfxName } from "@/audio/narrator";
 import { poseState, type NinoPose } from "@/art/nino/poses";
 import type { NinoState } from "@/art/nino/rig";
 import { focusCam, overviewCam, type Cam, type Viewport } from "@/world/camera";
-import { ARVORE_DOOR, FAROL_DOOR, PLACE_ANCHORS, type PlaceId } from "@/world/island";
+import { AREA_LINES, type SimpleArea } from "@/domain/letras/area";
+import { ARVORE_DOOR, FAROL_DOOR, PLACE_ANCHORS, type PlaceId, type ROUTES } from "@/world/island";
 import type { Ease } from "@/world/timeline";
 import type { Stage } from "@/world/stage";
 
@@ -18,6 +19,14 @@ export const NEST_FRONT = { x: 578, y: 930 } as const;
 export const FAROL_STAND = { x: 828, y: 1158 } as const;
 /** Where the tree's path ends, beside the trunk door. */
 export const ARVORE_STAND = { x: 282, y: 952 } as const;
+/** The path Nino walks to each simple place (the garden's path is the island's "jardim" route). */
+export const PLACE_ROUTE: Record<SimpleArea, keyof typeof ROUTES> = { numeros: "numeros", cores: "jardim", lago: "lago" };
+/** Where each simple place's path ends: Nino stands there, and the camera dives in there. */
+export const PLACE_STAND: Record<SimpleArea, { x: number; y: number }> = {
+  numeros: { x: 738, y: 930 },
+  cores: { x: 262, y: 1188 },
+  lago: { x: 520, y: 1262 },
+};
 
 const FOCUS_MS = 1000;
 const FAROL_FOCUS_MS = 1100;
@@ -122,6 +131,29 @@ export async function goToFarol(stage: Stage, vp: Viewport): Promise<void> {
   if (!stage.env.reduced) void stage.tl.tween(stage.fx, { lampPulse: 1 }, 220, "out").then(() => stage.tl.tween(stage.fx, { lampPulse: 0 }, 900, "io"));
 }
 
+/** Nino walks the path to a simple place while the camera closes in on it. */
+export async function goToPlace(stage: Stage, area: SimpleArea, vp: Viewport): Promise<void> {
+  const st = stage.nino.st;
+  const stand = PLACE_STAND[area];
+  const cam = camTo(stage, focusCam(PLACE_ANCHORS[area], vp), FOCUS_MS);
+  onIsland(stage);
+  if (stage.env.reduced) {
+    Object.assign(st, { x: stand.x, y: stand.y, walk: 0, facing: stand.x < 500 ? -1 : 1 });
+  } else {
+    let walking = true;
+    void (async () => {
+      while (walking) {
+        narrator.playSfx("steps");
+        await stage.tl.wait(1000);
+      }
+    })();
+    await stage.walk(PLACE_ROUTE[area]);
+    walking = false;
+    st.facing = stand.x < 500 ? -1 : 1;
+  }
+  await cam;
+}
+
 /**
  * The camera dives into the lighthouse door while Nino fades; `onFade` gets the cream veil's opacity (0 to 1)
  * so the screen can cover the cut. Reduced motion: no dive, only a 300 ms fade.
@@ -133,6 +165,11 @@ export function diveIntoFarol(stage: Stage, onFade?: (v: number) => void): Promi
 /** The same dive, into the tree's trunk door. */
 export function diveIntoArvore(stage: Stage, onFade?: (v: number) => void): Promise<void> {
   return diveInto(stage, ARVORE_DOOR, onFade);
+}
+
+/** The same dive, into a simple place (where its path ends). */
+export function diveIntoPlace(stage: Stage, area: SimpleArea, onFade?: (v: number) => void): Promise<void> {
+  return diveInto(stage, PLACE_STAND[area], onFade);
 }
 
 async function diveInto(stage: Stage, door: { x: number; y: number }, onFade?: (v: number) => void): Promise<void> {
@@ -167,14 +204,17 @@ export async function setNight(stage: Stage, on: boolean, ms: number): Promise<v
 
 // ---- shared by the opening, the return and the bedtime ----
 
-/** The lines Nino says in those flows (keys of content/lines.json). */
-export type LineKey = "start" | "ninoHello" | "ninoExplore" | "farolGrew" | "arvoreGrew" | "nestSaved" | "goodnight";
+/** The lines Nino says in those flows (keys of content/lines.json; a simple place's "grew" line may not be recorded yet). */
+export type LineKey = "start" | "ninoHello" | "ninoExplore" | "farolGrew" | "arvoreGrew" | "nestSaved" | "goodnight" | (typeof AREA_LINES)[SimpleArea]["grew"];
 /** Plays a line and resolves when it ends (at once while the audio is locked). */
 export type Say = (key: LineKey) => Promise<void>;
 export type Sfx = (name: SfxName) => void;
 
 /** How long a line holds the scene at least, so a silent run (audio still locked) keeps the same pace. */
-const LINE_MIN_MS: Record<LineKey, number> = { start: 1800, ninoHello: 1500, ninoExplore: 1900, farolGrew: 1900, arvoreGrew: 1900, nestSaved: 1900, goodnight: 2600 };
+const LINE_MIN_MS: Record<LineKey, number> = {
+  start: 1800, ninoHello: 1500, ninoExplore: 1900, farolGrew: 1900, arvoreGrew: 1900, nestSaved: 1900, goodnight: 2600,
+  [AREA_LINES.numeros.grew]: 1900, [AREA_LINES.cores.grew]: 1900, [AREA_LINES.lago.grew]: 1900,
+};
 
 /** Nino talks (his mouth moves) while the line plays; never shorter than its minimum, so a muted run is not rushed. */
 export async function speakLine(stage: Stage, say: Say, key: LineKey): Promise<void> {

@@ -1,0 +1,49 @@
+{
+  "area": "numeros",
+  "unit": {
+    "id": "numeros-1",
+    "title": "Test things",
+    "banner": [{ "lang": "pt-BR", "text": "Vamos testar!" }],
+    "lessons": [
+      { "opening": [{ "lang": "pt-BR", "text": "Lição um." }], "itemIds": ["apple", "ball", "cat"] },
+      { "opening": [{ "lang": "pt-BR", "text": "Lição dois." }], "itemIds": ["dog", "egg", "fish", "sun"] },
+      { "opening": [{ "lang": "pt-BR", "text": "Lição três." }], "itemIds": ["moon", "hat", "apple"] }
+    ],
+    "song": {
+      "opening": [{ "lang": "pt-BR", "text": "Vamos cantar!" }],
+      "bpm": 96,
+      "introBars": 2,
+      "lyrics": [
+        { "bar": 3, "say": [{ "lang": "en-US", "text": "Apple, apple!" }], "itemId": "apple" },
+        { "bar": 5, "say": [{ "lang": "en-US", "text": "Ball, ball!" }], "itemId": "ball" },
+        { "bar": 7, "say": [{ "lang": "en-US", "text": "Sing along!" }] },
+        { "bar": 9, "say": [{ "lang": "en-US", "text": "Cat, cat!" }], "itemId": "cat" }
+      ],
+      "closing": [{ "lang": "en-US", "text": "Great job!" }, { "lang": "pt-BR", "text": "Você cantou!" }]
+    },
+    "story": {
+      "title": "A história",
+      "pages": [
+        { "scene": "tree-room", "say": [{ "lang": "pt-BR", "text": "Era uma vez." }, { "lang": "en-US", "text": "A dog!" }], "hotspots": [{ "itemId": "dog", "x": 0.3, "y": 0.6 }] },
+        { "scene": "tree-room", "say": [{ "lang": "pt-BR", "text": "Depois." }, { "lang": "en-US", "text": "A fish!" }], "hotspots": [{ "itemId": "fish", "x": 0.6, "y": 0.5 }] },
+        { "scene": "tree-room", "say": [{ "lang": "pt-BR", "text": "No fim." }, { "lang": "en-US", "text": "The sun!" }], "hotspots": [{ "itemId": "sun", "x": 0.5, "y": 0.2 }] }
+      ],
+      "question": { "prompt": [{ "lang": "pt-BR", "text": "Quem nadava?" }], "optionIds": ["dog", "fish"], "answerId": "fish" }
+    },
+    "challenge": {
+      "itemIds": ["apple", "ball", "cat", "dog", "egg", "fish", "sun", "moon"],
+      "sticker": { "art": "kite", "name": [{ "lang": "en-US", "text": "A kite!" }] }
+    }
+  },
+  "items": [
+    { "id": "apple", "en": "apple", "pt": "maçã", "art": "apple", "say": [{ "lang": "en-US", "text": "apple!" }], "ask": [{ "lang": "pt-BR", "text": "Toque na" }, { "lang": "en-US", "text": "apple!" }] },
+    { "id": "ball", "en": "ball", "pt": "bola", "art": "ball", "say": [{ "lang": "en-US", "text": "ball!" }], "ask": [{ "lang": "pt-BR", "text": "Toque na" }, { "lang": "en-US", "text": "ball!" }] },
+    { "id": "cat", "en": "cat", "pt": "gato", "art": "cat", "say": [{ "lang": "en-US", "text": "cat!" }], "ask": [{ "lang": "pt-BR", "text": "Toque no" }, { "lang": "en-US", "text": "cat!" }] },
+    { "id": "dog", "en": "dog", "pt": "cachorro", "art": "dog", "say": [{ "lang": "en-US", "text": "dog!" }], "ask": [{ "lang": "pt-BR", "text": "Toque no" }, { "lang": "en-US", "text": "dog!" }] },
+    { "id": "egg", "en": "egg", "pt": "ovo", "art": "egg", "say": [{ "lang": "en-US", "text": "egg!" }], "ask": [{ "lang": "pt-BR", "text": "Toque no" }, { "lang": "en-US", "text": "egg!" }] },
+    { "id": "fish", "en": "fish", "pt": "peixe", "art": "fish", "say": [{ "lang": "en-US", "text": "fish!" }], "ask": [{ "lang": "pt-BR", "text": "Toque no" }, { "lang": "en-US", "text": "fish!" }] },
+    { "id": "sun", "en": "sun", "pt": "sol", "art": "sun", "say": [{ "lang": "en-US", "text": "sun!" }], "ask": [{ "lang": "pt-BR", "text": "Toque no" }, { "lang": "en-US", "text": "sun!" }], "prompt": [{ "lang": "pt-BR", "text": "O que brilha de dia?" }] },
+    { "id": "moon", "en": "moon", "pt": "lua", "art": "moon", "say": [{ "lang": "en-US", "text": "moon!" }], "ask": [{ "lang": "pt-BR", "text": "Toque na" }, { "lang": "en-US", "text": "moon!" }] },
+    { "id": "hat", "en": "hat", "pt": "chapéu", "art": "hat", "say": [{ "lang": "en-US", "text": "hat!" }], "ask": [{ "lang": "pt-BR", "text": "Toque no" }, { "lang": "en-US", "text": "hat!" }], "prompt": [{ "lang": "pt-BR", "text": "Qual palavra é" }, { "lang": "en-US", "text": "hat?" }], "answerArt": "word-hat" }
+  ]
+}

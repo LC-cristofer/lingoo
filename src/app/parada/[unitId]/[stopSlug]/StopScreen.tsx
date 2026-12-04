@@ -4,13 +4,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Fragment, useEffect, useMemo, useRef } from "react";
 import { useOptionalProfile } from "@/components/nestoy/ProfileProvider";
 import { stopExitHref, stopHomeHref } from "@/components/trail/exit-target";
-import { InteriorContext, LandingContext } from "@/components/trail/kit/Backdrop";
+import { InteriorContext, LandingContext, type InteriorId } from "@/components/trail/kit/Backdrop";
 import { SongStop } from "@/components/trail/SongStop";
 import { StopPlayer, type StopExit } from "@/components/trail/StopPlayer";
 import { StoryStop } from "@/components/trail/StoryStop";
 import { useTrailProgress } from "@/components/trail/TrailProgressProvider";
 import { unitOpen } from "@/domain/letras/access";
-import { branchOfUnit } from "@/domain/letras/area";
+import { areaOfUnit, branchOfUnit, isSimpleArea } from "@/domain/letras/area";
 import { defaultProfile } from "@/domain/nestoy/profile";
 import { getStop } from "@/domain/trail/content";
 import { stopStatus } from "@/domain/trail/progress";
@@ -63,11 +63,13 @@ function StopScreenBody({ stopId }: { stopId: string }) {
   const exit = (reason: StopExit) => {
     router.push(stopExitHref(stopId, reason, wasDone.current === true, review));
   };
-  // The interior behind the screen (the farol's, or the tree's for a letras unit) is centred on this stop's landing.
+  // The interior behind the screen (the farol's, the tree's for a letras unit, a simple place's own) is centred on this stop's landing.
   const inUnit = Math.max(0, unit.stops.findIndex((s) => s.id === stop.id));
   const landing = branch === null ? inUnit : (branch - 1) * 6 + inUnit;
+  const area = areaOfUnit(unit.id);
+  const interior: InteriorId = branch !== null ? "arvore" : isSimpleArea(area) ? area : "farol";
   return (
-    <InteriorContext.Provider value={branch === null ? "farol" : "arvore"}>
+    <InteriorContext.Provider value={interior}>
       <LandingContext.Provider value={landing}>
         {stop.kind === "song" ? (
           <SongStop unit={unit} stop={stop} record={!review} onExit={exit} />
