@@ -326,5 +326,23 @@
       "lang": "pt-BR",
       "text": "A torre cresceu!"
     }
+  ],
+  "placeCores": [
+    {
+      "lang": "pt-BR",
+      "text": "Esse é o Jardim das Cores!"
+    }
+  ],
+  "coresClimb": [
+    {
+      "lang": "pt-BR",
+      "text": "Vamos passear pelo jardim!"
+    }
+  ],
+  "coresGrew": [
+    {
+      "lang": "pt-BR",
+      "text": "O jardim floresceu!"
+    }
   ]
 }

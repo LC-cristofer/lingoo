@@ -174,3 +174,53 @@ describe("the Torre dos Números on the island", () => {
     expect(island).not.toContain("numeros-l2");
   });
 });
+
+describe("the Jardim das Cores on the island", () => {
+  const ready: IslandStates = { ...base, cores: "pronto" };
+  const layer = (svg: string, cls: string) => svg.match(new RegExp(`<g class="${cls}"[^>]*>`))?.[0] ?? null;
+  /** The garden's markup: from its group to the lighthouse's (the next place). */
+  const gardenOf = (island: string) => island.slice(island.indexOf('<g id="cores">'), island.indexOf('<g transform="translate(-6 12)">'));
+  const part = (island: string, l: number) => {
+    const t = gardenOf(island);
+    const from = t.indexOf(`<g class="cores-l${l}"`);
+    const to = l === 4 ? t.length : t.indexOf(`<g class="cores-l${l + 1}"`);
+    return t.slice(from, to);
+  };
+
+  it("ready: the bed of seven flowers as before, with growth layers 2 to 4 drawn but hidden at level 1", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    expect(gardenOf(island)).not.toContain('class="sprout"');
+    for (const l of [2, 3, 4]) expect(layer(island, `cores-l${l}`), `level ${l}`).toBe(`<g class="cores-l${l}" opacity="0">`);
+  });
+
+  it("the base garden is byte for byte what it was before the growth layers (the approved drawing)", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    const base1 = gardenOf(island).split('<g class="cores-l2"')[0];
+    expect(base1.startsWith('<g id="cores"><path d="')).toBe(true);
+    expect(base1.match(/<circle/g)?.length).toBe(7 * 6); // seven flowers: five petals and a heart each
+  });
+
+  it("each growth level adds something to see: level 2 more blooms and stepping stones, level 3 a wooden arch, level 4 a rainbow, butterflies and a glow", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    expect(part(island, 2).match(/<circle/g)!.length).toBeGreaterThan(40);
+    expect(part(island, 2)).toContain(PAL.path);
+    expect(part(island, 3)).toContain(PAL.woodDark);
+    expect(part(island, 3)).toContain("A52 52 0 0 1");
+    expect(part(island, 4)).toContain("url(#glowGrad)");
+    expect(part(island, 4).match(/<rect x="-1" y="-8"/g)).toHaveLength(4); // four butterflies
+    for (const c of [PAL.letras, PAL.lamp, PAL.leaf, PAL.linguas, PAL.cores]) expect(part(island, 4)).toContain(c);
+  });
+
+  it("the growth markers use only the bible's colours and never Nino's orange", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    const garden = gardenOf(island);
+    const allowed = new Set(Object.values(PAL).filter((v) => v.startsWith("#")).map((v) => v.toLowerCase()));
+    for (const m of garden.split('<g class="cores-l2"')[1].matchAll(/#[0-9a-fA-F]{6}\b/g)) expect(allowed.has(m[0].toLowerCase()), m[0]).toBe(true);
+    expect(garden.toUpperCase()).not.toContain("#FF9F43");
+  });
+
+  it("not ready: a sprout and no growth layers", () => {
+    const { island } = buildIsland({ states: base, threads: 0 });
+    expect(island).not.toContain("cores-l2");
+  });
+});

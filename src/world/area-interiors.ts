@@ -7,6 +7,7 @@
    - its own ids carry a prefix of their own (never clashing with the island's, the farol's or the tree's).
    A place registers its interior here (Tasks 2-4); a place without one has no screen yet. */
 import type { SimpleArea } from "@/domain/letras/area";
+import { JARDIM_INTERIOR } from "./jardim-interior";
 import { TORRE_INTERIOR } from "./torre-interior";
 
 export type AreaInterior = {
@@ -22,4 +23,5 @@ export type AreaInterior = {
 
 export const AREA_INTERIORS: Partial<Record<SimpleArea, AreaInterior>> = {
   numeros: TORRE_INTERIOR,
+  cores: JARDIM_INTERIOR,
 };

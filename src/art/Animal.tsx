@@ -40,7 +40,9 @@ import { Hen } from "./words/Hen";
 import { MapWord } from "./words/MapWord";
 import { Net } from "./words/Net";
 import { Glyph, glyphText } from "./glyphs/Glyph";
-import { CountCard, countLabel, isCountCard } from "./glyphs/NumberCards";
+import { ColorCard, BallCard, colorLabel, isBallCard, isColorCard } from "./glyphs/ColorCards";
+import { CARD_VIEW_BOX, CountCard, countLabel, isCountCard } from "./glyphs/NumberCards";
+import { Rainbow } from "./words/Rainbow";
 import { Star } from "./words/Star";
 import { SUN, Sparkle } from "./shared";
 
@@ -89,11 +91,12 @@ const DRAWINGS: Partial<Record<ArtId, ComponentType>> = {
   map: MapWord,
   net: Net,
   star: Star,
+  rainbow: Rainbow,
 };
 
 /** The English word each drawing stands for: its accessible name. */
 export const ART_WORDS = Object.fromEntries(
-  artIdSchema.options.map((id) => [id, DRAWINGS[id] ? id : isCountCard(id) ? countLabel(id) : glyphText(id)]),
+  artIdSchema.options.map((id) => [id, DRAWINGS[id] ? id : isCountCard(id) ? countLabel(id) : isColorCard(id) || isBallCard(id) ? colorLabel(id) : glyphText(id)]),
 ) as Record<ArtId, string>;
 
 function Glow() {
@@ -115,9 +118,11 @@ function Glow() {
 export function Animal({ id, size = 200, glow = false }: { id: ArtId; size?: number; glow?: boolean }) {
   // Letter and word cards are glyph cards; every picture word has its own drawing.
   const Drawing = DRAWINGS[id];
+  // The count and colour cards are drawn card-sized: a tighter frame keeps their apples and splashes big at phone size.
+  const card = isCountCard(id) || isColorCard(id);
   return (
     <svg
-      viewBox={VIEW_BOX}
+      viewBox={card ? CARD_VIEW_BOX : VIEW_BOX}
       width={size}
       height={size}
       role="img"
@@ -128,7 +133,7 @@ export function Animal({ id, size = 200, glow = false }: { id: ArtId; size?: num
       className="art-animal"
     >
       {glow ? <Glow /> : null}
-      {Drawing ? <Drawing /> : isCountCard(id) ? <CountCard id={id} /> : <Glyph id={id} />}
+      {Drawing ? <Drawing /> : isCountCard(id) ? <CountCard id={id} /> : isColorCard(id) ? <ColorCard id={id} /> : isBallCard(id) ? <BallCard id={id} /> : <Glyph id={id} />}
     </svg>
   );
 }

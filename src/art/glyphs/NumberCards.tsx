@@ -10,6 +10,9 @@ const EDGE = "#E9D9BD";
 const RED = "#EF5B4F";
 const RED_DARK = "#D6453F";
 
+/** The frame of the Torre and Jardim cards: tight on the card, so the apples and splashes fill the tile at phone size (the letter cards keep the shared frame). */
+export const CARD_VIEW_BOX = "4 12 192 192";
+
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
 export const isNumberCard = (id: ArtId): boolean => id.startsWith("num-");

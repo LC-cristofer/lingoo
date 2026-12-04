@@ -76,6 +76,9 @@ function routeEnds(d: string): [[number, number], [number, number]] {
   return [[n[0], n[1]], [n[n.length - 2], n[n.length - 1]]];
 }
 
+/** The places that grow on the island in levels 2 to 4 (layers `<area>-l2..4`, faded in from `fx.placeLevel`). */
+const GROWN = ["numeros", "cores"] as const;
+
 export function createStage(host: HTMLElement, o: StageOptions): Stage {
   const tl = createTimeline();
   const isIsland = o.scene === "island";
@@ -100,7 +103,7 @@ export function createStage(host: HTMLElement, o: StageOptions): Stage {
   let layers: { el: SVGSVGElement; k: number }[] = [];
   let isl: SVGSVGElement | null = null, far: SVGSVGElement | null = null, inter: SVGSVGElement | null = null;
   if (isIsland) {
-    const art = buildIsland({ states: o.states, threads: o.threads, arvoreLevel: o.arvoreLevel ?? 1, numerosLevel: o.placeLevels?.numeros ?? 1 });
+    const art = buildIsland({ states: o.states, threads: o.threads, arvoreLevel: o.arvoreLevel ?? 1, numerosLevel: o.placeLevels?.numeros ?? 1, coresLevel: o.placeLevels?.cores ?? 1 });
     skySvg = svgEl(`<defs><linearGradient id="stageSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset=".55"/><stop offset="1"/></linearGradient></defs><rect width="1000" height="1000" fill="url(#stageSkyG)"/>`, "Lsky", "stage-sky");
     skySvg.setAttribute("preserveAspectRatio", "none");
     skyStops.push(...(skySvg.querySelectorAll("stop") as unknown as SVGStopElement[]));
@@ -138,7 +141,7 @@ export function createStage(host: HTMLElement, o: StageOptions): Stage {
     ff: isl ? [...isl.querySelectorAll(".ff")] : [], bf: isl ? [...isl.querySelectorAll(".bfly")] : [],
     sprouts: isl ? [...isl.querySelectorAll(".sprout")] : [],
     treeLayers: isl ? [2, 3, 4].map(l => isl!.querySelector(`.arvore-l${l}`)) : [],
-    towerLayers: isl ? [2, 3, 4].map(l => isl!.querySelector(`.numeros-l${l}`)) : [],
+    growth: GROWN.map(area => (isl ? [2, 3, 4].map(l => isl!.querySelector(`.${area}-l${l}`)) : [])),
     treeLights: q("#arvore-lights"), treeAura: q("#arvore-aura"), treeSway: isl?.querySelector("#letras .sway") ?? null,
     sways: all(roots, ".sway"), drifts: all(roots, ".drift"), bobs: all(roots, ".bob"), dangles: all(roots, ".dangle"),
     lanterns: all(roots, ".lantern-swing"), ripples: all(roots, ".ripple"),
@@ -183,8 +186,9 @@ export function createStage(host: HTMLElement, o: StageOptions): Stage {
 
   // ---- world ----
   let lastNight = -1;
-  // the Torre's growth layers fade in towards fx.placeLevel.numeros (the first frame starts where it is: no growing on arrival)
-  let towerV: number[] | null = null, lastT = 0;
+  // the simple places' growth layers (the tower's, the garden's) fade in towards fx.placeLevel[area] (the first frame starts where it is: no growing on arrival)
+  const growthV: (number[] | null)[] = GROWN.map(() => null);
+  let lastT = 0;
   function renderWorld(t: number) {
     const n = env.night, red = env.reduced, lv = env.farolLevel;
     if (isIsland) {
@@ -226,16 +230,20 @@ export function createStage(host: HTMLElement, o: StageOptions): Stage {
         g?.setAttribute("transform", v < 1 ? `translate(0 ${((1 - v) * -12).toFixed(1)})` : "");
       });
       {
-        const lvl = fx.placeLevel.numeros ?? 1;
-        const target = [2, 3, 4].map(l => (lvl >= l ? 1 : 0));
-        const step = towerV && !red ? Math.min(1, Math.max(0, t - lastT) / 420) : 1;
-        towerV = towerV ? towerV.map((v, i) => (Math.abs(target[i] - v) < 0.004 ? target[i] : v + (target[i] - v) * step)) : target;
-        lastT = t;
-        els.towerLayers.forEach((g, i) => {
-          const v = towerV![i];
-          g?.setAttribute("opacity", v.toFixed(3));
-          g?.setAttribute("transform", v < 1 ? `translate(0 ${((1 - v) * -10).toFixed(1)})` : "");
+        const dt = Math.max(0, t - lastT);
+        GROWN.forEach((area, k) => {
+          const lvl = fx.placeLevel[area] ?? 1;
+          const target = [2, 3, 4].map(l => (lvl >= l ? 1 : 0));
+          const prev = growthV[k];
+          const step = prev && !red ? Math.min(1, dt / 420) : 1;
+          const now = prev ? prev.map((v, i) => (Math.abs(target[i] - v) < 0.004 ? target[i] : v + (target[i] - v) * step)) : target;
+          growthV[k] = now;
+          els.growth[k].forEach((g, i) => {
+            g?.setAttribute("opacity", now[i].toFixed(3));
+            g?.setAttribute("transform", now[i] < 1 ? `translate(0 ${((1 - now[i]) * -10).toFixed(1)})` : "");
+          });
         });
+        lastT = t;
       }
       setOp(els.treeLights, Math.min(1, fx.arvore[1] ?? 0));
       // in flower the crown glows from dusk on

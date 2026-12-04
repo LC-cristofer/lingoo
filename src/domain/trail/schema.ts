@@ -29,9 +29,13 @@ export const PICTURE_IDS = [
 export const NUMBER_IDS = ["num-1", "num-2", "num-3", "num-4", "num-5", "num-6", "num-7", "num-8", "num-9", "num-10"] as const;
 /** Count cards: N small drawn apples in a tidy grid ("count-3" is three apples), no text. */
 export const COUNT_IDS = ["count-1", "count-2", "count-3", "count-4", "count-5", "count-6", "count-7", "count-8", "count-9", "count-10"] as const;
-/** Drawings made for a place's sticker (not words of the letters tree): the Torre's number star. */
-export const EXTRA_PICTURE_IDS = ["star"] as const;
-export const artIdSchema = z.enum([...ANIMAL_IDS, ...LETTER_IDS, ...WORD_IDS, ...PICTURE_IDS, ...NUMBER_IDS, ...COUNT_IDS, ...EXTRA_PICTURE_IDS]);
+/** Colour splash cards (a splash of paint on a card, no text): "color-blue" is blue. */
+export const COLOR_IDS = ["color-red", "color-blue", "color-yellow", "color-green", "color-orange", "color-purple", "color-pink", "color-brown", "color-black", "color-white"] as const;
+/** Coloured balls: one ball shape in each colour ("ball-blue"); the plain `ball` picture is another drawing. */
+export const BALL_IDS = ["ball-red", "ball-blue", "ball-yellow", "ball-green", "ball-orange", "ball-purple", "ball-pink", "ball-brown", "ball-black", "ball-white"] as const;
+/** Drawings made for a place's sticker (not words of the letters tree): the Torre's number star, the Jardim's rainbow. */
+export const EXTRA_PICTURE_IDS = ["star", "rainbow"] as const;
+export const artIdSchema = z.enum([...ANIMAL_IDS, ...LETTER_IDS, ...WORD_IDS, ...PICTURE_IDS, ...NUMBER_IDS, ...COUNT_IDS, ...COLOR_IDS, ...BALL_IDS, ...EXTRA_PICTURE_IDS]);
 export const sceneIdSchema = z.enum([
   "forest-walk",
   "forest-bear",
@@ -41,6 +45,7 @@ export const sceneIdSchema = z.enum([
   "forest-goodbye",
   "tree-room",
   "tower-room",
+  "garden-room",
 ]);
 
 const wordSchema = z.object({

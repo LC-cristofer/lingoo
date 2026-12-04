@@ -281,12 +281,47 @@ function numberTower(state: PlaceState, level: TreeLevel = 1): string {
   g += towerGrowth(x, b, level) + `</g>`;
   return g;
 }
-function garden(state: PlaceState): string {
+/** A five-petal bloom with its stem (the garden's growth uses the palette's own gold for the heart). */
+function bloom(x: number, y: number, c: string, k = 1.6): string {
+  return `<path d="M${f1(x)} ${f1(y)} q-1 -6 0 -10" stroke="${PAL.leafDark}" stroke-width="${f1(2 * k)}" fill="none" stroke-linecap="round"/>` +
+    `<g fill="${c}">${[0, 72, 144, 216, 288].map(a => `<circle cx="${f1(x + Math.cos(a * Math.PI / 180) * 4 * k)}" cy="${f1(y - 11 * k + Math.sin(a * Math.PI / 180) * 4 * k)}" r="${f1(3.4 * k)}"/>`).join("")}</g><circle cx="${f1(x)}" cy="${f1(y - 11 * k)}" r="${f1(2.4 * k)}" fill="${PAL.lamp}"/>`;
+}
+/** The garden's growth layers (classes `cores-l2..4`): each is drawn always and shown from its level up (the stage fades them in from `fx.placeLevel.cores`). */
+function gardenGrowth(x: number, y: number, level: TreeLevel): string {
+  const cx = x, cy = y - 52; // the arch's centre: it stands over the bed
+  const onArc = (r: number, deg: number): [number, number] => [cx + r * Math.cos((deg * Math.PI) / 180), cy - r * Math.sin((deg * Math.PI) / 180)];
+  const butterfly = (bx: number, by: number, c: string, rot: number) =>
+    `<g transform="translate(${bx} ${by}) rotate(${rot})"><ellipse cx="-5" cy="-3" rx="6" ry="8" fill="${c}"/><ellipse cx="5" cy="-3" rx="6" ry="8" fill="${c}"/><ellipse cx="-4" cy="5" rx="4" ry="5" fill="${c}" opacity=".85"/><ellipse cx="4" cy="5" rx="4" ry="5" fill="${c}" opacity=".85"/><rect x="-1" y="-8" width="2" height="18" rx="1" fill="${PAL.ink}"/></g>`;
+  const sparkle = (sx: number, sy: number, r: number) => `<path d="M${sx} ${sy - r} L${f1(sx + r * 0.3)} ${f1(sy - r * 0.3)} L${sx + r} ${sy} L${f1(sx + r * 0.3)} ${f1(sy + r * 0.3)} L${sx} ${sy + r} L${f1(sx - r * 0.3)} ${f1(sy + r * 0.3)} L${sx - r} ${sy} L${f1(sx - r * 0.3)} ${f1(sy - r * 0.3)}Z" fill="${PAL.glow}"/>`;
+  // level 2: a second and third row of blooms in the bed, round stepping stones leading to it, a leafy bush at each end
+  const l2 = `<g class="cores-l2"${show(level >= 2)}>` +
+    [[-58, -20, PAL.lamp], [-30, -26, PAL.linguas], [0, -28, PAL.letras], [30, -26, PAL.cores], [58, -20, PAL.lamp], [-60, 18, PAL.letras], [-14, 22, PAL.linguas], [14, 24, PAL.letras], [60, 16, PAL.cores]].map(([dx, dy, c]) => bloom(x + (dx as number), y + (dy as number), c as string, 1.5)).join("") +
+    [[0, 44, 13], [-10, 62, 12], [8, 80, 11]].map(([dx, dy, r]) => `<ellipse cx="${x + dx}" cy="${y + dy}" rx="${r}" ry="${r * 0.45}" fill="${PAL.pathEdge}"/><ellipse cx="${x + dx}" cy="${y + dy - 2}" rx="${r - 1.5}" ry="${r * 0.4}" fill="${PAL.path}"/>`).join("") +
+    `<ellipse cx="${x - 86}" cy="${y + 6}" rx="18" ry="11" fill="${PAL.leafDark}"/><ellipse cx="${x - 86}" cy="${y + 2}" rx="15" ry="9" fill="${PAL.leaf}"/><ellipse cx="${x + 86}" cy="${y + 6}" rx="18" ry="11" fill="${PAL.leafDark}"/><ellipse cx="${x + 86}" cy="${y + 2}" rx="15" ry="9" fill="${PAL.leaf}"/></g>`;
+  // level 3: a little wooden arch over the bed, wreathed in leaves and blooms
+  const archBloom = ([[170, PAL.letras], [150, PAL.lamp], [128, PAL.cores], [105, PAL.linguas], [90, PAL.letras], [75, PAL.lamp], [52, PAL.cores], [30, PAL.linguas], [10, PAL.letras]] as [number, string][]).map(([deg, c]) => {
+    const [px, py] = onArc(52, deg);
+    return `<circle cx="${f1(px)}" cy="${f1(py)}" r="6" fill="${c}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="2.2" fill="${PAL.lamp === c ? PAL.cream : PAL.lamp}"/>`;
+  }).join("");
+  const leaves = Array.from({ length: 12 }, (_, i) => { const [px, py] = onArc(52, 6 + i * 15); return `<circle cx="${f1(px)}" cy="${f1(py)}" r="5.5" fill="${i % 2 ? PAL.leaf : PAL.leafLight}"/>`; }).join("");
+  const l3 = `<g class="cores-l3"${show(level >= 3)}>` + shadowAt(x, y + 6, 70, 12, 0.14) +
+    `<path d="M${x - 52} ${y + 4} V${cy} A52 52 0 0 1 ${x + 52} ${cy} V${y + 4}" stroke="${PAL.woodDark}" stroke-width="9" fill="none" stroke-linecap="round"/>` +
+    `<path d="M${x - 52} ${y + 4} V${cy} A52 52 0 0 1 ${x + 52} ${cy} V${y + 4}" stroke="${PAL.woodLight}" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".8"/>` +
+    leaves + archBloom + `</g>`;
+  // level 4: the garden glows, a little rainbow rises behind the arch, butterflies and sparkles
+  const bands = [PAL.letras, PAL.lamp, PAL.leaf, PAL.linguas, PAL.cores];
+  const rainbow = bands.map((c, i) => { const r = 66 + i * 7; return `<path d="M${x - r} ${y - 20} V${cy} A${r} ${r} 0 0 1 ${x + r} ${cy} V${y - 20}" stroke="${c}" stroke-width="6.5" fill="none" opacity=".9"/>`; }).join("");
+  const l4 = `<g class="cores-l4"${show(level >= 4)}><circle cx="${x}" cy="${cy}" r="130" fill="url(#glowGrad)" opacity=".3"/>${rainbow}` +
+    butterfly(x - 96, y - 64, PAL.letras, -20) + butterfly(x + 100, y - 40, PAL.linguas, 18) + butterfly(x + 24, y - 120, PAL.cores, 8) + butterfly(x - 40, y - 30, PAL.lamp, -10) +
+    sparkle(x - 110, y - 100, 9) + sparkle(x + 112, y - 92, 10) + sparkle(x + 8, y - 154, 8) + sparkle(x - 74, y - 138, 7) + `</g>`;
+  return l2 + l3 + l4;
+}
+function garden(state: PlaceState, level: TreeLevel = 1): string {
   const x = 262, y = 1222;
   if (state !== "pronto") return `<g id="cores">${sprout(x, y, "●▲■", PAL.coresDark)}</g>`;
   let g = `<g id="cores">` + `<path d="${blob(x, y, 70, 22, 9, 0.12, 51)}" fill="${PAL.soilMid}"/>`;
   ([[-46, -6, PAL.letras], [-24, 2, PAL.lamp], [0, -4, PAL.cores], [24, 2, PAL.linguas], [46, -6, PAL.letras], [-34, 10, PAL.cores], [34, 10, PAL.lamp]] as [number, number, string][]).forEach(([dx, dy, c]) => g += flower(x + dx, y + dy, c, 1.6));
-  g += `</g>`;
+  g += gardenGrowth(x, y, level) + `</g>`;
   return g;
 }
 function pond(state: PlaceState): string {
@@ -320,7 +355,7 @@ function nightLights(level: TreeLevel = 1): string {
 }
 
 /* ---------- layers ---------- */
-export function buildIsland(o: { states: IslandStates; threads: Threads; arvoreLevel?: TreeLevel; numerosLevel?: TreeLevel }): { far: string; mid: string; island: string; near: string } {
+export function buildIsland(o: { states: IslandStates; threads: Threads; arvoreLevel?: TreeLevel; numerosLevel?: TreeLevel; coresLevel?: TreeLevel }): { far: string; mid: string; island: string; near: string } {
   const st = { ...o.states, threads: o.threads };
   const treeLevel = o.arvoreLevel ?? 1;
   const far = `<g id="sun"><circle cx="330" cy="520" r="90" fill="#FFF6D8" opacity=".55"/><circle cx="330" cy="520" r="44" fill="#FFF3C4"/></g>` +
@@ -333,7 +368,7 @@ export function buildIsland(o: { states: IslandStates; threads: Threads; arvoreL
     `<g id="islandBase">${floatingRocks()}${islandBase()}</g>` +
     `<g id="decorBack">${tree(372, 800, 0.95, 4)}${tree(642, 796, 1.0, 5)}${tree(118, 1070, 1.0, 6)}${tree(910, 1010, 0.85, 7)}${bush(160, 960, 1)}${bush(830, 1020, 0.9)}${rock(700, 866)}${tuft(330, 880)}${tuft(690, 884)}${tree(340, 1350, 0.8, 8)}${tree(470, 1170, 0.7, 9)}${bush(690, 1250, 0.8)}${rock(650, 1080, 0.8, 11)}${mushrooms(612, 968)}${mushrooms(330, 1060)}<path d="${blob(452, 1096, 44, 14, 8, 0.2, 71)}" fill="${PAL.grassLight}"/>${flower(440, 1094, PAL.letras)}${flower(458, 1102, "#fff")}${flower(470, 1090, PAL.cores)}${flower(690, 1180, PAL.lamp)}${flower(706, 1188, "#fff")}</g>` +
     `<g id="pathsG">${paths()}</g>` +
-    `<g id="places"><g transform="translate(-15 -32)">${letterTree(st.letras, treeLevel)}</g><g transform="translate(32 -38)">${numberTower(st.numeros, o.numerosLevel ?? 1)}</g><g transform="translate(-60 80)">${pond(st.lago)}</g><g transform="translate(-22 -32)">${garden(st.cores)}</g><g transform="translate(-6 12)">${lighthouse()}</g></g>` +
+    `<g id="places"><g transform="translate(-15 -32)">${letterTree(st.letras, treeLevel)}</g><g transform="translate(32 -38)">${numberTower(st.numeros, o.numerosLevel ?? 1)}</g><g transform="translate(-60 80)">${pond(st.lago)}</g><g transform="translate(-22 -32)">${garden(st.cores, o.coresLevel ?? 1)}</g><g transform="translate(-6 12)">${lighthouse()}</g></g>` +
     `<g id="nestG" transform="translate(0 -190)">${stump()}${nestGrounds()}${nestBack()}<g id="slotNest"></g>${nestFront(st.threads)}${lantern()}</g><g id="butterflies">${butterfly(0)}${butterfly(1)}</g>` +
     `<g id="decorFront">${bush(120, 1330, 1.1)}${bush(440, 1450, 0.9)}${bush(860, 1340, 0.8)}${bush(210, 1410, 0.8)}${rock(300, 1420, 1.1, 8)}${rock(780, 1420, 0.9, 9)}${flower(140, 1232, PAL.letras)}${flower(160, 1248, PAL.lamp)}${flower(450, 1300, PAL.cores)}${flower(720, 1200, "#fff")}${flower(740, 1212, PAL.letras)}${flower(680, 1440, PAL.lamp)}${tuft(470, 1380)}${tuft(300, 1330)}${tuft(700, 1460)}</g>` +
     `<g id="slotActors"></g>` +

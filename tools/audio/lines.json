@@ -54,6 +54,16 @@
     "text": "Você terminou a unidade dos animais da floresta!"
   },
   {
+    "id": "0818ea3939de3ac5",
+    "lang": "en-US",
+    "text": "black!"
+  },
+  {
+    "id": "0818fc3939de595b",
+    "lang": "en-US",
+    "text": "black?"
+  },
+  {
     "id": "086e44cc7bd22758",
     "lang": "pt-BR",
     "text": "Onde está? Toque!"
@@ -72,6 +82,11 @@
     "id": "0a65073b983daea5",
     "lang": "pt-BR",
     "text": "Toque no"
+  },
+  {
+    "id": "0b541481d1254a09",
+    "lang": "en-US",
+    "text": "purple ball!"
   },
   {
     "id": "0c01d74c5952488f",
@@ -128,6 +143,11 @@
     "id": "0e3846549ab30a1c",
     "lang": "pt-BR",
     "text": "Boa noite! Amanhã a gente brinca mais."
+  },
+  {
+    "id": "10804a6c23730625",
+    "lang": "en-US",
+    "text": "A big red flower!"
   },
   {
     "id": "115155d6d94f7777",
@@ -254,6 +274,11 @@
     "text": "Ligue cada animal ao nome dele!"
   },
   {
+    "id": "24742313fb280506",
+    "lang": "en-US",
+    "text": "black ball!"
+  },
+  {
     "id": "24dfa0a5b598f4ba",
     "lang": "pt-BR",
     "text": "Essa é a aranha. Em inglês:"
@@ -302,6 +327,21 @@
     "id": "27e4966c8dd2752b",
     "lang": "en-US",
     "text": "Yes! You remembered!"
+  },
+  {
+    "id": "295614c2fd40eca3",
+    "lang": "en-US",
+    "text": "blue ball!"
+  },
+  {
+    "id": "29e0497cc150286b",
+    "lang": "en-US",
+    "text": "green?"
+  },
+  {
+    "id": "29e0577cc1504035",
+    "lang": "en-US",
+    "text": "green!"
   },
   {
     "id": "2aa531150d9a7152",
@@ -388,6 +428,16 @@
     "say_as": "Eye, Jay, Kay, Ell, M!"
   },
   {
+    "id": "33883594eb79b0ac",
+    "lang": "en-US",
+    "text": "yellow?"
+  },
+  {
+    "id": "33884b94eb79d60e",
+    "lang": "en-US",
+    "text": "yellow!"
+  },
+  {
     "id": "33ca77a442b13242",
     "lang": "en-US",
     "text": "I is for igloo!",
@@ -461,6 +511,11 @@
     "text": "Oi! Hoje vamos chegar ao fim do alfabeto!"
   },
   {
+    "id": "3941b12d69513f35",
+    "lang": "en-US",
+    "text": "brown ball!"
+  },
+  {
     "id": "3994987ee213e71a",
     "lang": "pt-BR",
     "text": "Você cantou com os animais da floresta!"
@@ -474,6 +529,11 @@
     "id": "3a25e3197e6943ea",
     "lang": "pt-BR",
     "text": "Tem cartões para treinar!"
+  },
+  {
+    "id": "3a2dcced94a05773",
+    "lang": "en-US",
+    "text": "A rainbow!"
   },
   {
     "id": "3a4cf53aef1a4738",
@@ -523,6 +583,16 @@
     "text": "Você lembrou de sete palavras!"
   },
   {
+    "id": "3f49c4d90e9e08fe",
+    "lang": "en-US",
+    "text": "blue!"
+  },
+  {
+    "id": "405709b43595a671",
+    "lang": "pt-BR",
+    "text": "Vamos passear pelo jardim!"
+  },
+  {
     "id": "40603c6c9a20a5cd",
     "lang": "pt-BR",
     "text": "Uma letra se escondeu! Qual sumiu?"
@@ -531,6 +601,11 @@
     "id": "41782f779032edab",
     "lang": "pt-BR",
     "text": "Você cantou o alfabeto!"
+  },
+  {
+    "id": "423869fcd4aa62a1",
+    "lang": "pt-BR",
+    "text": "No jardim, o gatinho achou uma flor."
   },
   {
     "id": "42dc1dd9c456f5ff",
@@ -568,6 +643,11 @@
     "lang": "en-US",
     "text": "U, V, W, X, Y, Z!",
     "say_as": "You, Vee, Double-u, Ex, Why, Zee!"
+  },
+  {
+    "id": "463165bb01626f93",
+    "lang": "pt-BR",
+    "text": "O jardim floresceu!"
   },
   {
     "id": "463a977f34c96525",
@@ -672,6 +752,16 @@
     "text": "two!"
   },
   {
+    "id": "501d87e26b44f42d",
+    "lang": "pt-BR",
+    "text": "Perto dela, uma bola."
+  },
+  {
+    "id": "5057c23be420bc36",
+    "lang": "en-US",
+    "text": "red ball!"
+  },
+  {
     "id": "522fba53b560f569",
     "lang": "pt-BR",
     "text": "História. Vamos!"
@@ -690,6 +780,11 @@
     "id": "552cdb3c0df24a97",
     "lang": "pt-BR",
     "text": "Você lembrou de uma palavra!"
+  },
+  {
+    "id": "55f3e94bd52a626c",
+    "lang": "en-US",
+    "text": "What a colorful garden!"
   },
   {
     "id": "56073ff19b79ce4b",
@@ -722,6 +817,11 @@
     "id": "58f30618a6638c65",
     "lang": "pt-BR",
     "text": "Uma aranha fazia sua teia, e um ratinho comia um queijo."
+  },
+  {
+    "id": "5a4e01cc53488ff7",
+    "lang": "pt-BR",
+    "text": "Vamos conhecer as cores! Primeiro:"
   },
   {
     "id": "5ae7012fdf7ea080",
@@ -958,9 +1058,19 @@
     "text": "sun!"
   },
   {
+    "id": "6a18c303df9381fc",
+    "lang": "en-US",
+    "text": "purple!"
+  },
+  {
     "id": "6cb249767c71711b",
     "lang": "en-US",
     "text": "Three little apples!"
+  },
+  {
+    "id": "6d42347a99b6d956",
+    "lang": "en-US",
+    "text": "A blue ball!"
   },
   {
     "id": "6e9d0690c05f731e",
@@ -987,6 +1097,11 @@
     "lang": "en-US",
     "text": "E, F, G, H!",
     "say_as": "Ee, Ef, Gee, Aitch!"
+  },
+  {
+    "id": "70ac9672f5af833c",
+    "lang": "en-US",
+    "text": "brown, black, white!"
   },
   {
     "id": "7171281d82600d86",
@@ -1017,6 +1132,16 @@
     "id": "7846e471aeef9c23",
     "lang": "pt-BR",
     "text": "Você cantou o alfabeto até o fim!"
+  },
+  {
+    "id": "798f51a3ae9261ec",
+    "lang": "en-US",
+    "text": "A yellow butterfly!"
+  },
+  {
+    "id": "79c0e13ea24b141d",
+    "lang": "pt-BR",
+    "text": "As últimas cores do jardim:"
   },
   {
     "id": "79f8b0fc25aa6c0a",
@@ -1215,9 +1340,19 @@
     "text": "It's a spider!"
   },
   {
+    "id": "9179b21a656e8f14",
+    "lang": "en-US",
+    "text": "white ball!"
+  },
+  {
     "id": "9223c4a674db5240",
     "lang": "pt-BR",
     "text": "Desafio. Vamos!"
+  },
+  {
+    "id": "9224bfc309a63d1d",
+    "lang": "pt-BR",
+    "text": "Esse é o Jardim das Cores!"
   },
   {
     "id": "9282b279f79d6cb0",
@@ -1263,6 +1398,11 @@
     "id": "954115e84dbcd267",
     "lang": "pt-BR",
     "text": "Vamos cantar os números em inglês! Escute e cante comigo!"
+  },
+  {
+    "id": "976e0d448c978a5e",
+    "lang": "en-US",
+    "text": "Blue, blue, blue!"
   },
   {
     "id": "980c9f0f1e8f3f31",
@@ -1312,10 +1452,20 @@
     "text": "map!"
   },
   {
+    "id": "99737b278f764d72",
+    "lang": "pt-BR",
+    "text": "E uma borboleta no ar."
+  },
+  {
     "id": "9a00eed37262c79f",
     "lang": "en-US",
     "text": "Now I know my A to M!",
     "say_as": "Now I know my Ey to M!"
+  },
+  {
+    "id": "9a88bd89d6ed54ed",
+    "lang": "en-US",
+    "text": "red, blue, yellow!"
   },
   {
     "id": "9b7831478dbfa5e5",
@@ -1341,6 +1491,16 @@
     "id": "9d35cc417177df53",
     "lang": "pt-BR",
     "text": "Lição três. Vamos!"
+  },
+  {
+    "id": "9e27296f0393f180",
+    "lang": "en-US",
+    "text": "brown!"
+  },
+  {
+    "id": "9e27476f0394247a",
+    "lang": "en-US",
+    "text": "brown?"
   },
   {
     "id": "9e31ab6027e8c8de",
@@ -1377,6 +1537,11 @@
     "id": "a06d180d64e2ff3f",
     "lang": "en-US",
     "text": "two apples!"
+  },
+  {
+    "id": "a0815ae22ae2de70",
+    "lang": "pt-BR",
+    "text": "Vamos conhecer as cores em inglês!"
   },
   {
     "id": "a0f838dff99862d0",
@@ -1609,6 +1774,11 @@
     "text": "Você descobriu com que letra as palavras começam!"
   },
   {
+    "id": "a7c34b27c5eca90f",
+    "lang": "en-US",
+    "text": "Red, red, red!"
+  },
+  {
     "id": "a7cb1989ab4bf5c3",
     "lang": "en-US",
     "text": "E is for egg!",
@@ -1665,6 +1835,11 @@
     "id": "ac3f44ef83e20f1c",
     "lang": "en-US",
     "text": "queen?"
+  },
+  {
+    "id": "ac537c81d7b1af4e",
+    "lang": "pt-BR",
+    "text": "Você cantou as cores!"
   },
   {
     "id": "ad9d53fc87e80e6f",
@@ -1746,6 +1921,11 @@
     "text": "Well done!"
   },
   {
+    "id": "b2f787058e38a8d2",
+    "lang": "en-US",
+    "text": "pink!"
+  },
+  {
     "id": "b39eca8ef575702c",
     "lang": "en-US",
     "text": "What's this? It's a mouse!"
@@ -1777,6 +1957,11 @@
     "text": "I can read! I can read!"
   },
   {
+    "id": "b7bb54b4c350720e",
+    "lang": "en-US",
+    "text": "Yellow, yellow, yellow!"
+  },
+  {
     "id": "b9e7a38db451273f",
     "lang": "pt-BR",
     "text": "Olha!"
@@ -1786,6 +1971,11 @@
     "lang": "en-US",
     "text": "An orange! Orange starts with O!",
     "say_as": "An orange! Orange starts with Oh!"
+  },
+  {
+    "id": "ba7e4a4d5c47802b",
+    "lang": "en-US",
+    "text": "white!"
   },
   {
     "id": "bb945ad612eeb7e6",
@@ -1857,6 +2047,16 @@
     "text": "Galho três: com que letra começa?"
   },
   {
+    "id": "c42963912c8e706b",
+    "lang": "en-US",
+    "text": "Red?"
+  },
+  {
+    "id": "c42971912c8e8835",
+    "lang": "en-US",
+    "text": "Red!"
+  },
+  {
     "id": "c42a15ba1adaf4db",
     "lang": "pt-BR",
     "text": "Perto do lago, pulava um sapo, e uma cobra tomava sol."
@@ -1886,6 +2086,11 @@
     "lang": "en-US",
     "text": "P is for pig!",
     "say_as": "Pee is for pig!"
+  },
+  {
+    "id": "c82c3abfab6abcd1",
+    "lang": "en-US",
+    "text": "green, orange, purple, pink!"
   },
   {
     "id": "c99a4e8b6ec1a115",
@@ -1918,6 +2123,11 @@
     "text": "A sun sticker!"
   },
   {
+    "id": "cb8e8c362d2a5b36",
+    "lang": "pt-BR",
+    "text": "De que cor era a borboleta? Toque na cor!"
+  },
+  {
     "id": "cba61d20391f3a73",
     "lang": "en-US",
     "text": "box!"
@@ -1948,6 +2158,11 @@
     "lang": "en-US",
     "text": "A, B, C, D!",
     "say_as": "Ey, Bee, See, Dee!"
+  },
+  {
+    "id": "cc7c9d79cdf793c2",
+    "lang": "pt-BR",
+    "text": "Agora mais cores do jardim:"
   },
   {
     "id": "cc8a4fbb95e56695",
@@ -2037,6 +2252,11 @@
     "id": "d69fd428e9b26e34",
     "lang": "pt-BR",
     "text": "O gatinho subiu no ônibus."
+  },
+  {
+    "id": "d78205f7cb7872d5",
+    "lang": "pt-BR",
+    "text": "Encontre a"
   },
   {
     "id": "d841c715700ae100",
@@ -2261,6 +2481,11 @@
     "text": "Vamos subir nos galhos!"
   },
   {
+    "id": "f2016602e1c5b17e",
+    "lang": "en-US",
+    "text": "Purple, pink, brown, black, white!"
+  },
+  {
     "id": "f2a776c2fb8482ba",
     "lang": "pt-BR",
     "text": "Você terminou o galho dois!"
@@ -2314,6 +2539,11 @@
     "say_as": "Kay is for kite!"
   },
   {
+    "id": "fa59126095184dd2",
+    "lang": "en-US",
+    "text": "Red, blue, yellow, green, orange!"
+  },
+  {
     "id": "faa5732bf1b9de2a",
     "lang": "en-US",
     "text": "The bus! B-U-S, bus!",
@@ -2346,6 +2576,11 @@
     "lang": "en-US",
     "text": "R is for rain!",
     "say_as": "Ar is for rain!"
+  },
+  {
+    "id": "ffc4d678b1488c4a",
+    "lang": "pt-BR",
+    "text": "Vamos cantar as cores em inglês! Escute e cante comigo!"
   },
   {
     "id": "fffb769feb0cdd82",

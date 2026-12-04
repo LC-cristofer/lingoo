@@ -1,0 +1,2515 @@
+{
+  "id": "cores-1",
+  "title": "Colors",
+  "banner": [
+    {
+      "lang": "pt-BR",
+      "text": "Vamos conhecer as cores em inglês!"
+    }
+  ],
+  "words": [
+    {
+      "id": "color-red",
+      "en": "red",
+      "pt": "vermelho",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Red!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "Red!"
+        }
+      ]
+    },
+    {
+      "id": "color-blue",
+      "en": "blue",
+      "pt": "azul",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "blue!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "blue!"
+        }
+      ]
+    },
+    {
+      "id": "color-yellow",
+      "en": "yellow",
+      "pt": "amarelo",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "yellow!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "yellow!"
+        }
+      ]
+    },
+    {
+      "id": "color-green",
+      "en": "green",
+      "pt": "verde",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "green!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "green!"
+        }
+      ]
+    },
+    {
+      "id": "color-orange",
+      "en": "orange",
+      "pt": "laranja",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "orange!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "orange!"
+        }
+      ]
+    },
+    {
+      "id": "color-purple",
+      "en": "purple",
+      "pt": "roxo",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "purple!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "purple!"
+        }
+      ]
+    },
+    {
+      "id": "color-pink",
+      "en": "pink",
+      "pt": "rosa",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "pink!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "pink!"
+        }
+      ]
+    },
+    {
+      "id": "color-brown",
+      "en": "brown",
+      "pt": "marrom",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "brown!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "brown!"
+        }
+      ]
+    },
+    {
+      "id": "color-black",
+      "en": "black",
+      "pt": "preto",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "black!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "black!"
+        }
+      ]
+    },
+    {
+      "id": "color-white",
+      "en": "white",
+      "pt": "branco",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "white!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "white!"
+        }
+      ]
+    },
+    {
+      "id": "ball-red",
+      "en": "red",
+      "pt": "vermelho",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Red!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "Red!"
+        }
+      ]
+    },
+    {
+      "id": "ball-blue",
+      "en": "blue",
+      "pt": "azul",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "blue!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "blue!"
+        }
+      ]
+    },
+    {
+      "id": "ball-yellow",
+      "en": "yellow",
+      "pt": "amarelo",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "yellow!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "yellow!"
+        }
+      ]
+    },
+    {
+      "id": "ball-orange",
+      "en": "orange",
+      "pt": "laranja",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "orange!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "orange!"
+        }
+      ]
+    },
+    {
+      "id": "ball-purple",
+      "en": "purple",
+      "pt": "roxo",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "purple!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "purple!"
+        }
+      ]
+    },
+    {
+      "id": "ball-pink",
+      "en": "pink",
+      "pt": "rosa",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "pink!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "pink!"
+        }
+      ]
+    },
+    {
+      "id": "ball-brown",
+      "en": "brown",
+      "pt": "marrom",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "brown!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "brown!"
+        }
+      ]
+    },
+    {
+      "id": "ball-black",
+      "en": "black",
+      "pt": "preto",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "black!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "black!"
+        }
+      ]
+    },
+    {
+      "id": "ball-white",
+      "en": "white",
+      "pt": "branco",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "white!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "white!"
+        }
+      ]
+    },
+    {
+      "id": "rainbow",
+      "en": "A rainbow!",
+      "pt": "figurinha",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "A rainbow!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "en-US",
+          "text": "A rainbow!"
+        }
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "kind": "song",
+      "id": "cores-1/song",
+      "title": "Música",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Vamos cantar as cores em inglês! Escute e cante comigo!"
+        }
+      ],
+      "bpm": 100,
+      "introBars": 1,
+      "lyrics": [
+        {
+          "bar": 1,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Red, blue, yellow, green, orange!"
+            }
+          ]
+        },
+        {
+          "bar": 3,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Purple, pink, brown, black, white!"
+            }
+          ]
+        },
+        {
+          "bar": 5,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Red, red, red!"
+            }
+          ],
+          "wordId": "color-red"
+        },
+        {
+          "bar": 7,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Blue, blue, blue!"
+            }
+          ],
+          "wordId": "color-blue"
+        },
+        {
+          "bar": 9,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Yellow, yellow, yellow!"
+            }
+          ],
+          "wordId": "color-yellow"
+        },
+        {
+          "bar": 11,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "What a colorful garden!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "listenTap",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque no"
+            },
+            {
+              "lang": "en-US",
+              "text": "Red!"
+            }
+          ],
+          "optionIds": [
+            "color-white",
+            "color-red"
+          ],
+          "answerId": "color-red"
+        },
+        {
+          "kind": "listenTap",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque no"
+            },
+            {
+              "lang": "en-US",
+              "text": "blue!"
+            }
+          ],
+          "optionIds": [
+            "color-white",
+            "color-blue"
+          ],
+          "answerId": "color-blue"
+        },
+        {
+          "kind": "listenTap",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque no"
+            },
+            {
+              "lang": "en-US",
+              "text": "yellow!"
+            }
+          ],
+          "optionIds": [
+            "color-white",
+            "color-yellow"
+          ],
+          "answerId": "color-yellow"
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você cantou as cores!"
+        }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "id": "cores-1/lesson-1",
+      "title": "Lição 1",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Vamos conhecer as cores! Primeiro:"
+        },
+        {
+          "lang": "en-US",
+          "text": "red, blue, yellow!"
+        }
+      ],
+      "wordIds": [
+        "color-red",
+        "color-blue",
+        "color-yellow"
+      ],
+      "exercises": [
+        {
+          "kind": "intro",
+          "wordId": "color-red",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Red!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Red!"
+                }
+              ],
+              "optionIds": [
+                "color-red",
+                "color-white"
+              ],
+              "answerId": "color-red"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Red!"
+                }
+              ],
+              "optionIds": [
+                "color-blue",
+                "color-red",
+                "color-white"
+              ],
+              "answerId": "color-red"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Red!"
+                }
+              ],
+              "optionIds": [
+                "color-white",
+                "color-yellow",
+                "color-red",
+                "color-blue"
+              ],
+              "answerId": "color-red"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "color-blue",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "blue!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "blue!"
+                }
+              ],
+              "optionIds": [
+                "color-blue",
+                "color-white"
+              ],
+              "answerId": "color-blue"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "blue!"
+                }
+              ],
+              "optionIds": [
+                "color-white",
+                "color-red",
+                "color-blue"
+              ],
+              "answerId": "color-blue"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "blue!"
+                }
+              ],
+              "optionIds": [
+                "color-white",
+                "color-yellow",
+                "color-blue",
+                "color-red"
+              ],
+              "answerId": "color-blue"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "color-yellow",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "yellow!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "yellow!"
+                }
+              ],
+              "optionIds": [
+                "color-white",
+                "color-yellow"
+              ],
+              "answerId": "color-yellow"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "yellow!"
+                }
+              ],
+              "optionIds": [
+                "color-yellow",
+                "color-white",
+                "color-green"
+              ],
+              "answerId": "color-yellow"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "yellow!"
+                }
+              ],
+              "optionIds": [
+                "color-green",
+                "color-yellow",
+                "color-blue",
+                "color-white"
+              ],
+              "answerId": "color-yellow"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "red ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-white",
+                "ball-red"
+              ],
+              "answerId": "ball-red"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "red ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-blue",
+                "ball-white",
+                "ball-red"
+              ],
+              "answerId": "ball-red"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "red ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-yellow",
+                "ball-white",
+                "ball-red",
+                "ball-blue"
+              ],
+              "answerId": "ball-red"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "blue ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-white",
+                "ball-blue"
+              ],
+              "answerId": "ball-blue"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "blue ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-blue",
+                "ball-white",
+                "ball-yellow"
+              ],
+              "answerId": "ball-blue"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "blue ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-blue",
+                "ball-white",
+                "ball-yellow",
+                "ball-red"
+              ],
+              "answerId": "ball-blue"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "color-red",
+            "color-blue",
+            "color-yellow"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "color-red",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "Red?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "color-yellow",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "green?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "color-red",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Red!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-blue",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "blue!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-yellow",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "yellow!"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Hoje você aprendeu:"
+        },
+        {
+          "lang": "en-US",
+          "text": "red, blue, yellow!"
+        }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "id": "cores-1/lesson-2",
+      "title": "Lição 2",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Agora mais cores do jardim:"
+        },
+        {
+          "lang": "en-US",
+          "text": "green, orange, purple, pink!"
+        }
+      ],
+      "wordIds": [
+        "color-green",
+        "color-orange",
+        "color-purple",
+        "color-pink"
+      ],
+      "exercises": [
+        {
+          "kind": "intro",
+          "wordId": "color-green",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "green!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "green!"
+                }
+              ],
+              "optionIds": [
+                "color-green",
+                "color-white"
+              ],
+              "answerId": "color-green"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "green!"
+                }
+              ],
+              "optionIds": [
+                "color-yellow",
+                "color-green",
+                "color-white"
+              ],
+              "answerId": "color-green"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "green!"
+                }
+              ],
+              "optionIds": [
+                "color-green",
+                "color-yellow",
+                "color-white",
+                "color-orange"
+              ],
+              "answerId": "color-green"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "color-orange",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "orange!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "orange!"
+                }
+              ],
+              "optionIds": [
+                "color-white",
+                "color-orange"
+              ],
+              "answerId": "color-orange"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "orange!"
+                }
+              ],
+              "optionIds": [
+                "color-green",
+                "color-orange",
+                "color-white"
+              ],
+              "answerId": "color-orange"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "orange!"
+                }
+              ],
+              "optionIds": [
+                "color-purple",
+                "color-orange",
+                "color-green",
+                "color-white"
+              ],
+              "answerId": "color-orange"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "color-purple",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "purple!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "purple!"
+                }
+              ],
+              "optionIds": [
+                "color-red",
+                "color-purple"
+              ],
+              "answerId": "color-purple"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "purple!"
+                }
+              ],
+              "optionIds": [
+                "color-orange",
+                "color-red",
+                "color-purple"
+              ],
+              "answerId": "color-purple"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "purple!"
+                }
+              ],
+              "optionIds": [
+                "color-pink",
+                "color-purple",
+                "color-red",
+                "color-orange"
+              ],
+              "answerId": "color-purple"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "color-pink",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "pink!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "pink!"
+                }
+              ],
+              "optionIds": [
+                "color-pink",
+                "color-red"
+              ],
+              "answerId": "color-pink"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "pink!"
+                }
+              ],
+              "optionIds": [
+                "color-brown",
+                "color-pink",
+                "color-red"
+              ],
+              "answerId": "color-pink"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "pink!"
+                }
+              ],
+              "optionIds": [
+                "color-pink",
+                "color-red",
+                "color-brown",
+                "color-purple"
+              ],
+              "answerId": "color-pink"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "color-green",
+            "color-orange",
+            "color-purple",
+            "color-pink"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "color-green",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "green?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "color-pink",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "brown?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "color-green",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "green!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-orange",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "orange!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-purple",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "purple!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-pink",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "pink!"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Hoje você aprendeu:"
+        },
+        {
+          "lang": "en-US",
+          "text": "green, orange, purple, pink!"
+        }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "id": "cores-1/lesson-3",
+      "title": "Lição 3",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "As últimas cores do jardim:"
+        },
+        {
+          "lang": "en-US",
+          "text": "brown, black, white!"
+        }
+      ],
+      "wordIds": [
+        "color-brown",
+        "color-black",
+        "color-white"
+      ],
+      "exercises": [
+        {
+          "kind": "intro",
+          "wordId": "color-brown",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "brown!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "brown!"
+                }
+              ],
+              "optionIds": [
+                "color-red",
+                "color-brown"
+              ],
+              "answerId": "color-brown"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "brown!"
+                }
+              ],
+              "optionIds": [
+                "color-red",
+                "color-pink",
+                "color-brown"
+              ],
+              "answerId": "color-brown"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "brown!"
+                }
+              ],
+              "optionIds": [
+                "color-pink",
+                "color-red",
+                "color-brown",
+                "color-black"
+              ],
+              "answerId": "color-brown"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "color-black",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "black!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "black!"
+                }
+              ],
+              "optionIds": [
+                "color-red",
+                "color-black"
+              ],
+              "answerId": "color-black"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "black!"
+                }
+              ],
+              "optionIds": [
+                "color-black",
+                "color-brown",
+                "color-red"
+              ],
+              "answerId": "color-black"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "black!"
+                }
+              ],
+              "optionIds": [
+                "color-black",
+                "color-white",
+                "color-brown",
+                "color-red"
+              ],
+              "answerId": "color-black"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "color-white",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "white!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "white!"
+                }
+              ],
+              "optionIds": [
+                "color-white",
+                "color-red"
+              ],
+              "answerId": "color-white"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "white!"
+                }
+              ],
+              "optionIds": [
+                "color-white",
+                "color-red",
+                "color-black"
+              ],
+              "answerId": "color-white"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "white!"
+                }
+              ],
+              "optionIds": [
+                "color-black",
+                "color-brown",
+                "color-red",
+                "color-white"
+              ],
+              "answerId": "color-white"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "brown ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-brown",
+                "ball-red"
+              ],
+              "answerId": "ball-brown"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "brown ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-pink",
+                "ball-red",
+                "ball-brown"
+              ],
+              "answerId": "ball-brown"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "brown ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-brown",
+                "ball-black",
+                "ball-red",
+                "ball-pink"
+              ],
+              "answerId": "ball-brown"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "black ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-red",
+                "ball-black"
+              ],
+              "answerId": "ball-black"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "black ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-red",
+                "ball-white",
+                "ball-black"
+              ],
+              "answerId": "ball-black"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "black ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-white",
+                "ball-black",
+                "ball-brown",
+                "ball-red"
+              ],
+              "answerId": "ball-black"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "color-brown",
+            "color-black",
+            "color-white"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "color-brown",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "brown?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "color-white",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "black?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "color-brown",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "brown!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-black",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "black!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-white",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "white!"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Hoje você aprendeu:"
+        },
+        {
+          "lang": "en-US",
+          "text": "brown, black, white!"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "id": "cores-1/story",
+      "title": "O jardim do gatinho",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Hora da história! Primeiro, vamos lembrar as figuras."
+        }
+      ],
+      "warmup": {
+        "kind": "matchPairs",
+        "prompt": [
+          {
+            "lang": "pt-BR",
+            "text": "Ligue cada figura à palavra!"
+          }
+        ],
+        "wordIds": [
+          "color-red",
+          "color-blue",
+          "color-yellow"
+        ]
+      },
+      "pages": [
+        {
+          "scene": "garden-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "No jardim, o gatinho achou uma flor."
+            },
+            {
+              "lang": "en-US",
+              "text": "A big red flower!"
+            }
+          ],
+          "hotspots": [
+            {
+              "wordId": "color-red",
+              "x": 0.68,
+              "y": 0.62
+            }
+          ]
+        },
+        {
+          "scene": "garden-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Perto dela, uma bola."
+            },
+            {
+              "lang": "en-US",
+              "text": "A blue ball!"
+            }
+          ],
+          "hotspots": [
+            {
+              "wordId": "color-red",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "wordId": "color-blue",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        },
+        {
+          "scene": "garden-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "E uma borboleta no ar."
+            },
+            {
+              "lang": "en-US",
+              "text": "A yellow butterfly!"
+            }
+          ],
+          "hotspots": [
+            {
+              "wordId": "color-blue",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "wordId": "color-yellow",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        }
+      ],
+      "question": {
+        "kind": "listenTap",
+        "prompt": [
+          {
+            "lang": "pt-BR",
+            "text": "De que cor era a borboleta? Toque na cor!"
+          }
+        ],
+        "optionIds": [
+          "color-blue",
+          "color-yellow"
+        ],
+        "answerId": "color-yellow"
+      },
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Well done!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você ouviu uma história em inglês!"
+        }
+      ]
+    },
+    {
+      "kind": "challenge",
+      "id": "cores-1/challenge",
+      "title": "Desafio",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "É hora do desafio! Mostre tudo o que você aprendeu!"
+        }
+      ],
+      "wordIds": [
+        "color-blue",
+        "color-green",
+        "color-red",
+        "color-pink",
+        "color-yellow",
+        "color-white"
+      ],
+      "exercises": [
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "pink!"
+                }
+              ],
+              "optionIds": [
+                "color-red",
+                "color-pink"
+              ],
+              "answerId": "color-pink"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "pink!"
+                }
+              ],
+              "optionIds": [
+                "color-purple",
+                "color-red",
+                "color-pink"
+              ],
+              "answerId": "color-pink"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "pink!"
+                }
+              ],
+              "optionIds": [
+                "color-purple",
+                "color-brown",
+                "color-red",
+                "color-pink"
+              ],
+              "answerId": "color-pink"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "white ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-red",
+                "ball-white"
+              ],
+              "answerId": "ball-white"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "white ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-red",
+                "ball-white",
+                "ball-black"
+              ],
+              "answerId": "ball-white"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "white ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-black",
+                "ball-brown",
+                "ball-white",
+                "ball-red"
+              ],
+              "answerId": "ball-white"
+            }
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "color-yellow",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "yellow?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Red!"
+                }
+              ],
+              "optionIds": [
+                "color-red",
+                "color-white"
+              ],
+              "answerId": "color-red"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Red!"
+                }
+              ],
+              "optionIds": [
+                "color-red",
+                "color-blue",
+                "color-white"
+              ],
+              "answerId": "color-red"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Red!"
+                }
+              ],
+              "optionIds": [
+                "color-white",
+                "color-red",
+                "color-yellow",
+                "color-blue"
+              ],
+              "answerId": "color-red"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "color-black",
+            "color-green",
+            "color-purple",
+            "color-brown"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "color-green",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "orange?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "purple ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-purple",
+                "ball-red"
+              ],
+              "answerId": "ball-purple"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "purple ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-purple",
+                "ball-orange",
+                "ball-red"
+              ],
+              "answerId": "ball-purple"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Encontre a"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "purple ball!"
+                }
+              ],
+              "optionIds": [
+                "ball-red",
+                "ball-orange",
+                "ball-pink",
+                "ball-purple"
+              ],
+              "answerId": "ball-purple"
+            }
+          ]
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "color-pink",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "pink!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-white",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "white!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-yellow",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "yellow!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-red",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Red!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-black",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "black!"
+                }
+              ]
+            },
+            {
+              "wordId": "color-green",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "green!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "brown!"
+                }
+              ],
+              "optionIds": [
+                "color-brown",
+                "color-red"
+              ],
+              "answerId": "color-brown"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "brown!"
+                }
+              ],
+              "optionIds": [
+                "color-red",
+                "color-brown",
+                "color-pink"
+              ],
+              "answerId": "color-brown"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "brown!"
+                }
+              ],
+              "optionIds": [
+                "color-pink",
+                "color-red",
+                "color-brown",
+                "color-black"
+              ],
+              "answerId": "color-brown"
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você completou o desafio!"
+        }
+      ],
+      "sticker": {
+        "id": "sticker-cores-rainbow",
+        "art": "rainbow",
+        "name": [
+          {
+            "lang": "en-US",
+            "text": "A rainbow!"
+          }
+        ]
+      }
+    }
+  ]
+}

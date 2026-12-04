@@ -101,5 +101,13 @@
     "hasContent": true,
     "island": "descoberta",
     "area": "numeros"
+  },
+  {
+    "unitId": "cores-1",
+    "title": "Cores do jardim",
+    "icon": "🌷",
+    "hasContent": true,
+    "island": "descoberta",
+    "area": "cores"
   }
 ]

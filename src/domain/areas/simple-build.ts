@@ -64,7 +64,9 @@ function promptTap(ctx: Ctx, i: SimpleItem, seed: string): StopExercise {
 function trueFalse(ctx: Ctx, i: SimpleItem, isTrue: boolean): Exercise {
   const n = ctx.items.indexOf(i);
   const said = isTrue ? i : ctx.items[n + 1] ?? ctx.items[n - 1];
-  return { kind: "trueFalse", wordId: i.art, say: [pt("Isso é"), en(`${said.en}?`), pt("Certo ou errado?")], isTrue };
+  // Nino says the word the way the item is said ("Red!" -> "Red?"), which may be spelt differently from its written form
+  const word = said.say.map((x) => x.text).join(" ").replace(/[!?.]+$/, "");
+  return { kind: "trueFalse", wordId: i.art, say: [pt("Isso é"), en(`${word}?`), pt("Certo ou errado?")], isTrue };
 }
 
 /** Match each card to its spoken word (3 or 4 cards). */

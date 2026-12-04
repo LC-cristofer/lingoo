@@ -131,7 +131,7 @@ test("the Torre dos Números: enter, play the song and a lesson (one wrong, then
   await test.step("the island: the tower is ready (no sprout), level 1, no yellow thread yet", async () => {
     await page.goto("/");
     await expect(page.getByRole("button", { name: "Torre dos Números" })).toHaveAttribute("data-state", "pronto");
-    await expect(page.getByRole("button", { name: "Jardim das Cores" })).toHaveAttribute("data-state", "futuro");
+    await expect(page.getByRole("button", { name: "Lago das Descobertas" })).toHaveAttribute("data-state", "futuro");
     await expect(page.locator("#Lisl #numeros .sprout")).toHaveCount(0);
     await expect(growth(page, 2)).toHaveAttribute("opacity", /^0(\.0+)?$/);
     await expect(thread(page, 2)).toHaveAttribute("opacity", "0");

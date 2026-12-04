@@ -31,7 +31,7 @@ describe("Backdrop inside a simple place", () => {
   });
   it("a place without an interior keeps the farol's picture", () => {
     const { container } = render(
-      <InteriorContext.Provider value="cores">
+      <InteriorContext.Provider value="lago">
         <Backdrop variant="farol" />
       </InteriorContext.Provider>,
     );

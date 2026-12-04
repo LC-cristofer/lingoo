@@ -215,3 +215,49 @@ describe("the Torre dos Números' growth on the island stage", () => {
     expect(op(4)).toBe("1.000");
   });
 });
+
+describe("the Jardim das Cores' growth on the island stage", () => {
+  const ready: IslandStates = { ...states, cores: "pronto", numeros: "pronto" };
+  const op = (area: string, l: number) => host.querySelector(`.${area}-l${l}`)!.getAttribute("opacity");
+
+  it("shows the garden's layers up to fx.placeLevel.cores and hides the rest, independently of the tower", () => {
+    const s = mount({ states: ready });
+    s.fx.placeLevel.cores = 3;
+    s.frame(0);
+    s.frame(2000);
+    expect(op("cores", 2)).toBe("1.000");
+    expect(op("cores", 3)).toBe("1.000");
+    expect(op("cores", 4)).toBe("0.000");
+    for (const l of [2, 3, 4]) expect(op("numeros", l)).toBe("0.000");
+  });
+
+  it("an island opened with levels starts at them: grown from the first frame, nothing animates on arrival", () => {
+    const s = mount({ states: ready, placeLevels: { cores: 2, numeros: 4 } });
+    s.frame(0);
+    expect(op("cores", 2)).toBe("1.000");
+    expect(op("cores", 3)).toBe("0.000");
+    expect(op("numeros", 4)).toBe("1.000");
+    expect(host.querySelector(".cores-l2")!.getAttribute("transform")).toBe("");
+  });
+
+  it("a level that rises grows in over a moment, and reduced motion shows it at once", () => {
+    const s = mount({ states: ready });
+    s.fx.placeLevel.cores = 1;
+    s.frame(0);
+    s.fx.placeLevel.cores = 2;
+    s.frame(100);
+    const mid = Number(op("cores", 2));
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+    s.frame(3000);
+    expect(op("cores", 2)).toBe("1.000");
+    s.destroy();
+    stage = null;
+    const r = mount({ states: ready, reduced: true });
+    r.fx.placeLevel.cores = 1;
+    r.frame(0);
+    r.fx.placeLevel.cores = 4;
+    r.frame(16);
+    expect(op("cores", 4)).toBe("1.000");
+  });
+});

@@ -105,7 +105,7 @@ describe("AreaScreen", () => {
   });
 
   it("a place without its unit goes back to the island", () => {
-    render(<AreaScreen area="cores" interior={interior} />);
+    render(<AreaScreen area="lago" interior={interior} />);
     expect(replace).toHaveBeenCalledWith("/");
     expect(hits()).toHaveLength(0);
   });

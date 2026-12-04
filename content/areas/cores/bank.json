@@ -1,0 +1,589 @@
+{
+  "area": "cores",
+  "unit": {
+    "id": "cores-1",
+    "title": "Colors",
+    "banner": [
+      {
+        "lang": "pt-BR",
+        "text": "Vamos conhecer as cores em inglês!"
+      }
+    ],
+    "lessons": [
+      {
+        "opening": [
+          {
+            "lang": "pt-BR",
+            "text": "Vamos conhecer as cores! Primeiro:"
+          },
+          {
+            "lang": "en-US",
+            "text": "red, blue, yellow!"
+          }
+        ],
+        "itemIds": [
+          "red",
+          "blue",
+          "yellow"
+        ]
+      },
+      {
+        "opening": [
+          {
+            "lang": "pt-BR",
+            "text": "Agora mais cores do jardim:"
+          },
+          {
+            "lang": "en-US",
+            "text": "green, orange, purple, pink!"
+          }
+        ],
+        "itemIds": [
+          "green",
+          "orange",
+          "purple",
+          "pink"
+        ]
+      },
+      {
+        "opening": [
+          {
+            "lang": "pt-BR",
+            "text": "As últimas cores do jardim:"
+          },
+          {
+            "lang": "en-US",
+            "text": "brown, black, white!"
+          }
+        ],
+        "itemIds": [
+          "brown",
+          "black",
+          "white"
+        ]
+      }
+    ],
+    "song": {
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Vamos cantar as cores em inglês! Escute e cante comigo!"
+        }
+      ],
+      "bpm": 100,
+      "introBars": 1,
+      "lyrics": [
+        {
+          "bar": 1,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Red, blue, yellow, green, orange!"
+            }
+          ]
+        },
+        {
+          "bar": 3,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Purple, pink, brown, black, white!"
+            }
+          ]
+        },
+        {
+          "bar": 5,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Red, red, red!"
+            }
+          ],
+          "itemId": "red"
+        },
+        {
+          "bar": 7,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Blue, blue, blue!"
+            }
+          ],
+          "itemId": "blue"
+        },
+        {
+          "bar": 9,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Yellow, yellow, yellow!"
+            }
+          ],
+          "itemId": "yellow"
+        },
+        {
+          "bar": 11,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "What a colorful garden!"
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você cantou as cores!"
+        }
+      ]
+    },
+    "story": {
+      "title": "O jardim do gatinho",
+      "pages": [
+        {
+          "scene": "garden-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "No jardim, o gatinho achou uma flor."
+            },
+            {
+              "lang": "en-US",
+              "text": "A big red flower!"
+            }
+          ],
+          "hotspots": [
+            {
+              "itemId": "red",
+              "x": 0.68,
+              "y": 0.62
+            }
+          ]
+        },
+        {
+          "scene": "garden-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Perto dela, uma bola."
+            },
+            {
+              "lang": "en-US",
+              "text": "A blue ball!"
+            }
+          ],
+          "hotspots": [
+            {
+              "itemId": "red",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "itemId": "blue",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        },
+        {
+          "scene": "garden-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "E uma borboleta no ar."
+            },
+            {
+              "lang": "en-US",
+              "text": "A yellow butterfly!"
+            }
+          ],
+          "hotspots": [
+            {
+              "itemId": "blue",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "itemId": "yellow",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        }
+      ],
+      "question": {
+        "prompt": [
+          {
+            "lang": "pt-BR",
+            "text": "De que cor era a borboleta? Toque na cor!"
+          }
+        ],
+        "optionIds": [
+          "blue",
+          "yellow"
+        ],
+        "answerId": "yellow"
+      }
+    },
+    "challenge": {
+      "itemIds": [
+        "blue",
+        "green",
+        "red",
+        "pink",
+        "yellow",
+        "white",
+        "orange",
+        "purple",
+        "black",
+        "brown"
+      ],
+      "sticker": {
+        "art": "rainbow",
+        "name": [
+          {
+            "lang": "en-US",
+            "text": "A rainbow!"
+          }
+        ]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "red",
+      "en": "red",
+      "pt": "vermelho",
+      "art": "color-red",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Red!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "Red!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "red ball!"
+        }
+      ],
+      "answerArt": "ball-red"
+    },
+    {
+      "id": "blue",
+      "en": "blue",
+      "pt": "azul",
+      "art": "color-blue",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "blue!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "blue!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "blue ball!"
+        }
+      ],
+      "answerArt": "ball-blue"
+    },
+    {
+      "id": "yellow",
+      "en": "yellow",
+      "pt": "amarelo",
+      "art": "color-yellow",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "yellow!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "yellow!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "yellow ball!"
+        }
+      ],
+      "answerArt": "ball-yellow"
+    },
+    {
+      "id": "green",
+      "en": "green",
+      "pt": "verde",
+      "art": "color-green",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "green!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "green!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "green ball!"
+        }
+      ],
+      "answerArt": "ball-green"
+    },
+    {
+      "id": "orange",
+      "en": "orange",
+      "pt": "laranja",
+      "art": "color-orange",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "orange!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "orange!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "orange ball!"
+        }
+      ],
+      "answerArt": "ball-orange"
+    },
+    {
+      "id": "purple",
+      "en": "purple",
+      "pt": "roxo",
+      "art": "color-purple",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "purple!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "purple!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "purple ball!"
+        }
+      ],
+      "answerArt": "ball-purple"
+    },
+    {
+      "id": "pink",
+      "en": "pink",
+      "pt": "rosa",
+      "art": "color-pink",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "pink!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "pink!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "pink ball!"
+        }
+      ],
+      "answerArt": "ball-pink"
+    },
+    {
+      "id": "brown",
+      "en": "brown",
+      "pt": "marrom",
+      "art": "color-brown",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "brown!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "brown!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "brown ball!"
+        }
+      ],
+      "answerArt": "ball-brown"
+    },
+    {
+      "id": "black",
+      "en": "black",
+      "pt": "preto",
+      "art": "color-black",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "black!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "black!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "black ball!"
+        }
+      ],
+      "answerArt": "ball-black"
+    },
+    {
+      "id": "white",
+      "en": "white",
+      "pt": "branco",
+      "art": "color-white",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "white!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "white!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Encontre a"
+        },
+        {
+          "lang": "en-US",
+          "text": "white ball!"
+        }
+      ],
+      "answerArt": "ball-white"
+    }
+  ]
+}
