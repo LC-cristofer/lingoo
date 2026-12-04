@@ -68,7 +68,7 @@ function tap(ctx: Ctx, i: SimpleItem, seed: string, pool: readonly SimpleItem[] 
 function promptTap(ctx: Ctx, i: SimpleItem, seed: string, pool: readonly SimpleItem[] = ctx.items): StopExercise {
   const answer = answerOf(i);
   // One candidate per answer card (two items may share one).
-  const others = pool.filter((x, n) => answerOf(x) !== answer && ctx.items.findIndex((y) => answerOf(y) === answerOf(x)) === n);
+  const others = pool.filter((x, n) => answerOf(x) !== answer && pool.findIndex((y) => answerOf(y) === answerOf(x)) === n);
   const sets = levelOptions(i, [i, ...others], ctx.score(i), seed);
   return adaptive(sets.map((s) => ({ kind: "listenTap", prompt: ctx.shown(i.prompt!), optionIds: s.map(answerOf), answerId: answer })));
 }

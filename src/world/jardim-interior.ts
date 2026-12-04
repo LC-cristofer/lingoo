@@ -107,7 +107,7 @@ export function buildJardimInterior(): string {
 
   // butterflies over the beds
   g += ([[240, 1840, P.letras], [760, 1560, P.linguas], [260, 1320, P.cores], [730, 1100, P.lamp]] as [number, number, string][]).map(([x, y, c], i) =>
-    `<g class="bob" style="--i:${i + 3}" transform="translate(${x} ${y})"><ellipse cx="-12" cy="-6" rx="14" ry="19" fill="${c}"/><ellipse cx="12" cy="-6" rx="14" ry="19" fill="${c}"/><ellipse cx="-9" cy="12" rx="9" ry="12" fill="${c}" opacity=".85"/><ellipse cx="9" cy="12" rx="9" ry="12" fill="${c}" opacity=".85"/><rect x="-2" y="-18" width="4" height="40" rx="2" fill="${P.ink}"/></g>`).join("");
+    `<g transform="translate(${x} ${y})"><g class="bob" style="--i:${i + 3}"><ellipse cx="-12" cy="-6" rx="14" ry="19" fill="${c}"/><ellipse cx="12" cy="-6" rx="14" ry="19" fill="${c}"/><ellipse cx="-9" cy="12" rx="9" ry="12" fill="${c}" opacity=".85"/><ellipse cx="9" cy="12" rx="9" ry="12" fill="${c}" opacity=".85"/><rect x="-2" y="-18" width="4" height="40" rx="2" fill="${P.ink}"/></g></g>`).join("");
 
   // the stops: a round stone to stand on, a halo for the suggested one, a face with its icon
   const icon = (k: string, x: number, y: number, c: string) => ({

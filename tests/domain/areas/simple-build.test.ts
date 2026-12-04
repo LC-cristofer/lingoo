@@ -188,3 +188,20 @@ describe("buildSimpleUnit: what a lesson teaches, shows and asks", () => {
     expect(last.kind === "adaptive" && last.levels[0].kind === "listenTap" && last.levels[0].prompt).toEqual(bankJson.items[8].prompt);
   });
 });
+
+describe("buildSimpleUnit: a bank whose items are out of order", () => {
+  it("dedupes answer cards within the lesson's pool (two items sharing an answer card give one option)", () => {
+    const b = structuredClone(bankJson) as typeof bankJson;
+    // lesson 1 = [hat, apple, ball]: the pool is not in bank order; sun and hat both answer with "word-hat"
+    b.items.find((i) => i.id === "sun")!.prompt = bankJson.items[8].prompt;
+    (b.items.find((i) => i.id === "sun") as { answerArt?: string }).answerArt = "word-hat";
+    b.unit.lessons[0].itemIds = ["hat", "apple", "ball"];
+    b.unit.lessons[2].itemIds = ["moon", "cat", "egg"];
+    const unit = buildSimpleUnit(parseSimpleBank(b));
+    for (const stop of unit.stops) {
+      if (stop.kind !== "lesson" && stop.kind !== "challenge") continue;
+      for (const e of stop.exercises.flatMap(flat)) if (e.kind === "listenTap") expect(new Set(e.optionIds).size, `${stop.id} ${e.optionIds}`).toBe(e.optionIds.length);
+    }
+    expect(() => parseUnit(unit)).not.toThrow();
+  });
+});
