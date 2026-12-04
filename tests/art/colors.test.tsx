@@ -55,7 +55,7 @@ describe("colour cards", () => {
     expect(new Set(COLOR_NAMES.map((n) => COLOR_HEX[n].base.toUpperCase())).size).toBe(10);
   });
 
-  it("colour cards use a tighter frame than the shared one only for the count cards (letters keep theirs)", () => {
+  it("count and splash cards use a tighter frame than the shared one (letters, numbers and balls keep theirs)", () => {
     const vb = (id: Parameters<typeof Animal>[0]["id"]) => {
       const { container, unmount } = render(<Animal id={id} />);
       const v = container.querySelector("svg")!.getAttribute("viewBox");
@@ -66,6 +66,10 @@ describe("colour cards", () => {
     expect(vb("num-3")).toBe("-20 -12 240 240");
     expect(vb("count-10")).not.toBe("-20 -12 240 240");
     expect(vb("count-1")).toBe(vb("count-10"));
+    // the splash cards share the card frame; the coloured balls are drawings, not cards, and keep the shared one
+    expect(vb("color-red")).toBe(vb("count-10"));
+    expect(vb("color-white")).toBe(vb("count-10"));
+    expect(vb("ball-red")).toBe("-20 -12 240 240");
   });
 
   it("the rainbow sticker is a drawing", () => {

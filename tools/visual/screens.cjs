@@ -3,7 +3,9 @@
 // Playwright's preinstalled Chromium, at phone portrait (390x844), tablet landscape (1024x768) and a phone on its side (844x390):
 //   routes   /  (opening, island day and night, focus on the farol), /farol, /parada/forest-animals/<stop>,
 //            /ninho, /responsaveis (gate and sheet), /memoria, /revisao, and the old /mapa and /album redirects;
-//            the cadastro (new install), /arvore (new, branch 1 done, English: alphabet) and a letras lesson's opening.
+//            the cadastro (new install), /arvore (new, branch 1 done, English: alphabet) and a letras lesson's opening;
+//            the three newer places (/torre, /jardim, /lago: new, half way, finished, the island focused on each, a lesson's
+//            opening and first question, and the story page of each).
 // The lessons use the review mode (?revisao=1) so no progress is needed; the other routes get settings
 // (lingoo:settings:v1) and progress (lingoo:progress:v2, migrated to v3 on load) stored before the app loads.
 // For each capture it also checks that the page does not scroll and that buttons are >= 64 px and answer tiles >= 120 px.
@@ -387,6 +389,75 @@ async function arvoreScreens(browser, vp) {
   await ctx.close();
 }
 
+const AREA_PLACES = [
+  { id: "torre", unit: "numeros-1", pin: "Torre dos Números", enter: "Entrar na torre", data: require("../../content/units/numeros-1.json") },
+  { id: "jardim", unit: "cores-1", pin: "Jardim das Cores", enter: "Entrar no jardim", data: require("../../content/units/cores-1.json") },
+  { id: "lago", unit: "lago-1", pin: "Lago das Descobertas", enter: "Ir ao lago", data: require("../../content/units/lago-1.json") },
+];
+const areaProgress = (unit, slugs) => ({ version: 3, completedStops: Object.fromEntries(slugs.map((s) => [`${unit}/${s}`, dayKey(0)])), stickers: {}, daysPlayed: slugs.length ? [dayKey(0)] : [], memory: {}, legacy: null });
+
+/** The Torre, the Jardim and the Lago: the island focused on each, the inside (new, half way, finished), a lesson's opening and first question, the story page. */
+async function placeScreens(browser, vp) {
+  const P = vp.prefix;
+  console.log(`\n== ${P} Torre, Jardim and Lago`);
+  const ctxFor = async (progress) => {
+    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: SCALE, reducedMotion: "reduce" });
+    await ctx.addInitScript(([sk, sv, pk, pv, gk, gv]) => {
+      localStorage.setItem(sk, sv);
+      localStorage.setItem(pk, pv);
+      if (gv) localStorage.setItem(gk, gv);
+    }, [SETTINGS_KEY, JSON.stringify(settingsOf()), PROFILE_KEY, JSON.stringify(profileOf({ english: "none" })), "lingoo:progress:v3", progress ? JSON.stringify(progress) : ""]);
+    return { ctx, page: await ctx.newPage() };
+  };
+  for (const pl of AREA_PLACES) {
+    const stopSlug = (slug) => pl.data.stops.find((s) => s.id === `${pl.unit}/${slug}`);
+    // The island focused on the place, with its card.
+    let { ctx, page } = await ctxFor(null);
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: pl.pin }).click();
+    await page.getByRole("button", { name: pl.enter }).waitFor();
+    await shot(page, P, `${pl.id}-island-focus`);
+    await ctx.close();
+    // The inside: new, half way, finished.
+    for (const [name, slugs] of [["new", []], ["half", ["song", "lesson-1", "lesson-2"]], ["done", ["song", "lesson-1", "lesson-2", "lesson-3", "story", "challenge"]]]) {
+      ({ ctx, page } = await ctxFor(areaProgress(pl.unit, slugs)));
+      await page.goto(`${BASE}/${pl.id}`, { waitUntil: "networkidle" });
+      await page.locator(".nz-hit").first().waitFor();
+      await page.waitForTimeout(700);
+      await shot(page, P, `${pl.id}-${name}`);
+      await ctx.close();
+    }
+    // A lesson: the opening and the first question (review mode, no progress needed).
+    ({ ctx, page } = await ctxFor(null));
+    await page.goto(`${BASE}/parada/${pl.unit}/lesson-1?revisao=1`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Começar" }).waitFor();
+    await shot(page, P, `${pl.id}-lesson-opening`);
+    await page.getByRole("button", { name: "Começar" }).click();
+    const lesson = stopSlug("lesson-1");
+    for (const slot of lesson.exercises) {
+      const ex = slot.kind === "adaptive" ? slot.levels[0] : slot;
+      if (ex.kind === "listenTap") {
+        await solve(page, ex, async (name) => shot(page, P, `${pl.id}-lesson-${name}`));
+        break;
+      }
+      await solve(page, ex, async () => {});
+      await continueSheet(page);
+    }
+    await ctx.close();
+    // The story: the page with a hotspot.
+    ({ ctx, page } = await ctxFor(null));
+    await page.goto(`${BASE}/parada/${pl.unit}/story?revisao=1`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Começar" }).click();
+    await solve(page, stopSlug("story").warmup, async () => {});
+    await continueSheet(page);
+    await page.getByRole("button", { name: "Avançar" }).click({ timeout: 90000 });
+    await page.locator("[data-hotspot]").first().waitFor();
+    await page.getByRole("button", { name: "Avançar" }).waitFor({ timeout: 60000 });
+    await shot(page, P, `${pl.id}-story-page`);
+    await ctx.close();
+  }
+}
+
 async function run() {
   fs.mkdirSync(OUT, { recursive: true });
   const sandboxChromium = process.env.PW_CHROMIUM_PATH ?? "/opt/pw-browsers/chromium";
@@ -396,6 +467,7 @@ async function run() {
       if (ONLY && vp.prefix !== ONLY) continue;
       await extras(browser, vp);
       await arvoreScreens(browser, vp);
+      await placeScreens(browser, vp);
       console.log(`\n== ${vp.prefix} ${vp.width}x${vp.height} lessons`);
       const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: SCALE, reducedMotion: "reduce" });
       const page = await ctx.newPage();

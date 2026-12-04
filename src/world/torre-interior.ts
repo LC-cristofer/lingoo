@@ -24,10 +24,10 @@ export const TORRE_LANDINGS: { x: number; y: number }[] = STOPS.map(({ x, y }) =
 /** The door we came in through (interior space). */
 export const TORRE_DOOR = { x: 500, y: 2390 } as const;
 
-/** The painted number blocks on the wall: one to ten, climbing the two sides. */
 /** The round windows onto the sky (interior space). */
 const WINDOWS = [{ x: 200, y: 1560, r: 70 }, { x: 800, y: 1180, r: 64 }, { x: 200, y: 860, r: 62 }] as const;
 
+/** The painted number blocks on the wall: one to ten, climbing the two sides. */
 const NUM_BLOCKS: { n: number; x: number; y: number; rot: number; color: string }[] = Array.from({ length: 10 }, (_, i) => ({
   n: i + 1,
   x: i % 2 ? 930 : 70,

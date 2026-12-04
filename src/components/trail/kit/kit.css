@@ -194,6 +194,10 @@
 .k-flat::before { display: none; }
 .is-many .k-hello .k-cat svg { width: 118px; }
 .is-many .k-hello { margin-top: 0; }
+@media (max-width: 899px) and (orientation: portrait) {
+  .k-stage.is-many.is-wordy .k-hello .k-cat svg { width: 84px; }
+  .k-stage.is-many.is-wordy > .k-cta { margin-bottom: 16px; }
+}
 .k-story-controls { margin-top: auto; width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 96px; }
 .k-story-controls .k-btn-lg { flex: 1; max-width: 360px; }
 @media (min-width: 900px) and (orientation: landscape) {

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { AREA, PAL } from "@/world/palette";
 import {
@@ -132,11 +133,37 @@ describe("the Árvore das Letras on the island", () => {
 });
 
 
+/** The whole `<g id="…">` group of a place, found by balancing its nested groups (not by where the next place starts). */
+function groupOf(island: string, id: string): string {
+  const start = island.indexOf(`<g id="${id}">`);
+  if (start < 0) return "";
+  let depth = 0;
+  for (const m of island.slice(start).matchAll(/<g[\s>]|<\/g>/g)) {
+    depth += m[0] === "</g>" ? -1 : 1;
+    if (depth === 0) return island.slice(start, start + m.index! + m[0].length);
+  }
+  throw new Error(`group ${id} is not closed`);
+}
+
+describe("the approved drawings of the three places, before their growth layers", () => {
+  // sha1 of each place's markup up to its first growth layer, taken from the code as it was before the growth layers existed
+  // (commit cc7f634): the growth layers only add to it, they never redraw it.
+  const APPROVED: Record<"numeros" | "cores" | "lago", string> = {
+    numeros: "e548e5ff11c86766163fc231b8f7649f0b4e84cf",
+    cores: "68e7ab18857e05df57036ee5c5b7dc3535a447c1",
+    lago: "9b07c5e02c05b6d5ebf3177948ff33c39e5b07cc",
+  };
+  it.each(Object.keys(APPROVED) as (keyof typeof APPROVED)[])("%s: the base markup is byte for byte the approved one", (id) => {
+    const { island } = buildIsland({ states: { letras: "obra", numeros: "pronto", cores: "pronto", lago: "pronto" }, threads: 0 });
+    const base1 = groupOf(island, id).split(`<g class="${id}-l2"`)[0];
+    expect(createHash("sha1").update(base1).digest("hex")).toBe(APPROVED[id]);
+  });
+});
+
 describe("the Torre dos Números on the island", () => {
   const ready: IslandStates = { ...base, numeros: "pronto" };
   const layer = (svg: string, cls: string) => svg.match(new RegExp(`<g class="${cls}"[^>]*>`))?.[0] ?? null;
-  /** The tower's markup: from its group to the pond's (the next place). */
-  const towerOf = (island: string) => island.slice(island.indexOf('<g id="numeros">'), island.indexOf('<g transform="translate(-60 80)">'));
+  const towerOf = (island: string) => groupOf(island, "numeros");
   const part = (island: string, l: number) => {
     const t = towerOf(island);
     const from = t.indexOf(`<g class="numeros-l${l}"`);
@@ -178,8 +205,7 @@ describe("the Torre dos Números on the island", () => {
 describe("the Jardim das Cores on the island", () => {
   const ready: IslandStates = { ...base, cores: "pronto" };
   const layer = (svg: string, cls: string) => svg.match(new RegExp(`<g class="${cls}"[^>]*>`))?.[0] ?? null;
-  /** The garden's markup: from its group to the lighthouse's (the next place). */
-  const gardenOf = (island: string) => island.slice(island.indexOf('<g id="cores">'), island.indexOf('<g transform="translate(-6 12)">'));
+  const gardenOf = (island: string) => groupOf(island, "cores");
   const part = (island: string, l: number) => {
     const t = gardenOf(island);
     const from = t.indexOf(`<g class="cores-l${l}"`);
@@ -227,7 +253,7 @@ describe("the Jardim das Cores on the island", () => {
 
 describe("the Lago das Descobertas on the island", () => {
   const ready: IslandStates = { ...base, lago: "pronto" };
-  const lakeOf = (island: string) => island.slice(island.indexOf('<g id="lago">'), island.indexOf('<g transform="translate(-22 -32)">'));
+  const lakeOf = (island: string) => groupOf(island, "lago");
   const part = (island: string, l: number) => {
     const t = lakeOf(island);
     const from = t.indexOf(`<g class="lago-l${l}"`);

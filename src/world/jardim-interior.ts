@@ -56,7 +56,7 @@ export function buildJardimInterior(): string {
   // blooms dotted on the hedge
   g += `<g>${Array.from({ length: 34 }, (_, i) => {
     const left = i % 2 === 0, y = 760 + Math.floor(i / 2) * 104 + r() * 30;
-    return bloom(left ? 12 + r() * 50 : 940 + r() * 50, y, [P.cores, P.letras, P.lamp, "#FFFFFF"][i % 4], 0.8);
+    return bloom(left ? 12 + r() * 50 : 940 + r() * 50, y, [P.cores, P.letras, P.lamp, P.cloud][i % 4], 0.8);
   }).join("")}</g>`;
 
   // the stone path: from the gate, through every stop, to the arch
@@ -82,7 +82,7 @@ export function buildJardimInterior(): string {
   // the flower beds, one beside each stop on the side the path leaves free
   const bed = (cx: number, cy: number, c: string, i: number) => {
     let b = `<g class="bed" data-i="${i}"><ellipse cx="${cx}" cy="${cy + 16}" rx="132" ry="52" fill="${P.soilDeep}"/><ellipse cx="${cx}" cy="${cy + 6}" rx="130" ry="50" fill="${P.soil}"/><ellipse cx="${cx}" cy="${cy - 4}" rx="116" ry="40" fill="${P.soilMid}"/>`;
-    const cols = [c, P.lamp, "#FFFFFF", P.linguas, c];
+    const cols = [c, P.lamp, P.cloud, P.linguas, c];
     for (let k = 0; k < 9; k++) b += bloom(cx - 96 + k * 24 + (r() - 0.5) * 10, cy - 8 + ((k % 3) - 1) * 18, cols[k % cols.length], 1.15);
     return b + `</g>`;
   };

@@ -311,15 +311,18 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
       setPose("happy");
       cardShown = true;
     };
-    const say: Say = async (key: LineKey) => {
-      if (cancelled) return;
-      if (key === "nestSaved") showNestCard();
-      const line = lines[key];
-      if (!line) return; // a place's line not recorded yet: Nino stays silent
-      setSpeaks(true);
-      await narrator.playNarration(line);
-      if (!cancelled) setSpeaks(false);
-    };
+    const say: Say = Object.assign(
+      async (key: LineKey) => {
+        if (cancelled) return;
+        if (key === "nestSaved") showNestCard();
+        const line = lines[key];
+        if (!line) return; // a place's line not recorded yet: Nino stays silent
+        setSpeaks(true);
+        await narrator.playNarration(line);
+        if (!cancelled) setSpeaks(false);
+      },
+      { has: (key: LineKey) => Boolean(lines[key]) },
+    );
 
     if (how === "return" && plan) {
       setPhase("return");
@@ -494,14 +497,17 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
     setChrome({ top: true, card: true });
     ambience.play("night"); // crickets instead of the music
     setTrack(null);
-    const say: Say = async (key) => {
-      if (token !== flowRef.current) return;
-      const line = lines[key];
-      if (!line) return;
-      setSpeaks(true);
-      await narrator.playNarration(line);
-      if (token === flowRef.current) setSpeaks(false);
-    };
+    const say: Say = Object.assign(
+      async (key: LineKey) => {
+        if (token !== flowRef.current) return;
+        const line = lines[key];
+        if (!line) return;
+        setSpeaks(true);
+        await narrator.playNarration(line);
+        if (token === flowRef.current) setSpeaks(false);
+      },
+      { has: (key: LineKey) => Boolean(lines[key]) },
+    );
     await playBedtime(s, vp, say, sfx);
     if (token !== flowRef.current) return;
     busyRef.current = false;

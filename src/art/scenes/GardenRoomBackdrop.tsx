@@ -1,3 +1,4 @@
+import { PAL } from "@/world/palette";
 import { useId } from "react";
 
 // Inside the Jardim das Cores, behind a colours story page: a soft sky, hedges, a path of stones between flower beds and the
@@ -14,8 +15,8 @@ const PATH_EDGE = "#E3C58C";
 const SOIL = "#A46A3E";
 
 const BED_FLOWERS: [number, number, string][] = [
-  [130, 470, "#FF7A5C"], [175, 492, "#FFC94A"], [215, 466, "#A57BEA"], [150, 520, "#FFFFFF"],
-  [800, 480, "#A57BEA"], [845, 456, "#FF7A5C"], [885, 490, "#FFC94A"], [830, 524, "#2E9FD8"],
+  [130, 470, PAL.letras], [175, 492, PAL.lamp], [215, 466, PAL.cores], [150, 520, PAL.cloud],
+  [800, 480, PAL.cores], [845, 456, PAL.letras], [885, 490, PAL.lamp], [830, 524, PAL.linguas],
 ];
 
 export function GardenRoomBackdrop() {
@@ -40,8 +41,8 @@ export function GardenRoomBackdrop() {
       <rect width="1000" height="625" fill={SKY} />
       <g filter={`url(#${blurId})`}>
         {/* The sky and a cloud. */}
-        <circle cx="760" cy="110" r="64" fill="#fff" opacity=".7" />
-        <circle cx="820" cy="124" r="48" fill="#fff" opacity=".7" />
+        <circle cx="760" cy="110" r="64" fill={PAL.cloud} opacity=".7" />
+        <circle cx="820" cy="124" r="48" fill={PAL.cloud} opacity=".7" />
         {/* The hedge along the back, then the lawn. */}
         <rect x="-20" y="190" width="1040" height="150" rx="60" fill={HEDGE} />
         {Array.from({ length: 9 }, (_, i) => (
@@ -57,7 +58,7 @@ export function GardenRoomBackdrop() {
         {BED_FLOWERS.map(([x, y, c]) => (
           <g key={`${x}-${y}`}>
             <circle cx={x} cy={y} r="22" fill={c} />
-            <circle cx={x} cy={y} r="8" fill="#FFC94A" />
+            <circle cx={x} cy={y} r="8" fill={PAL.lamp} />
           </g>
         ))}
       </g>

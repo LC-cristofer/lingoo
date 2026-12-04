@@ -11,6 +11,9 @@ import { parseUnit, type Exercise, type Narration, type StopExercise } from "@/d
 const root = join(__dirname, "../../..");
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const flat = (e: StopExercise): Exercise[] => (e.kind === "adaptive" ? e.levels : [e]);
+type Tap = Extract<Exercise, { kind: "listenTap" }>;
+/** The hear-and-tap exercises that satisfy `pred`, typed, so a check over them can never skip one silently. */
+const tapsWhere = (es: Exercise[], pred: (e: Tap) => boolean): Tap[] => es.flatMap((e) => (e.kind === "listenTap" && pred(e) ? [e] : []));
 const NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
 describe("the Torre dos Números unit (numeros-1)", () => {
@@ -54,12 +57,11 @@ describe("the Torre dos Números unit (numeros-1)", () => {
 
   it("there are hear-and-tap questions on the number cards and count-and-tap questions on the apple cards", () => {
     const taps = unit.stops.flatMap((s) => (s.kind === "lesson" || s.kind === "challenge" ? s.exercises.flatMap(flat) : []));
-    const onNumbers = taps.filter((e) => e.kind === "listenTap" && e.answerId.startsWith("num-"));
-    const onCounts = taps.filter((e) => e.kind === "listenTap" && e.answerId.startsWith("count-"));
+    const onNumbers = tapsWhere(taps, (e) => e.answerId.startsWith("num-"));
+    const onCounts = tapsWhere(taps, (e) => e.answerId.startsWith("count-"));
     expect(onNumbers.length).toBeGreaterThan(10);
     expect(onCounts.length).toBeGreaterThan(6);
     for (const e of onCounts) {
-      if (e.kind !== "listenTap") continue;
       expect(e.optionIds.every((id) => id.startsWith("count-"))).toBe(true);
       // "Toque em" + "three apples!": the answer is the card with exactly that many apples
       const n = Number(e.answerId.slice(6));
@@ -83,9 +85,7 @@ describe("the Torre dos Números unit (numeros-1)", () => {
 
   it("what the child learns is English (en-US) and Nino's instructions are Portuguese (pt-BR)", () => {
     const segments = allNarrations((id) => id === "numeros-1").flat();
-    const own = new Set<string>();
-    for (const n of allNarrations((id) => id === "numeros-1")) for (const s of n) own.add(JSON.stringify(s));
-    expect(own.size).toBeGreaterThan(40);
+    expect(new Set(segments.map((s) => JSON.stringify(s))).size).toBeGreaterThan(40);
     for (const s of segments) {
       if (s.lang === "en-US") expect(s.text, s.text).not.toMatch(/[áàâãéêíóôõúç]/i);
       else expect(NUMBER_WORDS.includes(s.text.toLowerCase().replace(/[!?.]/g, "")), `pt segment "${s.text}" is an English number word`).toBe(false);

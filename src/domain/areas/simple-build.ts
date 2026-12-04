@@ -114,14 +114,14 @@ function lessonExercises(ctx: Ctx, S: SimpleItem[], seed: string, pool: readonly
   // The closing exercises always fit: match, true, false, repeat. The cap is spent on them first, then the intros,
   // then the taps (the first items keep theirs), then the prompt questions.
   const closing: StopExercise[] = [match(S), trueFalse(ctx, S[0], true), trueFalse(ctx, S[S.length - 1], false), repeat(ctx, S)];
-  let taps = Math.max(0, Math.min(S.length, MAX_LESSON - closing.length - S.length));
+  const taps = Math.max(0, Math.min(S.length, MAX_LESSON - closing.length - S.length));
   const prompts = S.filter((i) => i.prompt).slice(0, Math.min(MAX_PROMPTS, Math.max(0, MAX_LESSON - closing.length - S.length - taps)));
   const out: StopExercise[] = [];
   // With alternatePrompts a lesson that has no room left for prompts asks every second item by its prompt instead of the plain tap.
   const swap = alternate && prompts.length === 0;
   S.forEach((i, n) => {
     out.push(intro(ctx, i));
-    if (taps-- > 0) out.push(swap && n % 2 === 1 && i.prompt ? promptTap(ctx, i, `${seed}#ask${n}`, pool) : tap(ctx, i, `${seed}#tap${n}`, pool));
+    if (n < taps) out.push(swap && n % 2 === 1 && i.prompt ? promptTap(ctx, i, `${seed}#ask${n}`, pool) : tap(ctx, i, `${seed}#tap${n}`, pool));
   });
   out.push(...prompts.map((i, n) => promptTap(ctx, i, `${seed}#ask${n}`, pool)), ...closing);
   return out;

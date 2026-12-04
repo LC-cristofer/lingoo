@@ -785,8 +785,8 @@
       ],
       "wordIds": [
         "gesture-thanks",
-        "gesture-please",
-        "gesture-name"
+        "gesture-name",
+        "gesture-please"
       ],
       "exercises": [
         {
@@ -863,78 +863,6 @@
         },
         {
           "kind": "intro",
-          "wordId": "gesture-please",
-          "say": [
-            {
-              "lang": "en-US",
-              "text": "Please!"
-            }
-          ]
-        },
-        {
-          "kind": "adaptive",
-          "levels": [
-            {
-              "kind": "listenTap",
-              "prompt": [
-                {
-                  "lang": "pt-BR",
-                  "text": "Toque em"
-                },
-                {
-                  "lang": "en-US",
-                  "text": "Please!"
-                }
-              ],
-              "optionIds": [
-                "gesture-hello",
-                "gesture-please"
-              ],
-              "answerId": "gesture-please"
-            },
-            {
-              "kind": "listenTap",
-              "prompt": [
-                {
-                  "lang": "pt-BR",
-                  "text": "Toque em"
-                },
-                {
-                  "lang": "en-US",
-                  "text": "Please!"
-                }
-              ],
-              "optionIds": [
-                "gesture-hello",
-                "gesture-please",
-                "gesture-thanks"
-              ],
-              "answerId": "gesture-please"
-            },
-            {
-              "kind": "listenTap",
-              "prompt": [
-                {
-                  "lang": "pt-BR",
-                  "text": "Toque em"
-                },
-                {
-                  "lang": "en-US",
-                  "text": "Please!"
-                }
-              ],
-              "optionIds": [
-                "gesture-hello",
-                "gesture-thanks",
-                "gesture-please",
-                "gesture-name"
-              ],
-              "answerId": "gesture-please"
-            }
-          ]
-        },
-        {
-          "kind": "intro",
           "wordId": "gesture-name",
           "say": [
             {
@@ -989,9 +917,9 @@
                 }
               ],
               "optionIds": [
-                "gesture-please",
                 "gesture-hello",
-                "gesture-name"
+                "gesture-name",
+                "gesture-please"
               ],
               "answerId": "gesture-name"
             },
@@ -1008,12 +936,84 @@
                 }
               ],
               "optionIds": [
-                "gesture-name",
+                "gesture-hello",
                 "gesture-please",
+                "gesture-name",
+                "gesture-thanks"
+              ],
+              "answerId": "gesture-name"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "gesture-please",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Please!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-please"
+              ],
+              "answerId": "gesture-please"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ],
+              "optionIds": [
+                "gesture-name",
+                "gesture-hello",
+                "gesture-please"
+              ],
+              "answerId": "gesture-please"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ],
+              "optionIds": [
+                "gesture-please",
+                "gesture-name",
                 "gesture-thanks",
                 "gesture-hello"
               ],
-              "answerId": "gesture-name"
+              "answerId": "gesture-please"
             }
           ]
         },
@@ -1087,57 +1087,69 @@
               "prompt": [
                 {
                   "lang": "pt-BR",
-                  "text": "Para pedir com jeitinho, diz"
+                  "text": "O Nino pergunta:"
                 },
                 {
                   "lang": "en-US",
-                  "text": "Please!"
-                }
-              ],
-              "optionIds": [
-                "gesture-please",
-                "gesture-hello"
-              ],
-              "answerId": "gesture-please"
-            },
-            {
-              "kind": "listenTap",
-              "prompt": [
+                  "text": "What's your name?"
+                },
                 {
                   "lang": "pt-BR",
-                  "text": "Para pedir com jeitinho, diz"
-                },
-                {
-                  "lang": "en-US",
-                  "text": "Please!"
+                  "text": "Toque na resposta!"
                 }
               ],
               "optionIds": [
-                "gesture-please",
-                "gesture-thanks",
-                "gesture-hello"
-              ],
-              "answerId": "gesture-please"
-            },
-            {
-              "kind": "listenTap",
-              "prompt": [
-                {
-                  "lang": "pt-BR",
-                  "text": "Para pedir com jeitinho, diz"
-                },
-                {
-                  "lang": "en-US",
-                  "text": "Please!"
-                }
-              ],
-              "optionIds": [
-                "gesture-thanks",
                 "gesture-name",
-                "gesture-hello",
-                "gesture-please"
+                "gesture-hello"
               ],
-              "answerId": "gesture-please"
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "What's your name?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-name",
+                "gesture-please",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "What's your name?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-please",
+                "gesture-thanks",
+                "gesture-hello",
+                "gesture-name"
+              ],
+              "answerId": "gesture-name"
             }
           ]
         },
@@ -1151,8 +1163,8 @@
           ],
           "wordIds": [
             "gesture-thanks",
-            "gesture-please",
-            "gesture-name"
+            "gesture-name",
+            "gesture-please"
           ]
         },
         {
@@ -1176,7 +1188,7 @@
         },
         {
           "kind": "trueFalse",
-          "wordId": "gesture-name",
+          "wordId": "gesture-please",
           "say": [
             {
               "lang": "pt-BR",
@@ -1184,7 +1196,7 @@
             },
             {
               "lang": "en-US",
-              "text": "I'm fine?"
+              "text": "My name is Nino?"
             },
             {
               "lang": "pt-BR",
@@ -1212,20 +1224,20 @@
               ]
             },
             {
-              "wordId": "gesture-please",
-              "say": [
-                {
-                  "lang": "en-US",
-                  "text": "Please!"
-                }
-              ]
-            },
-            {
               "wordId": "gesture-name",
               "say": [
                 {
                   "lang": "en-US",
                   "text": "My name is Nino."
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-please",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
                 }
               ]
             }

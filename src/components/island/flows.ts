@@ -207,7 +207,10 @@ export async function setNight(stage: Stage, on: boolean, ms: number): Promise<v
 /** The lines Nino says in those flows (keys of content/lines.json; a simple place's "grew" line may not be recorded yet). */
 export type LineKey = "start" | "ninoHello" | "ninoExplore" | "farolGrew" | "arvoreGrew" | "nestSaved" | "goodnight" | (typeof AREA_LINES)[SimpleArea]["grew"];
 /** Plays a line and resolves when it ends (at once while the audio is locked). */
-export type Say = (key: LineKey) => Promise<void>;
+export type Say = ((key: LineKey) => Promise<void>) & {
+  /** False when no line is recorded for the key: Nino then keeps his mouth shut (the scene still holds its pace). */
+  has?: (key: LineKey) => boolean;
+};
 export type Sfx = (name: SfxName) => void;
 
 /** How long a line holds the scene at least, so a silent run (audio still locked) keeps the same pace. */
@@ -219,7 +222,7 @@ const LINE_MIN_MS: Record<LineKey, number> = {
 /** Nino talks (his mouth moves) while the line plays; never shorter than its minimum, so a muted run is not rushed. */
 export async function speakLine(stage: Stage, say: Say, key: LineKey): Promise<void> {
   const st = stage.nino.st;
-  st.talking = true;
+  st.talking = say.has?.(key) !== false;
   await Promise.all([say(key), stage.tl.wait(LINE_MIN_MS[key])]);
   st.talking = false;
 }

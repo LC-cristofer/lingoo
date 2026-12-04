@@ -91,16 +91,21 @@ type StopOpeningProps = {
   onExit: () => void;
 };
 
+/** Characters of an opening above which its bubble takes three lines on a phone. */
+const LONG_OPENING = 75;
+
 /** The gatinho says hello, the stop's words, and the big yellow start button. */
 export function StopOpening({ title, opening, words, wordIds, startLabel = "Começar", onStart, onExit }: StopOpeningProps) {
   // With audio still locked this stays silent until the ▶ tap.
   useEffect(() => {
     void narrator.playNarration(opening);
   }, [opening]);
+  // A long greeting over four or more cards (three lines in the bubble) gets a smaller Nino, so the start button stays on screen.
+  const wordy = wordIds.length > 3 && opening.reduce((n, s) => n + s.text.length, 0) > LONG_OPENING;
   return (
     <div className="k-screen">
       <Backdrop variant="farol" />
-      <div className={`k-stage ${wordIds.length > 3 ? "is-many" : ""}`}>
+      <div className={`k-stage ${wordIds.length > 3 ? "is-many" : ""} ${wordy ? "is-wordy" : ""}`}>
         <LessonTopBar ratio={0} onExit={onExit} title={title} />
         <div className="k-hello">
           <Bubble tail="down">

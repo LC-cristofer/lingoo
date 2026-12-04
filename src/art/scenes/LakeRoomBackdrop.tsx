@@ -1,3 +1,4 @@
+import { PAL } from "@/world/palette";
 import { useId } from "react";
 
 // By the Lago das Descobertas, behind a conversation story page: a soft sky, hills, the lake with lily pads, a wooden dock and
@@ -39,8 +40,8 @@ export function LakeRoomBackdrop() {
       </defs>
       <rect width="1000" height="625" fill={SKY} />
       <g filter={`url(#${blurId})`}>
-        <circle cx="780" cy="100" r="62" fill="#fff" opacity=".7" />
-        <circle cx="840" cy="116" r="46" fill="#fff" opacity=".7" />
+        <circle cx="780" cy="100" r="62" fill={PAL.cloud} opacity=".7" />
+        <circle cx="840" cy="116" r="46" fill={PAL.cloud} opacity=".7" />
         {/* The far hills and the shore. */}
         <path d="M-20 300 Q160 220 340 290 Q520 230 700 290 Q860 240 1020 296 V380 H-20Z" fill={GRASS} />
         <path d="M-20 340 Q300 290 560 336 Q820 292 1020 340 V400 H-20Z" fill={GRASS_DARK} opacity=".6" />
@@ -57,7 +58,7 @@ export function LakeRoomBackdrop() {
         {PADS.map(([x, y, r], i) => (
           <g key={`${x}-${y}`}>
             <ellipse cx={x} cy={y} rx={r} ry={r * 0.38} fill={i % 2 ? LEAF : LEAF_DARK} />
-            {i % 2 === 0 ? <circle cx={x + r * 0.2} cy={y - 8} r="9" fill="#FFF8EC" /> : null}
+            {i % 2 === 0 ? <circle cx={x + r * 0.2} cy={y - 8} r="9" fill={PAL.cream} /> : null}
           </g>
         ))}
         {/* The dock, in front on the left. */}

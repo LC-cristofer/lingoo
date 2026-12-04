@@ -6,7 +6,7 @@ import { createStage, type Stage } from "@/world/stage";
 const playSfx = vi.hoisted(() => vi.fn());
 vi.mock("@/audio/narrator", () => ({ narrator: { playSfx } }));
 
-import { diveIntoFarol, focusPlace, goToFarol, setNight, toOverview } from "@/components/island/flows";
+import { diveIntoFarol, focusPlace, goToFarol, setNight, speakLine, toOverview, type Say } from "@/components/island/flows";
 
 const states: IslandStates = { letras: "obra", numeros: "futuro", cores: "futuro", lago: "futuro" };
 const vp: Viewport = { w: 390, h: 844, top: 96, bottom: 150 };
@@ -127,5 +127,16 @@ describe("island flows", () => {
     expect(stage.env.night).toBe(1);
     await setNight(stage, false, 0);
     expect(stage.env.night).toBe(0);
+  });
+});
+
+describe("speakLine", () => {
+  it("moves Nino's mouth only over a line that exists", async () => {
+    const seen: boolean[] = [];
+    const say: Say = Object.assign(async () => { seen.push(stage.nino.st.talking); }, { has: (k: string) => k === "farolGrew" });
+    await run(speakLine(stage, say, "farolGrew"));
+    await run(speakLine(stage, say, "numerosGrew"));
+    expect(seen).toEqual([true, false]);
+    expect(stage.nino.st.talking).toBe(false);
   });
 });

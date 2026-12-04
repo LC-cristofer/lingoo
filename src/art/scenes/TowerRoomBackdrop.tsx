@@ -1,3 +1,4 @@
+import { PAL } from "@/world/palette";
 import { useId } from "react";
 
 // The inside of the Torre dos Números, behind a numbers story page: a wall of wooden blocks, a round window onto the sky
@@ -42,8 +43,8 @@ export function TowerRoomBackdrop() {
         <circle cx="800" cy="170" r="112" fill={WOOD_DARK} />
         <circle cx="800" cy="170" r="92" fill={SKY} />
         <circle cx="800" cy="236" r="70" fill={SKY_TOP} opacity=".5" />
-        <circle cx="770" cy="150" r="26" fill="#fff" />
-        <circle cx="810" cy="142" r="20" fill="#fff" />
+        <circle cx="770" cy="150" r="26" fill={PAL.cloud} />
+        <circle cx="810" cy="142" r="20" fill={PAL.cloud} />
         {/* A gold flag on the wall. */}
         <path d="M150 90 h120 v110 l-60 -34 l-60 34z" fill={GOLD} />
         {/* The floor. */}

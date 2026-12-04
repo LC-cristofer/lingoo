@@ -11,6 +11,9 @@ import { GESTURE_IDS, parseUnit, type Exercise, type Narration, type StopExercis
 const root = join(__dirname, "../../..");
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const flat = (e: StopExercise): Exercise[] => (e.kind === "adaptive" ? e.levels : [e]);
+type Tap = Extract<Exercise, { kind: "listenTap" }>;
+/** The hear-and-tap exercises that satisfy `pred`, typed, so a check over them can never skip one silently. */
+const tapsWhere = (es: Exercise[], pred: (e: Tap) => boolean): Tap[] => es.flatMap((e) => (e.kind === "listenTap" && pred(e) ? [e] : []));
 const text = (n: Narration) => n.map((s) => s.text).join(" ");
 
 describe("the Lago das Descobertas unit (lago-1)", () => {
@@ -42,7 +45,7 @@ describe("the Lago das Descobertas unit (lago-1)", () => {
   it("lessons are short (3 or 4 phrases) and play every kind of exercise: L1 greetings, L2 manners and the name, L3 how are you plus review", () => {
     expect(lessons.map((l) => l.wordIds)).toEqual([
       ["gesture-hello", "gesture-goodbye", "gesture-morning", "gesture-night"],
-      ["gesture-thanks", "gesture-please", "gesture-name"],
+      ["gesture-thanks", "gesture-name", "gesture-please"], // the name before please, so the lesson asks "What's your name?" as well as "Thank you"
       ["gesture-fine", "gesture-name", "gesture-hello"],
     ]);
     for (const stop of lessons) {
@@ -53,14 +56,11 @@ describe("the Lago das Descobertas unit (lago-1)", () => {
   });
 
   it("the main question: Nino sets a situation in Portuguese plus an English line, and the child taps the gesture that answers", () => {
-    const asks = taps.filter((e) => e.kind === "listenTap" && e.prompt.some((s) => s.lang === "pt-BR" && /diz$/.test(s.text)));
+    const asks = tapsWhere(taps, (e) => e.prompt.some((s) => s.lang === "pt-BR" && /diz$/.test(s.text)));
     expect(asks.length).toBeGreaterThan(3);
-    const hello = asks.find((e) => e.kind === "listenTap" && text(e.prompt) === "Quando a gente chega, diz Hello!");
-    expect(hello && hello.kind === "listenTap" && hello.answerId).toBe("gesture-hello");
-    const bye = asks.find((e) => e.kind === "listenTap" && text(e.prompt) === "Quando a gente vai embora, diz Goodbye!");
-    expect(bye && bye.kind === "listenTap" && bye.answerId).toBe("gesture-goodbye");
+    expect(asks.find((e) => text(e.prompt) === "Quando a gente chega, diz Hello!")?.answerId).toBe("gesture-hello");
+    expect(asks.find((e) => text(e.prompt) === "Quando a gente vai embora, diz Goodbye!")?.answerId).toBe("gesture-goodbye");
     for (const e of asks) {
-      if (e.kind !== "listenTap") continue;
       expect(e.prompt[0].lang).toBe("pt-BR");
       expect(e.prompt[1].lang).toBe("en-US");
       expect(e.optionIds.every((id) => id.startsWith("gesture-"))).toBe(true);
@@ -68,14 +68,16 @@ describe("the Lago das Descobertas unit (lago-1)", () => {
   });
 
   it("a question and its answer: Nino asks \"How are you?\" and the child taps the answer's gesture; the same for the name", () => {
-    const answered = (q: string) => taps.filter((e) => e.kind === "listenTap" && e.prompt.some((s) => s.text === q));
+    const answered = (q: string) => tapsWhere(taps, (e) => e.prompt.some((s) => s.text === q));
     const how = answered("How are you?");
     const name = answered("What's your name?");
     expect(how.length).toBeGreaterThan(1);
     expect(name.length).toBeGreaterThan(1);
-    for (const e of how) expect(e.kind === "listenTap" && e.answerId).toBe("gesture-fine");
-    for (const e of name) expect(e.kind === "listenTap" && e.answerId).toBe("gesture-name");
-    for (const e of [...how, ...name]) if (e.kind === "listenTap") expect(e.prompt.at(-1)).toEqual({ lang: "pt-BR", text: "Toque na resposta!" });
+    // lesson 2 (thank you, name, please) asks the name question too, not only the manners
+    expect(tapsWhere(lessons[1].exercises.flatMap(flat), (e) => e.prompt.some((s) => s.text === "What's your name?"))).not.toHaveLength(0);
+    for (const e of how) expect(e.answerId).toBe("gesture-fine");
+    for (const e of name) expect(e.answerId).toBe("gesture-name");
+    for (const e of [...how, ...name]) expect(e.prompt.at(-1)).toEqual({ lang: "pt-BR", text: "Toque na resposta!" });
   });
 
   it("the two pairs are introduced as question and answer (\"Alguém pergunta: … E a gente responde: …\")", () => {
@@ -89,7 +91,7 @@ describe("the Lago das Descobertas unit (lago-1)", () => {
   });
 
   it("there are also plain hear-and-tap questions on the gesture cards", () => {
-    const plain = taps.filter((e) => e.kind === "listenTap" && e.prompt[0].text === "Toque em" && e.answerId.startsWith("gesture-"));
+    const plain = tapsWhere(taps, (e) => e.prompt[0].text === "Toque em" && e.answerId.startsWith("gesture-"));
     expect(plain.length).toBeGreaterThan(5);
   });
 
@@ -97,9 +99,8 @@ describe("the Lago das Descobertas unit (lago-1)", () => {
     const upTo = (n: number) => new Set(lessons.slice(0, n).flatMap((l) => l.wordIds));
     lessons.forEach((l, n) => {
       const allowed = upTo(n + 1);
-      for (const e of l.exercises.flatMap(flat)) {
-        if (e.kind !== "listenTap") continue;
-        // lesson 1 has four phrases: it needs no help from later ones
+      // lesson 1 has four phrases: it needs no help from later ones
+      for (const e of tapsWhere(l.exercises.flatMap(flat), () => true)) {
         for (const id of e.optionIds) expect(allowed.has(id), `${l.id}: ${id}`).toBe(true);
       }
     });

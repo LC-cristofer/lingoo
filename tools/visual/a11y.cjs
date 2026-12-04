@@ -19,6 +19,8 @@ const SETTINGS = { version: 1, ambient: "dia", bedtime: "19:30", pauseMinutes: 0
 const PROFILE = { version: 1, name: "Ana", age: 5, english: "none", onboarding: "done", createdAt: "2026-11-26T10:00:00.000Z", islands: { descoberta: { letras: { levels: {} } } } };
 const doneLetras = (...slugs) => ({ version: 3, completedStops: Object.fromEntries(slugs.map((s) => [`letras-1/${s}`, today])), stickers: {}, daysPlayed: [today], memory: {}, legacy: null });
 const done = (...slugs) => ({ completedStops: Object.fromEntries(slugs.map((s) => [`forest-animals/${s}`, today])), stickers: { "sticker-forest-bear": today }, daysPlayed: [today], memory: { "forest-animals:bear": { box: 1, due: "2020-01-01" } } });
+const doneArea = (unit, ...slugs) => ({ version: 3, completedStops: Object.fromEntries(slugs.map((s) => [`${unit}/${s}`, today])), stickers: {}, daysPlayed: slugs.length ? [today] : [], memory: {}, legacy: null });
+const firstExercise = async (p) => { await p.getByRole("button", { name: "Começar" }).click(); await p.locator("button[data-card]:visible").first().waitFor(); };
 const holdGate = async (page) => {
   const box = await page.locator(".np-hold").boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -47,6 +49,22 @@ const SCENARIOS = [
   { name: "/arvore (branch 1 done, tree grown)", url: "/arvore", progress: doneLetras("song", "lesson-1", "lesson-2", "lesson-3", "story", "challenge") },
   { name: "/parada/letras-1/lesson-1 (opening)", url: "/parada/letras-1/lesson-1?revisao=1" },
   { name: "/parada/letras-1/lesson-1 (first exercise)", url: "/parada/letras-1/lesson-1?revisao=1", act: async (p) => { await p.getByRole("button", { name: "Começar" }).click(); await p.locator("button[data-card]:visible").first().waitFor(); } },
+  { name: "/ (torre focused, with the Entrar button)", url: "/", act: async (p) => { await p.getByRole("button", { name: "Torre dos Números" }).click(); await p.getByRole("button", { name: "Entrar na torre" }).waitFor(); } },
+  { name: "/ (jardim focused, with the Entrar button)", url: "/", act: async (p) => { await p.getByRole("button", { name: "Jardim das Cores" }).click(); await p.getByRole("button", { name: "Entrar no jardim" }).waitFor(); } },
+  { name: "/ (lago focused, with the Ir button)", url: "/", act: async (p) => { await p.getByRole("button", { name: "Lago das Descobertas" }).click(); await p.getByRole("button", { name: "Ir ao lago" }).waitFor(); } },
+  { name: "/torre (start)", url: "/torre", progress: doneArea("numeros-1") },
+  { name: "/torre (finished)", url: "/torre", progress: doneArea("numeros-1", "song", "lesson-1", "lesson-2", "lesson-3", "story", "challenge") },
+  { name: "/jardim (start)", url: "/jardim", progress: doneArea("cores-1") },
+  { name: "/jardim (half way)", url: "/jardim", progress: doneArea("cores-1", "song", "lesson-1", "lesson-2") },
+  { name: "/lago (start)", url: "/lago", progress: doneArea("lago-1") },
+  { name: "/lago (finished)", url: "/lago", progress: doneArea("lago-1", "song", "lesson-1", "lesson-2", "lesson-3", "story", "challenge") },
+  { name: "/parada/numeros-1/lesson-1 (opening)", url: "/parada/numeros-1/lesson-1?revisao=1" },
+  { name: "/parada/numeros-1/lesson-1 (first exercise)", url: "/parada/numeros-1/lesson-1?revisao=1", act: firstExercise },
+  { name: "/parada/cores-1/lesson-1 (opening)", url: "/parada/cores-1/lesson-1?revisao=1" },
+  { name: "/parada/cores-1/lesson-1 (first exercise)", url: "/parada/cores-1/lesson-1?revisao=1", act: firstExercise },
+  { name: "/parada/lago-1/lesson-1 (opening)", url: "/parada/lago-1/lesson-1?revisao=1" },
+  { name: "/parada/lago-1/lesson-1 (first exercise)", url: "/parada/lago-1/lesson-1?revisao=1", act: firstExercise },
+  { name: "/ninho (the Torre finished)", url: "/ninho", progress: doneArea("numeros-1", "song", "lesson-1", "lesson-2", "lesson-3", "story", "challenge") },
   { name: "/ (night)", url: "/", settings: { ambient: "noite" } },
   { name: "/farol (half way)", url: "/farol", progress: done("song", "lesson-1", "lesson-2") },
   { name: "/ninho (sticker, memory due)", url: "/ninho", progress: done("song", "lesson-1", "lesson-2", "lesson-3", "story", "challenge") },

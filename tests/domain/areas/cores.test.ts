@@ -12,6 +12,9 @@ import { parseUnit, type Exercise, type Narration, type StopExercise } from "@/d
 const root = join(__dirname, "../../..");
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const flat = (e: StopExercise): Exercise[] => (e.kind === "adaptive" ? e.levels : [e]);
+type Tap = Extract<Exercise, { kind: "listenTap" }>;
+/** The hear-and-tap exercises that satisfy `pred`, typed, so a check over them can never skip one silently. */
+const tapsWhere = (es: Exercise[], pred: (e: Tap) => boolean): Tap[] => es.flatMap((e) => (e.kind === "listenTap" && pred(e) ? [e] : []));
 const COLORS = ["red", "blue", "yellow", "green", "orange", "purple", "pink", "brown", "black", "white"];
 
 describe("the Jardim das Cores unit (cores-1)", () => {
@@ -58,19 +61,18 @@ describe("the Jardim das Cores unit (cores-1)", () => {
 
   it("there are hear-and-tap questions on the splash cards and find-the-ball questions on the coloured balls", () => {
     const taps = unit.stops.flatMap((s) => (s.kind === "lesson" || s.kind === "challenge" ? s.exercises.flatMap(flat) : []));
-    const onSplash = taps.filter((e) => e.kind === "listenTap" && e.answerId.startsWith("color-"));
-    const onBalls = taps.filter((e) => e.kind === "listenTap" && e.answerId.startsWith("ball-"));
+    const onSplash = tapsWhere(taps, (e) => e.answerId.startsWith("color-"));
+    const onBalls = tapsWhere(taps, (e) => e.answerId.startsWith("ball-"));
     expect(onSplash.length).toBeGreaterThan(8);
     expect(onBalls.length).toBeGreaterThan(4);
     for (const e of onBalls) {
-      if (e.kind !== "listenTap") continue;
       expect(e.optionIds.every((id) => id.startsWith("ball-"))).toBe(true);
       // "Encontre a" + "blue ball!": the answer is the ball of exactly that colour
       const colour = e.answerId.slice(5);
       expect(e.prompt.map((s) => s.text).join(" ").toLowerCase()).toContain(`${colour} ball!`);
       expect(e.prompt[0]).toEqual({ lang: "pt-BR", text: "Encontre a" });
     }
-    for (const e of onSplash) if (e.kind === "listenTap") expect(e.optionIds.every((id) => id.startsWith("color-"))).toBe(true);
+    for (const e of onSplash) expect(e.optionIds.every((id) => id.startsWith("color-"))).toBe(true);
   });
 
   it("the colours are the true colours, and the orange is not Nino's orange", () => {
