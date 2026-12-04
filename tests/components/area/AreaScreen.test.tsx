@@ -16,7 +16,7 @@ vi.mock("@/components/trail/TrailProgressProvider", () => ({
 vi.mock("@/components/nestoy/SettingsProvider", () => ({
   useSettings: () => ({ settings: { motion: "reduzir" }, update: vi.fn(), hydrated: true }),
 }));
-// A fake Torre dos Números: the test bank's unit stands in for numeros-1, and its arrival line is "not recorded yet" (the real one is).
+// A fake Torre dos Números: the test bank's unit stands in for numeros-1, and its arrival line is "not recorded yet" (the real one is). The lake is the place whose unit is missing.
 vi.mock("@/domain/trail/content", async (orig) => {
   const real = await orig<typeof import("@/domain/trail/content")>();
   const { buildSimpleUnit } = await import("@/domain/areas/simple-build");
@@ -28,7 +28,7 @@ vi.mock("@/domain/trail/content", async (orig) => {
     void numerosClimb;
     return lines as ReturnType<typeof real.getLines>;
   };
-  return { ...real, getLines, getUnit: (id: string) => (id === "numeros-1" ? unit : real.getUnit(id)) };
+  return { ...real, getLines, getUnit: (id: string) => (id === "numeros-1" ? unit : id === "lago-1" ? null : real.getUnit(id)) };
 });
 
 import { AreaScreen } from "@/components/area/AreaScreen";

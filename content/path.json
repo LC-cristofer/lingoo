@@ -109,5 +109,13 @@
     "hasContent": true,
     "island": "descoberta",
     "area": "cores"
+  },
+  {
+    "unitId": "lago-1",
+    "title": "Conversa no lago",
+    "icon": "🦆",
+    "hasContent": true,
+    "island": "descoberta",
+    "area": "lago"
   }
 ]

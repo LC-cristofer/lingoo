@@ -2,6 +2,7 @@ import pathJson from "../../../content/path.json";
 import linesJson from "../../../content/lines.json";
 import forestAnimalsJson from "../../../content/units/forest-animals.json";
 import cores1Json from "../../../content/units/cores-1.json";
+import lago1Json from "../../../content/units/lago-1.json";
 import letras1Json from "../../../content/units/letras-1.json";
 import letras2Json from "../../../content/units/letras-2.json";
 import letras3Json from "../../../content/units/letras-3.json";
@@ -32,6 +33,8 @@ const unitFiles: Record<string, unknown> = {
   "numeros-1": numeros1Json,
   // Generated from content/areas/cores/bank.json (npm run content:areas).
   "cores-1": cores1Json,
+  // Generated from content/areas/lago/bank.json (npm run content:areas).
+  "lago-1": lago1Json,
 };
 
 // The content files are static: each is validated once, on first use, and the same object is handed out after that.

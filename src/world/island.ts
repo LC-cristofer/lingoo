@@ -100,13 +100,14 @@ function nestBack(): string {
 }
 function nestFront(threads: Threads = 2): string {
   const { x, y } = NEST;
-  const thread = (i: number, c: string) => `<path class="thread" data-i="${i}" d="M${x - 62} ${y + 10 + i * 7} Q${x} ${y + 30 + i * 8} ${x + 62} ${y + 10 + i * 7}" stroke="${c}" stroke-width="3.2" stroke-dasharray="9 6" fill="none" stroke-linecap="round" ${threadWoven(threads, i) ? "" : 'opacity="0"'}/>`;
+  // the fifth thread (the lake's) sits a little shallower so it stays inside the bowl
+  const thread = (i: number, c: string) => `<path class="thread" data-i="${i}" d="M${x - 62} ${y + 10 + i * 7} Q${x} ${y + (i === 4 ? 58 : 30 + i * 8)} ${x + 62} ${y + 10 + i * 7}" stroke="${c}" stroke-width="3.2" stroke-dasharray="9 6" fill="none" stroke-linecap="round" ${threadWoven(threads, i) ? "" : 'opacity="0"'}/>`;
   return `<path d="M${x - 68} ${y + 2} C${x - 66} ${y + 30} ${x - 40} ${y + 46} ${x} ${y + 48} C${x + 40} ${y + 46} ${x + 66} ${y + 30} ${x + 68} ${y + 2} C${x + 40} ${y + 18} ${x - 40} ${y + 18} ${x - 68} ${y + 2}Z" fill="${PAL.wood}"/>` +
     `<path d="M${x + 20} ${y + 16} C${x + 50} ${y + 12} ${x + 64} ${y + 6} ${x + 68} ${y + 2} C${x + 66} ${y + 30} ${x + 44} ${y + 44} ${x + 12} ${y + 47}Z" fill="${PAL.woodDark}" opacity=".55"/>` +
     // weave
     `<g stroke="${PAL.woodDark}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"><path d="M${x - 60} ${y + 18} Q${x} ${y + 40} ${x + 60} ${y + 18}"/><path d="M${x - 50} ${y + 32} Q${x} ${y + 50} ${x + 50} ${y + 32}"/></g>` +
     `<g stroke="${PAL.woodLight}" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M${x - 46} ${y + 14} l8 26 M${x - 22} ${y + 18} l4 28 M${x + 4} ${y + 19} l-2 28 M${x + 28} ${y + 17} l-6 27"/></g>` +
-    thread(0, PAL.linguas) + thread(1, PAL.letras) + thread(2, PAL.numeros) + thread(3, PAL.cores) +
+    thread(0, PAL.linguas) + thread(1, PAL.letras) + thread(2, PAL.numeros) + thread(3, PAL.cores) + thread(4, PAL.mundo) +
     `<path d="M${x - 68} ${y + 2} C${x - 40} ${y + 18} ${x + 40} ${y + 18} ${x + 68} ${y + 2}" stroke="${PAL.woodLight}" stroke-width="6" fill="none" stroke-linecap="round"/>` +
     // twig ends poking out
     `<g stroke="${PAL.woodDark}" stroke-width="3.4" stroke-linecap="round"><path d="M${x - 66} ${y + 4} l-16 -6 M${x - 62} ${y + 16} l-14 4 M${x + 66} ${y + 2} l16 -9 M${x + 62} ${y + 18} l15 3 M${x + 12} ${y + 46} l4 9"/></g>` +
@@ -324,7 +325,29 @@ function garden(state: PlaceState, level: TreeLevel = 1): string {
   g += gardenGrowth(x, y, level) + `</g>`;
   return g;
 }
-function pond(state: PlaceState): string {
+/** The pond's lanterns (class `lantern-swing`, they sway), at pond coordinates relative to its centre: also where the night glow of level 4 shines. */
+const LAGO_LANTERNS: [number, number][] = [[-70, -58], [58, -66], [96, -22]];
+/** Where the pond sits on the island once its group transform is applied (the night lights share the island's space). */
+export const LAGO_AT = { x: 660 - 60, y: 1250 + 80 } as const;
+/** The lake's growth layers (classes `lago-l2..4`): each is drawn always and shown from its level up (the stage fades them in from `fx.placeLevel.lago`). */
+function pondGrowth(x: number, y: number, level: TreeLevel): string {
+  const pad = (dx: number, dy: number, rx: number, flower?: string) =>
+    `<ellipse cx="${x + dx}" cy="${y + dy + 2}" rx="${rx}" ry="${f1(rx * 0.38)}" fill="${PAL.leafDark}"/><ellipse cx="${x + dx}" cy="${y + dy}" rx="${rx}" ry="${f1(rx * 0.38)}" fill="${PAL.leaf}"/>` +
+    (flower ? `<g fill="${flower}">${[0, 72, 144, 216, 288].map(a => `<circle cx="${f1(x + dx + Math.cos(a * Math.PI / 180) * 4.4)}" cy="${f1(y + dy - 5 + Math.sin(a * Math.PI / 180) * 2.6)}" r="2.8"/>`).join("")}</g><circle cx="${x + dx}" cy="${y + dy - 5}" r="2" fill="${PAL.lamp}"/>` : "");
+  const reed = (rx: number, ry: number, k = 1) => `<g class="sway" style="transform-origin:${rx}px ${ry}px"><path d="M${rx} ${ry} q-3 ${-26 * k} 2 ${-46 * k}" stroke="${PAL.leafDark}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M${rx + 8} ${ry + 2} q4 ${-22 * k} 0 ${-38 * k}" stroke="${PAL.leaf}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="${rx + 2}" cy="${ry - 48 * k}" rx="3.4" ry="8" fill="${PAL.woodDark}"/></g>`;
+  const l2 = `<g class="lago-l2"${show(level >= 2)}>` + pad(-30, 22, 15, PAL.cream) + pad(12, 30, 13, PAL.letras) + pad(54, 10, 12, PAL.cream) + pad(-54, -10, 11, PAL.cores) + pad(30, -26, 10) + reed(x + 104, y + 6) + reed(x - 108, y + 30, 0.9) +
+    `<g stroke="${PAL.waterLight}" stroke-width="2.6" fill="none" stroke-linecap="round"><ellipse cx="${x - 6}" cy="${y + 4}" rx="22" ry="6"/><ellipse cx="${x + 38}" cy="${y + 26}" rx="16" ry="4.4"/></g></g>`;
+  const boat = `<g transform="translate(${x - 14} ${y - 2})"><g class="bob" style="--i:1"><ellipse cx="0" cy="12" rx="32" ry="5" fill="${PAL.waterDeep}" opacity=".6"/><path d="M-30 0 h60 q-8 16 -30 16 q-22 0 -30 -16z" fill="${PAL.woodDark}"/><path d="M-30 0 h60 q-2 4 -6 7 h-48 q-4 -3 -6 -7z" fill="${PAL.woodLight}"/><path d="M-4 -2 l20 -14" stroke="${PAL.woodDeep}" stroke-width="3" stroke-linecap="round"/><path d="M14 -20 l8 6 l-6 7z" fill="${PAL.woodDeep}"/><path d="M-30 0 q4 -8 10 -10" stroke="${PAL.mundo}" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>`;
+  const fish = (fx: number, fy: number, rot: number, c: string) => `<g transform="translate(${fx} ${fy}) rotate(${rot})"><path d="M-12 0 q10 -10 22 -2 l8 -7 v18 l-8 -7 q-12 8 -22 -2z" fill="${c}"/><circle cx="-5" cy="-2" r="1.8" fill="${PAL.ink}"/></g><g stroke="${PAL.waterLight}" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M${fx - 18} ${fy + 16} q10 6 20 0"/></g>`;
+  const l3 = `<g class="lago-l3"${show(level >= 3)}>` + boat + fish(x + 52, y - 34, -30, PAL.letras) + `</g>`;
+  const lantern = ([lx, ly]: [number, number]) => `<path d="M${x + lx} ${y + ly + 40} v-40" stroke="${PAL.woodDark}" stroke-width="4" stroke-linecap="round"/><g class="lantern-swing" style="transform-origin:${x + lx}px ${y + ly}px"><path d="M${x + lx} ${y + ly} v8" stroke="${PAL.woodDeep}" stroke-width="2"/><rect x="${x + lx - 8}" y="${y + ly + 8}" width="16" height="20" rx="6" fill="${PAL.lamp}"/><rect x="${x + lx - 10}" y="${y + ly + 6}" width="20" height="5" rx="2.5" fill="${PAL.woodDeep}"/><rect x="${x + lx - 10}" y="${y + ly + 26}" width="20" height="4" rx="2" fill="${PAL.woodDeep}"/></g>`;
+  const spark = (sx: number, sy: number, r: number) => `<path d="M${sx} ${sy - r} L${f1(sx + r * 0.3)} ${f1(sy - r * 0.3)} L${sx + r} ${sy} L${f1(sx + r * 0.3)} ${f1(sy + r * 0.3)} L${sx} ${sy + r} L${f1(sx - r * 0.3)} ${f1(sy + r * 0.3)} L${sx - r} ${sy} L${f1(sx - r * 0.3)} ${f1(sy - r * 0.3)}Z" fill="${PAL.glow}"/>`;
+  const l4 = `<g class="lago-l4"${show(level >= 4)}>` + LAGO_LANTERNS.map(lantern).join("") + fish(x - 52, y + 36, 24, PAL.mundo) +
+    `<path d="M${x - 70} ${y - 58} Q${x - 6} ${y - 42} ${x + 58} ${y - 66}" stroke="${PAL.woodDeep}" stroke-width="2" fill="none"/>` + [[-40, -52], [-10, -50], [24, -56]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${y + dy + 4}" r="4.6" fill="${PAL.lamp}"/>`).join("") +
+    spark(x - 86, y - 22, 8) + spark(x + 104, y - 44, 9) + spark(x + 6, y - 86, 7) + `</g>`;
+  return l2 + l3 + l4;
+}
+function pond(state: PlaceState, level: TreeLevel = 1): string {
   const x = 660, y = 1250;
   let g = `<g id="lago"><path d="${blob(x, y + 4, 126, 58, 11, 0.1, 61)}" fill="${PAL.grassDark}" opacity=".5"/>`;
   g += `<path d="${blob(x, y, 118, 52, 11, 0.1, 61)}" fill="${PAL.waterDeep}"/><path d="${blob(x - 6, y - 4, 108, 44, 11, 0.1, 62)}" fill="${PAL.water}"/>`;
@@ -335,6 +358,7 @@ function pond(state: PlaceState): string {
   // boat (arrives with the lighthouse transformation)
   g += `<g id="barco" class="boat" transform="translate(${x + 30} ${y - 6})"><path d="M-22 0 h44 q-6 12 -22 12 q-16 0 -22 -12z" fill="${PAL.letras}"/><path d="M0 -2 v-34" stroke="${PAL.woodDark}" stroke-width="2.4"/><path d="M2 -34 q18 14 14 30 h-14z" fill="${PAL.cream}"/><path d="M-2 -30 q-14 12 -12 26 h12z" fill="${PAL.linguas}"/></g>`;
   if (state !== "pronto") g += sprout(x + 40, y + 74, "?", PAL.mundoDark);
+  else g += pondGrowth(x, y, level);
   g += `</g>`;
   return g;
 }
@@ -342,7 +366,7 @@ function pond(state: PlaceState): string {
 /* ---------- emissive night lights (drawn above the night grade) ---------- */
 /** The tree's night lights (island space, after the places' translate(-15 -32)): its two lanterns and, in flower, a warm glow around the crown. */
 const TREE_GLOW = { lanterns: [[142, 744], [344, 748]] as Pt[], crown: [240, 610] as Pt };
-function nightLights(level: TreeLevel = 1): string {
+function nightLights(level: TreeLevel = 1, lagoLevel: TreeLevel = 1): string {
   const g = (x: number, y: number, r: number, c: string = PAL.glow, cls = "") => `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" fill="url(#glowGrad)" style="--c:${c}"/>`;
   return `<defs><radialGradient id="glowGrad"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD27A" stop-opacity=".45"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
     <radialGradient id="poolGrad"><stop offset="0" stop-color="#FFB866" stop-opacity=".55"/><stop offset=".6" stop-color="#FFB866" stop-opacity=".2"/><stop offset="1" stop-color="#FFB866" stop-opacity="0"/></radialGradient>
@@ -350,12 +374,13 @@ function nightLights(level: TreeLevel = 1): string {
     `<g id="lights"><circle id="poolNest" cx="520" cy="842" r="130" fill="url(#poolGrad)" style="mix-blend-mode:screen"/><circle id="poolNino" cx="0" cy="0" r="70" fill="url(#poolGrad)" style="mix-blend-mode:screen"/>${g(604, 804, 34, "", "l-lantern")}${g(228, 748, 30, "", "l-letras")}${g(862, 949, 46, "", "l-farol")}${g(862, 1064, 14)}
      <circle id="arvore-aura" cx="${TREE_GLOW.crown[0]}" cy="${TREE_GLOW.crown[1]}" r="190" fill="url(#poolGrad)" style="mix-blend-mode:screen"${show(level >= 4)}/>
      <g id="arvore-lights"${show(level >= 3)}>${TREE_GLOW.lanterns.map(([x, y]) => g(x, y, 24, "", "l-arvore")).join("")}</g>
+     <g id="lago-lights"${show(lagoLevel >= 4)}>${LAGO_LANTERNS.map(([dx, dy]) => g(LAGO_AT.x + dx, LAGO_AT.y + dy + 18, 26, "", "l-lago")).join("")}</g>
      <path id="beam" d="M862 949 L1240 890 L1240 1010 Z" fill="url(#beamGrad)" opacity="0"/>
      <g id="fireflies" fill="#FFE7A8">${[[330, 1000], [420, 1110], [720, 1000], [560, 1200], [180, 1150], [800, 1250], [460, 930]].map(([x, y], i) => `<circle class="ff" data-i="${i}" cx="${x}" cy="${y}" r="3"/>`).join("")}</g></g>`;
 }
 
 /* ---------- layers ---------- */
-export function buildIsland(o: { states: IslandStates; threads: Threads; arvoreLevel?: TreeLevel; numerosLevel?: TreeLevel; coresLevel?: TreeLevel }): { far: string; mid: string; island: string; near: string } {
+export function buildIsland(o: { states: IslandStates; threads: Threads; arvoreLevel?: TreeLevel; numerosLevel?: TreeLevel; coresLevel?: TreeLevel; lagoLevel?: TreeLevel }): { far: string; mid: string; island: string; near: string } {
   const st = { ...o.states, threads: o.threads };
   const treeLevel = o.arvoreLevel ?? 1;
   const far = `<g id="sun"><circle cx="330" cy="520" r="90" fill="#FFF6D8" opacity=".55"/><circle cx="330" cy="520" r="44" fill="#FFF3C4"/></g>` +
@@ -368,12 +393,12 @@ export function buildIsland(o: { states: IslandStates; threads: Threads; arvoreL
     `<g id="islandBase">${floatingRocks()}${islandBase()}</g>` +
     `<g id="decorBack">${tree(372, 800, 0.95, 4)}${tree(642, 796, 1.0, 5)}${tree(118, 1070, 1.0, 6)}${tree(910, 1010, 0.85, 7)}${bush(160, 960, 1)}${bush(830, 1020, 0.9)}${rock(700, 866)}${tuft(330, 880)}${tuft(690, 884)}${tree(340, 1350, 0.8, 8)}${tree(470, 1170, 0.7, 9)}${bush(690, 1250, 0.8)}${rock(650, 1080, 0.8, 11)}${mushrooms(612, 968)}${mushrooms(330, 1060)}<path d="${blob(452, 1096, 44, 14, 8, 0.2, 71)}" fill="${PAL.grassLight}"/>${flower(440, 1094, PAL.letras)}${flower(458, 1102, "#fff")}${flower(470, 1090, PAL.cores)}${flower(690, 1180, PAL.lamp)}${flower(706, 1188, "#fff")}</g>` +
     `<g id="pathsG">${paths()}</g>` +
-    `<g id="places"><g transform="translate(-15 -32)">${letterTree(st.letras, treeLevel)}</g><g transform="translate(32 -38)">${numberTower(st.numeros, o.numerosLevel ?? 1)}</g><g transform="translate(-60 80)">${pond(st.lago)}</g><g transform="translate(-22 -32)">${garden(st.cores, o.coresLevel ?? 1)}</g><g transform="translate(-6 12)">${lighthouse()}</g></g>` +
+    `<g id="places"><g transform="translate(-15 -32)">${letterTree(st.letras, treeLevel)}</g><g transform="translate(32 -38)">${numberTower(st.numeros, o.numerosLevel ?? 1)}</g><g transform="translate(-60 80)">${pond(st.lago, o.lagoLevel ?? 1)}</g><g transform="translate(-22 -32)">${garden(st.cores, o.coresLevel ?? 1)}</g><g transform="translate(-6 12)">${lighthouse()}</g></g>` +
     `<g id="nestG" transform="translate(0 -190)">${stump()}${nestGrounds()}${nestBack()}<g id="slotNest"></g>${nestFront(st.threads)}${lantern()}</g><g id="butterflies">${butterfly(0)}${butterfly(1)}</g>` +
     `<g id="decorFront">${bush(120, 1330, 1.1)}${bush(440, 1450, 0.9)}${bush(860, 1340, 0.8)}${bush(210, 1410, 0.8)}${rock(300, 1420, 1.1, 8)}${rock(780, 1420, 0.9, 9)}${flower(140, 1232, PAL.letras)}${flower(160, 1248, PAL.lamp)}${flower(450, 1300, PAL.cores)}${flower(720, 1200, "#fff")}${flower(740, 1212, PAL.letras)}${flower(680, 1440, PAL.lamp)}${tuft(470, 1380)}${tuft(300, 1330)}${tuft(700, 1460)}</g>` +
     `<g id="slotActors"></g>` +
     `<rect id="nightGrade" x="-2000" y="-2000" width="5000" height="6000" fill="#3A4A8C" opacity="0" style="mix-blend-mode:multiply"/>` +
-    nightLights(st.letras === "pronto" ? treeLevel : 1);
+    nightLights(st.letras === "pronto" ? treeLevel : 1, st.lago === "pronto" ? o.lagoLevel ?? 1 : 1);
   const near = cloud(60, 1760, 1.5) + cloud(940, 1820, 1.6) + cloud(500, 2060, 1.2, 0.9);
   return { far, mid, island, near };
 }

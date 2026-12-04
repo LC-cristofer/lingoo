@@ -1,0 +1,624 @@
+{
+  "area": "lago",
+  "unit": {
+    "id": "lago-1",
+    "title": "Hello!",
+    "banner": [
+      {
+        "lang": "pt-BR",
+        "text": "Vamos conversar em inglês!"
+      }
+    ],
+    "alternatePrompts": true,
+    "lessons": [
+      {
+        "opening": [
+          {
+            "lang": "pt-BR",
+            "text": "Vamos aprender a conversar em inglês! Primeiro:"
+          },
+          {
+            "lang": "en-US",
+            "text": "hello, goodbye, good morning, good night!"
+          }
+        ],
+        "itemIds": [
+          "hello",
+          "goodbye",
+          "good-morning",
+          "good-night"
+        ],
+        "closing": [
+          {
+            "lang": "en-US",
+            "text": "Great job!"
+          },
+          {
+            "lang": "pt-BR",
+            "text": "Hoje você aprendeu:"
+          },
+          {
+            "lang": "en-US",
+            "text": "hello, goodbye, good morning, good night!"
+          }
+        ]
+      },
+      {
+        "opening": [
+          {
+            "lang": "pt-BR",
+            "text": "Agora as palavrinhas educadas e o nome do Nino:"
+          },
+          {
+            "lang": "en-US",
+            "text": "thank you, please, my name is Nino!"
+          }
+        ],
+        "itemIds": [
+          "thank-you",
+          "please",
+          "name"
+        ],
+        "closing": [
+          {
+            "lang": "en-US",
+            "text": "Great job!"
+          },
+          {
+            "lang": "pt-BR",
+            "text": "Hoje você aprendeu:"
+          },
+          {
+            "lang": "en-US",
+            "text": "thank you, please, my name is Nino!"
+          }
+        ]
+      },
+      {
+        "opening": [
+          {
+            "lang": "pt-BR",
+            "text": "Agora uma pergunta e a resposta:"
+          },
+          {
+            "lang": "en-US",
+            "text": "How are you?"
+          },
+          {
+            "lang": "en-US",
+            "text": "I'm fine!"
+          }
+        ],
+        "itemIds": [
+          "fine",
+          "name",
+          "hello"
+        ],
+        "closing": [
+          {
+            "lang": "en-US",
+            "text": "Great job!"
+          },
+          {
+            "lang": "pt-BR",
+            "text": "Hoje você aprendeu:"
+          },
+          {
+            "lang": "en-US",
+            "text": "How are you?"
+          },
+          {
+            "lang": "en-US",
+            "text": "I'm fine!"
+          }
+        ]
+      }
+    ],
+    "song": {
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Vamos cantar a conversa em inglês! Escute e cante comigo!"
+        }
+      ],
+      "bpm": 100,
+      "introBars": 1,
+      "lyrics": [
+        {
+          "bar": 1,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Hello, hello!"
+            }
+          ],
+          "itemId": "hello"
+        },
+        {
+          "bar": 3,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Goodbye, goodbye!"
+            }
+          ],
+          "itemId": "goodbye"
+        },
+        {
+          "bar": 5,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Good morning, good night!"
+            }
+          ],
+          "itemId": "good-morning"
+        },
+        {
+          "bar": 7,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Thank you, please!"
+            }
+          ],
+          "itemId": "thank-you"
+        },
+        {
+          "bar": 9,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "How are you?"
+            }
+          ],
+          "itemId": "fine"
+        },
+        {
+          "bar": 10,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "I'm fine!"
+            }
+          ]
+        },
+        {
+          "bar": 12,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Let's talk at the lake!"
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você cantou a conversa!"
+        }
+      ]
+    },
+    "story": {
+      "title": "O patinho do lago",
+      "pages": [
+        {
+          "scene": "lake-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Na beira do lago, o gatinho encontrou um patinho."
+            },
+            {
+              "lang": "en-US",
+              "text": "Hello!"
+            }
+          ],
+          "hotspots": [
+            {
+              "itemId": "hello",
+              "x": 0.68,
+              "y": 0.62
+            }
+          ]
+        },
+        {
+          "scene": "lake-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "O patinho perguntou:"
+            },
+            {
+              "lang": "en-US",
+              "text": "How are you?"
+            }
+          ],
+          "hotspots": [
+            {
+              "itemId": "hello",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "itemId": "fine",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        },
+        {
+          "scene": "lake-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "O gatinho respondeu:"
+            },
+            {
+              "lang": "en-US",
+              "text": "I'm fine!"
+            },
+            {
+              "lang": "en-US",
+              "text": "Thank you!"
+            }
+          ],
+          "hotspots": [
+            {
+              "itemId": "fine",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "itemId": "thank-you",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        }
+      ],
+      "question": {
+        "prompt": [
+          {
+            "lang": "pt-BR",
+            "text": "O que o gatinho respondeu ao patinho? Toque no gesto!"
+          }
+        ],
+        "optionIds": [
+          "hello",
+          "thank-you",
+          "fine"
+        ],
+        "answerId": "fine"
+      }
+    },
+    "challenge": {
+      "itemIds": [
+        "hello",
+        "fine",
+        "thank-you",
+        "good-night",
+        "name",
+        "goodbye",
+        "please",
+        "good-morning"
+      ],
+      "sticker": {
+        "art": "duck",
+        "name": [
+          {
+            "lang": "en-US",
+            "text": "A duck!"
+          }
+        ]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "hello",
+      "en": "Hello",
+      "pt": "olá",
+      "art": "gesture-hello",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Hello!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Hello!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Quando a gente chega, diz"
+        },
+        {
+          "lang": "en-US",
+          "text": "Hello!"
+        }
+      ]
+    },
+    {
+      "id": "goodbye",
+      "en": "Goodbye",
+      "pt": "tchau",
+      "art": "gesture-goodbye",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Goodbye!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Goodbye!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Quando a gente vai embora, diz"
+        },
+        {
+          "lang": "en-US",
+          "text": "Goodbye!"
+        }
+      ]
+    },
+    {
+      "id": "good-morning",
+      "en": "Good morning",
+      "pt": "bom dia",
+      "art": "gesture-morning",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Good morning!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Good morning!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Quando o sol nasce, diz"
+        },
+        {
+          "lang": "en-US",
+          "text": "Good morning!"
+        }
+      ]
+    },
+    {
+      "id": "good-night",
+      "en": "Good night",
+      "pt": "boa noite",
+      "art": "gesture-night",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Good night!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Good night!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Na hora de dormir, diz"
+        },
+        {
+          "lang": "en-US",
+          "text": "Good night!"
+        }
+      ]
+    },
+    {
+      "id": "thank-you",
+      "en": "Thank you",
+      "pt": "obrigado",
+      "art": "gesture-thanks",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Thank you!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Thank you!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Quando alguém ajuda a gente, diz"
+        },
+        {
+          "lang": "en-US",
+          "text": "Thank you!"
+        }
+      ]
+    },
+    {
+      "id": "please",
+      "en": "Please",
+      "pt": "por favor",
+      "art": "gesture-please",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Please!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Please!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Para pedir com jeitinho, diz"
+        },
+        {
+          "lang": "en-US",
+          "text": "Please!"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "en": "My name is Nino",
+      "pt": "meu nome é Nino",
+      "art": "gesture-name",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "My name is Nino."
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "My name is Nino."
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "O Nino pergunta:"
+        },
+        {
+          "lang": "en-US",
+          "text": "What's your name?"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Toque na resposta!"
+        }
+      ],
+      "intro": [
+        {
+          "lang": "pt-BR",
+          "text": "Alguém pergunta:"
+        },
+        {
+          "lang": "en-US",
+          "text": "What's your name?"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "E a gente responde:"
+        },
+        {
+          "lang": "en-US",
+          "text": "My name is Nino."
+        }
+      ]
+    },
+    {
+      "id": "fine",
+      "en": "I'm fine",
+      "pt": "estou bem",
+      "art": "gesture-fine",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "I'm fine!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "I'm fine!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "O Nino pergunta:"
+        },
+        {
+          "lang": "en-US",
+          "text": "How are you?"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Toque na resposta!"
+        }
+      ],
+      "intro": [
+        {
+          "lang": "pt-BR",
+          "text": "Alguém pergunta:"
+        },
+        {
+          "lang": "en-US",
+          "text": "How are you?"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "E a gente responde:"
+        },
+        {
+          "lang": "en-US",
+          "text": "I'm fine!"
+        }
+      ]
+    }
+  ]
+}

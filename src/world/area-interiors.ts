@@ -8,6 +8,7 @@
    A place registers its interior here (Tasks 2-4); a place without one has no screen yet. */
 import type { SimpleArea } from "@/domain/letras/area";
 import { JARDIM_INTERIOR } from "./jardim-interior";
+import { LAGO_INTERIOR } from "./lago-interior";
 import { TORRE_INTERIOR } from "./torre-interior";
 
 export type AreaInterior = {
@@ -24,4 +25,5 @@ export type AreaInterior = {
 export const AREA_INTERIORS: Partial<Record<SimpleArea, AreaInterior>> = {
   numeros: TORRE_INTERIOR,
   cores: JARDIM_INTERIOR,
+  lago: LAGO_INTERIOR,
 };

@@ -45,10 +45,11 @@ beforeEach(() => {
 });
 
 describe("a simple place with content on the island", () => {
-  it("is ready; the others still to come", () => {
+  it("is ready, and so are the garden and the lake, which have their own units", () => {
     render(<IslandScreen mode="explore" />);
     expect(pin("Torre dos Números")).toHaveAttribute("data-state", "pronto");
-    expect(pin("Lago das Descobertas")).toHaveAttribute("data-state", "futuro");
+    expect(pin("Jardim das Cores")).toHaveAttribute("data-state", "pronto");
+    expect(pin("Lago das Descobertas")).toHaveAttribute("data-state", "pronto");
   });
 
   it("a tap follows the tree's flow: Nino walks there, the card says Pronto, entering pushes /torre (no soon line)", async () => {

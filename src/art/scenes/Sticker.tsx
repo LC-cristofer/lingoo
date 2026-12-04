@@ -14,6 +14,7 @@ const BACKGROUNDS: Partial<Record<ArtId, string>> = {
   mouse: "#FFE3EA",
   star: "#E4F1FB",
   rainbow: "#E4F6FB",
+  duck: "#DDF3F6",
 };
 
 const SILHOUETTE = { filter: "grayscale(1) brightness(.55)", opacity: 0.6 };

@@ -4,6 +4,7 @@ import { Cat, type CatExpression } from "../Cat";
 import type { ArtId, SceneId } from "@/domain/trail/schema";
 import { ForestBackdrop } from "./ForestBackdrop";
 import { GardenRoomBackdrop } from "./GardenRoomBackdrop";
+import { LakeRoomBackdrop } from "./LakeRoomBackdrop";
 import { Branch, Cheese, Pond, WEB_VIEW, Web } from "./props";
 import { TowerRoomBackdrop } from "./TowerRoomBackdrop";
 import { TreeRoomBackdrop } from "./TreeRoomBackdrop";
@@ -30,6 +31,8 @@ const CAT_PLACES: Record<SceneId, CatPlacement> = {
   "tower-room": { x: 0.24, y: 0.64, expression: "pointing" },
   // Inside the Jardim das Cores: the same place, the colour cards at their hotspots.
   "garden-room": { x: 0.24, y: 0.64, expression: "pointing" },
+  // By the Lago das Descobertas: the same place, the gesture cards at their hotspots.
+  "lake-room": { x: 0.24, y: 0.64, expression: "pointing" },
 };
 
 const CAT_WIDTH = "max(88px, 19%)";
@@ -120,7 +123,7 @@ export function StoryScene({
   const cat = CAT_PLACES[scene];
   return (
     <div data-scene={scene} className="art-scene" style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
-      {scene === "tree-room" ? <TreeRoomBackdrop /> : scene === "tower-room" ? <TowerRoomBackdrop /> : scene === "garden-room" ? <GardenRoomBackdrop /> : <ForestBackdrop variant="story" />}
+      {scene === "tree-room" ? <TreeRoomBackdrop /> : scene === "tower-room" ? <TowerRoomBackdrop /> : scene === "garden-room" ? <GardenRoomBackdrop /> : scene === "lake-room" ? <LakeRoomBackdrop /> : <ForestBackdrop variant="story" />}
       <Props scene={scene} hotspots={hotspots} />
       <div aria-hidden="true" className={cat.walking ? "art-scene-cat art-walk" : "art-scene-cat"} style={placed(cat, CAT_WIDTH, depth(cat.y))}>
         <Cat expression={cat.expression} />

@@ -10,6 +10,11 @@
     "text": "Oi! Vamos descobrir mais letras do começo das palavras!"
   },
   {
+    "id": "0157ad0a8b078b6c",
+    "lang": "pt-BR",
+    "text": "Para pedir com jeitinho, diz"
+  },
+  {
     "id": "01933f40cbb9b393",
     "lang": "en-US",
     "text": "N, O, P, Q, R, S, T!",
@@ -145,6 +150,11 @@
     "text": "Boa noite! Amanhã a gente brinca mais."
   },
   {
+    "id": "0f50ef458b097610",
+    "lang": "pt-BR",
+    "text": "Agora uma pergunta e a resposta:"
+  },
+  {
     "id": "10804a6c23730625",
     "lang": "en-US",
     "text": "A big red flower!"
@@ -172,6 +182,16 @@
     "text": "Ela trouxe uma laranja, e os dois comeram juntos."
   },
   {
+    "id": "1380e1c6fea0e2f4",
+    "lang": "en-US",
+    "text": "Let's talk at the lake!"
+  },
+  {
+    "id": "16294735e2f43a14",
+    "lang": "pt-BR",
+    "text": "Vamos conversar em inglês!"
+  },
+  {
     "id": "16c409dcdc962e24",
     "lang": "en-US",
     "text": "rain!"
@@ -190,6 +210,16 @@
     "id": "1756db8b7b35b4e7",
     "lang": "pt-BR",
     "text": "Oi! Hoje vamos ler palavras em inglês!"
+  },
+  {
+    "id": "17fa131c7cd4f324",
+    "lang": "pt-BR",
+    "text": "O que o gatinho respondeu ao patinho? Toque no gesto!"
+  },
+  {
+    "id": "180a70ca1a2aa580",
+    "lang": "en-US",
+    "text": "Good morning, good night!"
   },
   {
     "id": "1831ea6d9c1ce736",
@@ -324,9 +354,19 @@
     "text": "What's this? It's a snake!"
   },
   {
+    "id": "273303ff2b8f5d49",
+    "lang": "pt-BR",
+    "text": "Toque na resposta!"
+  },
+  {
     "id": "27e4966c8dd2752b",
     "lang": "en-US",
     "text": "Yes! You remembered!"
+  },
+  {
+    "id": "289c4ad354d56976",
+    "lang": "pt-BR",
+    "text": "Alguém pergunta:"
   },
   {
     "id": "295614c2fd40eca3",
@@ -367,6 +407,11 @@
     "id": "2c8895bca5b832ee",
     "lang": "en-US",
     "text": "One, two, three, four, five!"
+  },
+  {
+    "id": "2d833ce2c0f7fd85",
+    "lang": "en-US",
+    "text": "hello, goodbye, good morning, good night!"
   },
   {
     "id": "2dd1f1f90293401e",
@@ -474,6 +519,11 @@
     "lang": "en-US",
     "text": "A goat! Goat starts with G!",
     "say_as": "A goat! Goat starts with Gee!"
+  },
+  {
+    "id": "354fea5deaf337c6",
+    "lang": "pt-BR",
+    "text": "Vamos cantar a conversa em inglês! Escute e cante comigo!"
   },
   {
     "id": "36b84f6430ae5029",
@@ -603,6 +653,11 @@
     "text": "Você cantou o alfabeto!"
   },
   {
+    "id": "42343909f16c134f",
+    "lang": "en-US",
+    "text": "How are you?"
+  },
+  {
     "id": "423869fcd4aa62a1",
     "lang": "pt-BR",
     "text": "No jardim, o gatinho achou uma flor."
@@ -670,6 +725,11 @@
     "text": "Era uma vez um gatinho que foi passear na floresta."
   },
   {
+    "id": "47d4eeccdf8677f6",
+    "lang": "pt-BR",
+    "text": "Esse é o Lago das Descobertas!"
+  },
+  {
     "id": "47e4d6e9d2c1ed9f",
     "lang": "pt-BR",
     "text": "Hoje você aprendeu:"
@@ -701,6 +761,11 @@
     "text": "one?"
   },
   {
+    "id": "49259b10b00a3a67",
+    "lang": "pt-BR",
+    "text": "Na beira do lago, o gatinho encontrou um patinho."
+  },
+  {
     "id": "49472d418afefab9",
     "lang": "pt-BR",
     "text": "Repita comigo:"
@@ -730,6 +795,11 @@
     "lang": "en-US",
     "text": "N, O, P, Q!",
     "say_as": "En, Oh, Pee, Cue!"
+  },
+  {
+    "id": "4b9222ed4a6b6953",
+    "lang": "pt-BR",
+    "text": "Quando a gente chega, diz"
   },
   {
     "id": "4bf0011e02baae9f",
@@ -782,6 +852,16 @@
     "text": "Você lembrou de uma palavra!"
   },
   {
+    "id": "558661ab9fceff17",
+    "lang": "en-US",
+    "text": "I'm fine?"
+  },
+  {
+    "id": "558667ab9fcf0949",
+    "lang": "en-US",
+    "text": "I'm fine!"
+  },
+  {
     "id": "55f3e94bd52a626c",
     "lang": "en-US",
     "text": "What a colorful garden!"
@@ -814,6 +894,11 @@
     "text": "Você lembrou de seis palavras!"
   },
   {
+    "id": "5848a7950c27f01a",
+    "lang": "en-US",
+    "text": "Hello, hello!"
+  },
+  {
     "id": "58f30618a6638c65",
     "lang": "pt-BR",
     "text": "Uma aranha fazia sua teia, e um ratinho comia um queijo."
@@ -822,6 +907,11 @@
     "id": "5a4e01cc53488ff7",
     "lang": "pt-BR",
     "text": "Vamos conhecer as cores! Primeiro:"
+  },
+  {
+    "id": "5adb959328ec8c32",
+    "lang": "en-US",
+    "text": "A duck!"
   },
   {
     "id": "5ae7012fdf7ea080",
@@ -1001,6 +1091,26 @@
     "say_as": "Eye. Eye is for igloo."
   },
   {
+    "id": "627727aa7068ae20",
+    "lang": "en-US",
+    "text": "Goodbye, goodbye!"
+  },
+  {
+    "id": "62d8b04d7d232e7b",
+    "lang": "pt-BR",
+    "text": "Agora as palavrinhas educadas e o nome do Nino:"
+  },
+  {
+    "id": "64012ee8fc2d9c66",
+    "lang": "pt-BR",
+    "text": "O gatinho respondeu:"
+  },
+  {
+    "id": "644b5a46cdd5dda9",
+    "lang": "en-US",
+    "text": "Good morning!"
+  },
+  {
     "id": "646fca0b2aec02c4",
     "lang": "en-US",
     "text": "S is for sun!",
@@ -1030,6 +1140,11 @@
     "id": "65a3924d437ecc01",
     "lang": "pt-BR",
     "text": "Você lembrou de quatro palavras!"
+  },
+  {
+    "id": "670b21be6152f05e",
+    "lang": "en-US",
+    "text": "What's your name?"
   },
   {
     "id": "67e1d58cbecff5d1",
@@ -1298,6 +1413,11 @@
     "text": "cat, dog, sun, hat, bed!"
   },
   {
+    "id": "89c8d60c7a75446e",
+    "lang": "pt-BR",
+    "text": "Quando alguém ajuda a gente, diz"
+  },
+  {
     "id": "8a7fab2ccfc72e13",
     "lang": "pt-BR",
     "text": "Figurinhas especiais!"
@@ -1390,6 +1510,11 @@
     "text": "Vamos cantar as letras e as palavras! Escute e cante comigo!"
   },
   {
+    "id": "952454f38582dd5f",
+    "lang": "pt-BR",
+    "text": "O Nino pergunta:"
+  },
+  {
     "id": "95360a15f8af1607",
     "lang": "pt-BR",
     "text": "Hoje você leu:"
@@ -1398,6 +1523,11 @@
     "id": "954115e84dbcd267",
     "lang": "pt-BR",
     "text": "Vamos cantar os números em inglês! Escute e cante comigo!"
+  },
+  {
+    "id": "95992339efadf78f",
+    "lang": "pt-BR",
+    "text": "Vamos aprender a conversar em inglês! Primeiro:"
   },
   {
     "id": "976e0d448c978a5e",
@@ -1869,6 +1999,16 @@
     "say_as": "Oh. Oh is for orange."
   },
   {
+    "id": "afceceefd24ea4a5",
+    "lang": "en-US",
+    "text": "Goodbye!"
+  },
+  {
+    "id": "afcee0efd24ec33b",
+    "lang": "en-US",
+    "text": "Goodbye?"
+  },
+  {
     "id": "aff600115d639deb",
     "lang": "en-US",
     "text": "T is for tree!",
@@ -1962,6 +2102,11 @@
     "text": "Yellow, yellow, yellow!"
   },
   {
+    "id": "b954db5195dda8f4",
+    "lang": "pt-BR",
+    "text": "Na hora de dormir, diz"
+  },
+  {
     "id": "b9e7a38db451273f",
     "lang": "pt-BR",
     "text": "Olha!"
@@ -1998,6 +2143,11 @@
     "id": "bcb27157e51a6f42",
     "lang": "pt-BR",
     "text": "Quantas maçãs o gatinho achou? Toque no número!"
+  },
+  {
+    "id": "bd0aecfcfbf7ff39",
+    "lang": "pt-BR",
+    "text": "O lago ganhou vida!"
   },
   {
     "id": "bd8a92c58c149d18",
@@ -2118,6 +2268,11 @@
     "text": "fish!"
   },
   {
+    "id": "cab2607c549533ba",
+    "lang": "pt-BR",
+    "text": "Vamos conversar no lago!"
+  },
+  {
     "id": "cafc328d4e959bfa",
     "lang": "en-US",
     "text": "A sun sticker!"
@@ -2214,6 +2369,11 @@
     "text": "Vamos soletrar palavras em inglês! Escute e cante comigo!"
   },
   {
+    "id": "d0826bc311a3062e",
+    "lang": "pt-BR",
+    "text": "Você cantou a conversa!"
+  },
+  {
     "id": "d158a760cab3938a",
     "lang": "pt-BR",
     "text": "Vamos brincar?"
@@ -2227,6 +2387,11 @@
     "id": "d40bf44a51bcc56c",
     "lang": "en-US",
     "text": "Hello!"
+  },
+  {
+    "id": "d40c0a4a51bceace",
+    "lang": "en-US",
+    "text": "Hello?"
   },
   {
     "id": "d4be77d280f39355",
@@ -2252,6 +2417,21 @@
     "id": "d69fd428e9b26e34",
     "lang": "pt-BR",
     "text": "O gatinho subiu no ônibus."
+  },
+  {
+    "id": "d6e8a71d3c1c70ca",
+    "lang": "en-US",
+    "text": "thank you, please, my name is Nino!"
+  },
+  {
+    "id": "d6f7a086edecae97",
+    "lang": "en-US",
+    "text": "My name is Nino?"
+  },
+  {
+    "id": "d6f7af86edecc814",
+    "lang": "en-US",
+    "text": "My name is Nino."
   },
   {
     "id": "d78205f7cb7872d5",
@@ -2284,6 +2464,16 @@
     "text": "frog."
   },
   {
+    "id": "d8e8f656865c642a",
+    "lang": "en-US",
+    "text": "Please?"
+  },
+  {
+    "id": "d8e8f856865c6790",
+    "lang": "en-US",
+    "text": "Please!"
+  },
+  {
     "id": "db8a2e6e49c2c06c",
     "lang": "pt-BR",
     "text": "O que o gatinho abriu? Toque!"
@@ -2308,6 +2498,11 @@
     "id": "dc7ede2ffe6eacf1",
     "lang": "en-US",
     "text": "What's this? What's this? It's a mouse!"
+  },
+  {
+    "id": "dd0795de2cf8d10b",
+    "lang": "pt-BR",
+    "text": "O patinho perguntou:"
   },
   {
     "id": "dd7924285f54148d",
@@ -2412,9 +2607,19 @@
     "text": "mouse!"
   },
   {
+    "id": "e703c32a43f2b32d",
+    "lang": "pt-BR",
+    "text": "Quando a gente vai embora, diz"
+  },
+  {
     "id": "e7949f7573f27204",
     "lang": "en-US",
     "text": "one apple!"
+  },
+  {
+    "id": "e7b0bdceeb19e69b",
+    "lang": "en-US",
+    "text": "Thank you, please!"
   },
   {
     "id": "e869d84ab760e64e",
@@ -2458,6 +2663,11 @@
     "id": "ecaf010af4359ec7",
     "lang": "pt-BR",
     "text": "Oi! Eu sou o Nino."
+  },
+  {
+    "id": "eccbc0d395f45beb",
+    "lang": "pt-BR",
+    "text": "E a gente responde:"
   },
   {
     "id": "ee1ce8ee9e5d83fc",
@@ -2544,6 +2754,11 @@
     "text": "Red, blue, yellow, green, orange!"
   },
   {
+    "id": "fa62f76df5f21aa7",
+    "lang": "en-US",
+    "text": "Good night!"
+  },
+  {
     "id": "faa5732bf1b9de2a",
     "lang": "en-US",
     "text": "The bus! B-U-S, bus!",
@@ -2565,6 +2780,16 @@
     "lang": "en-US",
     "text": "An apple! A is for apple!",
     "say_as": "An apple! Ey is for apple!"
+  },
+  {
+    "id": "fd06a20e9313fb37",
+    "lang": "en-US",
+    "text": "Thank you?"
+  },
+  {
+    "id": "fd06a80e93140569",
+    "lang": "en-US",
+    "text": "Thank you!"
   },
   {
     "id": "fe4faa993d78c594",

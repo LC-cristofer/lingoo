@@ -261,3 +261,45 @@ describe("the Jardim das Cores' growth on the island stage", () => {
     expect(op("cores", 4)).toBe("1.000");
   });
 });
+
+describe("the Lago das Descobertas' growth on the island stage", () => {
+  const ready: IslandStates = { ...states, cores: "pronto", numeros: "pronto", lago: "pronto" };
+  const op = (area: string, l: number) => host.querySelector(`.${area}-l${l}`)!.getAttribute("opacity");
+
+  it("shows the lake's layers up to fx.placeLevel.lago and hides the rest, independently of the other places", () => {
+    const s = mount({ states: ready });
+    s.fx.placeLevel.lago = 3;
+    s.frame(0);
+    s.frame(2000);
+    expect(op("lago", 2)).toBe("1.000");
+    expect(op("lago", 3)).toBe("1.000");
+    expect(op("lago", 4)).toBe("0.000");
+    for (const l of [2, 3, 4]) {
+      expect(op("numeros", l)).toBe("0.000");
+      expect(op("cores", l)).toBe("0.000");
+    }
+  });
+
+  it("an island opened at level 4 starts grown, with the lanterns' night lights on", () => {
+    const s = mount({ states: ready, placeLevels: { lago: 4 } });
+    s.frame(0);
+    expect(op("lago", 4)).toBe("1.000");
+    expect(host.querySelector(".lago-l2")!.getAttribute("transform")).toBe("");
+    expect(host.querySelector("#lago-lights")!.getAttribute("opacity")).toBe("1.000");
+  });
+
+  it("a level that rises grows in over a moment, and the lights follow level 4 only", () => {
+    const s = mount({ states: ready });
+    s.fx.placeLevel.lago = 3;
+    s.frame(0);
+    expect(host.querySelector("#lago-lights")!.getAttribute("opacity")).toBe("0.000");
+    s.fx.placeLevel.lago = 4;
+    s.frame(100);
+    const mid = Number(op("lago", 4));
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+    s.frame(3000);
+    expect(op("lago", 4)).toBe("1.000");
+    expect(host.querySelector("#lago-lights")!.getAttribute("opacity")).toBe("1.000");
+  });
+});

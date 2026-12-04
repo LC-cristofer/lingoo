@@ -344,5 +344,23 @@
       "lang": "pt-BR",
       "text": "O jardim floresceu!"
     }
+  ],
+  "placeLago": [
+    {
+      "lang": "pt-BR",
+      "text": "Esse é o Lago das Descobertas!"
+    }
+  ],
+  "lagoClimb": [
+    {
+      "lang": "pt-BR",
+      "text": "Vamos conversar no lago!"
+    }
+  ],
+  "lagoGrew": [
+    {
+      "lang": "pt-BR",
+      "text": "O lago ganhou vida!"
+    }
   ]
 }

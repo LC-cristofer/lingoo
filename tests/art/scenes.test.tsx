@@ -96,6 +96,16 @@ describe("StoryScene", () => {
     expect((container.querySelector('[data-hotspot="num-3"]') as HTMLElement).style.left).toBe("60%");
   });
 
+  it("lake-room draws the lake, lily pads and dock instead of the forest, with the gesture cards at their hotspots", () => {
+    const { container } = render(<StoryScene scene="lake-room" hotspots={[{ wordId: "gesture-hello", x: 0.6, y: 0.5 }]} onHotspot={() => {}} />);
+    expect(container.querySelector('[data-variant="lake-room"]')).not.toBeNull();
+    expect(container.querySelector('[data-variant="story"]')).toBeNull();
+    const fills = [...container.querySelectorAll('[data-variant="lake-room"] [fill]')].map((e) => e.getAttribute("fill"));
+    expect(fills).toContain("#6CCBE3");
+    expect(fills).not.toContain("#FF9F43");
+    expect((container.querySelector('[data-hotspot="gesture-hello"]') as HTMLElement).style.left).toBe("60%");
+  });
+
   it("garden-room draws the flower beds and sky instead of the forest, with the colour cards at their hotspots", () => {
     const { container } = render(<StoryScene scene="garden-room" hotspots={[{ wordId: "color-blue", x: 0.6, y: 0.5 }]} onHotspot={() => {}} />);
     expect(container.querySelector('[data-variant="garden-room"]')).not.toBeNull();

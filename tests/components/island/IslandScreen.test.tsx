@@ -22,6 +22,12 @@ vi.mock("@/components/nestoy/SettingsProvider", () => ({
   useSettings: () => ({ settings, update, hydrated: true }),
 }));
 
+// The lake has no unit yet in these tests: the place that is still to come (the farol, the tree, the tower and the garden stand ready).
+vi.mock("@/domain/trail/content", async (orig) => {
+  const real = await orig<typeof import("@/domain/trail/content")>();
+  return { ...real, getPath: () => real.getPath().filter((e) => e.area !== "lago") };
+});
+
 import { IslandScreen } from "@/components/island/IslandScreen";
 import { narrator } from "@/audio/narrator";
 import { getLines } from "@/domain/trail/content";

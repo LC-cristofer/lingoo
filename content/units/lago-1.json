@@ -1,0 +1,2380 @@
+{
+  "id": "lago-1",
+  "title": "Hello!",
+  "banner": [
+    {
+      "lang": "pt-BR",
+      "text": "Vamos conversar em inglês!"
+    }
+  ],
+  "words": [
+    {
+      "id": "gesture-hello",
+      "en": "Hello",
+      "pt": "olá",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Hello!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Hello!"
+        }
+      ]
+    },
+    {
+      "id": "gesture-goodbye",
+      "en": "Goodbye",
+      "pt": "tchau",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Goodbye!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Goodbye!"
+        }
+      ]
+    },
+    {
+      "id": "gesture-morning",
+      "en": "Good morning",
+      "pt": "bom dia",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Good morning!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Good morning!"
+        }
+      ]
+    },
+    {
+      "id": "gesture-night",
+      "en": "Good night",
+      "pt": "boa noite",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Good night!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Good night!"
+        }
+      ]
+    },
+    {
+      "id": "gesture-thanks",
+      "en": "Thank you",
+      "pt": "obrigado",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Thank you!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Thank you!"
+        }
+      ]
+    },
+    {
+      "id": "gesture-please",
+      "en": "Please",
+      "pt": "por favor",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "Please!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "Please!"
+        }
+      ]
+    },
+    {
+      "id": "gesture-name",
+      "en": "My name is Nino",
+      "pt": "meu nome é Nino",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "My name is Nino."
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "My name is Nino."
+        }
+      ]
+    },
+    {
+      "id": "gesture-fine",
+      "en": "I'm fine",
+      "pt": "estou bem",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "I'm fine!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "I'm fine!"
+        }
+      ]
+    },
+    {
+      "id": "duck",
+      "en": "A duck!",
+      "pt": "figurinha",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "A duck!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "en-US",
+          "text": "A duck!"
+        }
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "kind": "song",
+      "id": "lago-1/song",
+      "title": "Música",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Vamos cantar a conversa em inglês! Escute e cante comigo!"
+        }
+      ],
+      "bpm": 100,
+      "introBars": 1,
+      "lyrics": [
+        {
+          "bar": 1,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Hello, hello!"
+            }
+          ],
+          "wordId": "gesture-hello"
+        },
+        {
+          "bar": 3,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Goodbye, goodbye!"
+            }
+          ],
+          "wordId": "gesture-goodbye"
+        },
+        {
+          "bar": 5,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Good morning, good night!"
+            }
+          ],
+          "wordId": "gesture-morning"
+        },
+        {
+          "bar": 7,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Thank you, please!"
+            }
+          ],
+          "wordId": "gesture-thanks"
+        },
+        {
+          "bar": 9,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "How are you?"
+            }
+          ],
+          "wordId": "gesture-fine"
+        },
+        {
+          "bar": 10,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "I'm fine!"
+            }
+          ]
+        },
+        {
+          "bar": 12,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Let's talk at the lake!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "listenTap",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em"
+            },
+            {
+              "lang": "en-US",
+              "text": "Hello!"
+            }
+          ],
+          "optionIds": [
+            "gesture-fine",
+            "gesture-hello"
+          ],
+          "answerId": "gesture-hello"
+        },
+        {
+          "kind": "listenTap",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em"
+            },
+            {
+              "lang": "en-US",
+              "text": "Goodbye!"
+            }
+          ],
+          "optionIds": [
+            "gesture-goodbye",
+            "gesture-fine"
+          ],
+          "answerId": "gesture-goodbye"
+        },
+        {
+          "kind": "listenTap",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em"
+            },
+            {
+              "lang": "en-US",
+              "text": "Good morning!"
+            }
+          ],
+          "optionIds": [
+            "gesture-morning",
+            "gesture-fine"
+          ],
+          "answerId": "gesture-morning"
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você cantou a conversa!"
+        }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "id": "lago-1/lesson-1",
+      "title": "Lição 1",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Vamos aprender a conversar em inglês! Primeiro:"
+        },
+        {
+          "lang": "en-US",
+          "text": "hello, goodbye, good morning, good night!"
+        }
+      ],
+      "wordIds": [
+        "gesture-hello",
+        "gesture-goodbye",
+        "gesture-morning",
+        "gesture-night"
+      ],
+      "exercises": [
+        {
+          "kind": "intro",
+          "wordId": "gesture-hello",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Hello!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-night"
+              ],
+              "answerId": "gesture-hello"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ],
+              "optionIds": [
+                "gesture-night",
+                "gesture-hello",
+                "gesture-goodbye"
+              ],
+              "answerId": "gesture-hello"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ],
+              "optionIds": [
+                "gesture-goodbye",
+                "gesture-morning",
+                "gesture-hello",
+                "gesture-night"
+              ],
+              "answerId": "gesture-hello"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "gesture-goodbye",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Goodbye!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Quando a gente vai embora, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Goodbye!"
+                }
+              ],
+              "optionIds": [
+                "gesture-goodbye",
+                "gesture-night"
+              ],
+              "answerId": "gesture-goodbye"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Quando a gente vai embora, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Goodbye!"
+                }
+              ],
+              "optionIds": [
+                "gesture-goodbye",
+                "gesture-morning",
+                "gesture-night"
+              ],
+              "answerId": "gesture-goodbye"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Quando a gente vai embora, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Goodbye!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-goodbye",
+                "gesture-night",
+                "gesture-morning"
+              ],
+              "answerId": "gesture-goodbye"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "gesture-morning",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Good morning!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Good morning!"
+                }
+              ],
+              "optionIds": [
+                "gesture-morning",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-morning"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Good morning!"
+                }
+              ],
+              "optionIds": [
+                "gesture-goodbye",
+                "gesture-morning",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-morning"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Good morning!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-morning",
+                "gesture-goodbye",
+                "gesture-night"
+              ],
+              "answerId": "gesture-morning"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "gesture-night",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Good night!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Na hora de dormir, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Good night!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-night"
+              ],
+              "answerId": "gesture-night"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Na hora de dormir, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Good night!"
+                }
+              ],
+              "optionIds": [
+                "gesture-morning",
+                "gesture-hello",
+                "gesture-night"
+              ],
+              "answerId": "gesture-night"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Na hora de dormir, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Good night!"
+                }
+              ],
+              "optionIds": [
+                "gesture-morning",
+                "gesture-hello",
+                "gesture-goodbye",
+                "gesture-night"
+              ],
+              "answerId": "gesture-night"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "gesture-hello",
+            "gesture-goodbye",
+            "gesture-morning",
+            "gesture-night"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "gesture-hello",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "Hello?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "gesture-night",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "Thank you?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "gesture-hello",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-goodbye",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Goodbye!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-morning",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Good morning!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-night",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Good night!"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Hoje você aprendeu:"
+        },
+        {
+          "lang": "en-US",
+          "text": "hello, goodbye, good morning, good night!"
+        }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "id": "lago-1/lesson-2",
+      "title": "Lição 2",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Agora as palavrinhas educadas e o nome do Nino:"
+        },
+        {
+          "lang": "en-US",
+          "text": "thank you, please, my name is Nino!"
+        }
+      ],
+      "wordIds": [
+        "gesture-thanks",
+        "gesture-please",
+        "gesture-name"
+      ],
+      "exercises": [
+        {
+          "kind": "intro",
+          "wordId": "gesture-thanks",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Thank you!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ],
+              "optionIds": [
+                "gesture-thanks",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-thanks"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-night",
+                "gesture-thanks"
+              ],
+              "answerId": "gesture-thanks"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-please",
+                "gesture-thanks",
+                "gesture-night"
+              ],
+              "answerId": "gesture-thanks"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "gesture-please",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Please!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-please"
+              ],
+              "answerId": "gesture-please"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-please",
+                "gesture-thanks"
+              ],
+              "answerId": "gesture-please"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-thanks",
+                "gesture-please",
+                "gesture-name"
+              ],
+              "answerId": "gesture-please"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "gesture-name",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Alguém pergunta:"
+            },
+            {
+              "lang": "en-US",
+              "text": "What's your name?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "E a gente responde:"
+            },
+            {
+              "lang": "en-US",
+              "text": "My name is Nino."
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "My name is Nino."
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-name"
+              ],
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "My name is Nino."
+                }
+              ],
+              "optionIds": [
+                "gesture-please",
+                "gesture-hello",
+                "gesture-name"
+              ],
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "My name is Nino."
+                }
+              ],
+              "optionIds": [
+                "gesture-name",
+                "gesture-please",
+                "gesture-thanks",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-name"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Quando alguém ajuda a gente, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-thanks"
+              ],
+              "answerId": "gesture-thanks"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Quando alguém ajuda a gente, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ],
+              "optionIds": [
+                "gesture-night",
+                "gesture-thanks",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-thanks"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Quando alguém ajuda a gente, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ],
+              "optionIds": [
+                "gesture-night",
+                "gesture-thanks",
+                "gesture-hello",
+                "gesture-please"
+              ],
+              "answerId": "gesture-thanks"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Para pedir com jeitinho, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ],
+              "optionIds": [
+                "gesture-please",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-please"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Para pedir com jeitinho, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ],
+              "optionIds": [
+                "gesture-please",
+                "gesture-thanks",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-please"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Para pedir com jeitinho, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ],
+              "optionIds": [
+                "gesture-thanks",
+                "gesture-name",
+                "gesture-hello",
+                "gesture-please"
+              ],
+              "answerId": "gesture-please"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "gesture-thanks",
+            "gesture-please",
+            "gesture-name"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "gesture-thanks",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "Thank you?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "gesture-name",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "I'm fine?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "gesture-thanks",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-please",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-name",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "My name is Nino."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Hoje você aprendeu:"
+        },
+        {
+          "lang": "en-US",
+          "text": "thank you, please, my name is Nino!"
+        }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "id": "lago-1/lesson-3",
+      "title": "Lição 3",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Agora uma pergunta e a resposta:"
+        },
+        {
+          "lang": "en-US",
+          "text": "How are you?"
+        },
+        {
+          "lang": "en-US",
+          "text": "I'm fine!"
+        }
+      ],
+      "wordIds": [
+        "gesture-fine",
+        "gesture-name",
+        "gesture-hello"
+      ],
+      "exercises": [
+        {
+          "kind": "intro",
+          "wordId": "gesture-fine",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Alguém pergunta:"
+            },
+            {
+              "lang": "en-US",
+              "text": "How are you?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "E a gente responde:"
+            },
+            {
+              "lang": "en-US",
+              "text": "I'm fine!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "I'm fine!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-fine"
+              ],
+              "answerId": "gesture-fine"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "I'm fine!"
+                }
+              ],
+              "optionIds": [
+                "gesture-name",
+                "gesture-hello",
+                "gesture-fine"
+              ],
+              "answerId": "gesture-fine"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "I'm fine!"
+                }
+              ],
+              "optionIds": [
+                "gesture-fine",
+                "gesture-name",
+                "gesture-please",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-fine"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "gesture-name",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Alguém pergunta:"
+            },
+            {
+              "lang": "en-US",
+              "text": "What's your name?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "E a gente responde:"
+            },
+            {
+              "lang": "en-US",
+              "text": "My name is Nino."
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "My name is Nino."
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-name"
+              ],
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "My name is Nino."
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-name",
+                "gesture-please"
+              ],
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "My name is Nino."
+                }
+              ],
+              "optionIds": [
+                "gesture-please",
+                "gesture-fine",
+                "gesture-name",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-name"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "gesture-hello",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Hello!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-fine"
+              ],
+              "answerId": "gesture-hello"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ],
+              "optionIds": [
+                "gesture-goodbye",
+                "gesture-fine",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-hello"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-fine",
+                "gesture-goodbye",
+                "gesture-morning"
+              ],
+              "answerId": "gesture-hello"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "How are you?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-fine"
+              ],
+              "answerId": "gesture-fine"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "How are you?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-name",
+                "gesture-fine",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-fine"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "How are you?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-fine",
+                "gesture-name",
+                "gesture-please"
+              ],
+              "answerId": "gesture-fine"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "What's your name?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-name"
+              ],
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "What's your name?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-please",
+                "gesture-name"
+              ],
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "What's your name?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-name",
+                "gesture-please",
+                "gesture-fine",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-name"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "gesture-fine",
+            "gesture-name",
+            "gesture-hello"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "gesture-fine",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "I'm fine?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "gesture-hello",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "Goodbye?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "gesture-fine",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "I'm fine!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-name",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "My name is Nino."
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-hello",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Hoje você aprendeu:"
+        },
+        {
+          "lang": "en-US",
+          "text": "How are you?"
+        },
+        {
+          "lang": "en-US",
+          "text": "I'm fine!"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "id": "lago-1/story",
+      "title": "O patinho do lago",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Hora da história! Primeiro, vamos lembrar as figuras."
+        }
+      ],
+      "warmup": {
+        "kind": "matchPairs",
+        "prompt": [
+          {
+            "lang": "pt-BR",
+            "text": "Ligue cada figura à palavra!"
+          }
+        ],
+        "wordIds": [
+          "gesture-hello",
+          "gesture-fine",
+          "gesture-thanks"
+        ]
+      },
+      "pages": [
+        {
+          "scene": "lake-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Na beira do lago, o gatinho encontrou um patinho."
+            },
+            {
+              "lang": "en-US",
+              "text": "Hello!"
+            }
+          ],
+          "hotspots": [
+            {
+              "wordId": "gesture-hello",
+              "x": 0.68,
+              "y": 0.62
+            }
+          ]
+        },
+        {
+          "scene": "lake-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "O patinho perguntou:"
+            },
+            {
+              "lang": "en-US",
+              "text": "How are you?"
+            }
+          ],
+          "hotspots": [
+            {
+              "wordId": "gesture-hello",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "wordId": "gesture-fine",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        },
+        {
+          "scene": "lake-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "O gatinho respondeu:"
+            },
+            {
+              "lang": "en-US",
+              "text": "I'm fine!"
+            },
+            {
+              "lang": "en-US",
+              "text": "Thank you!"
+            }
+          ],
+          "hotspots": [
+            {
+              "wordId": "gesture-fine",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "wordId": "gesture-thanks",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        }
+      ],
+      "question": {
+        "kind": "listenTap",
+        "prompt": [
+          {
+            "lang": "pt-BR",
+            "text": "O que o gatinho respondeu ao patinho? Toque no gesto!"
+          }
+        ],
+        "optionIds": [
+          "gesture-hello",
+          "gesture-thanks",
+          "gesture-fine"
+        ],
+        "answerId": "gesture-fine"
+      },
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Well done!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você ouviu uma história em inglês!"
+        }
+      ]
+    },
+    {
+      "kind": "challenge",
+      "id": "lago-1/challenge",
+      "title": "Desafio",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "É hora do desafio! Mostre tudo o que você aprendeu!"
+        }
+      ],
+      "wordIds": [
+        "gesture-hello",
+        "gesture-fine",
+        "gesture-thanks",
+        "gesture-night",
+        "gesture-name",
+        "gesture-goodbye"
+      ],
+      "exercises": [
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Goodbye!"
+                }
+              ],
+              "optionIds": [
+                "gesture-fine",
+                "gesture-goodbye"
+              ],
+              "answerId": "gesture-goodbye"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Goodbye!"
+                }
+              ],
+              "optionIds": [
+                "gesture-morning",
+                "gesture-goodbye",
+                "gesture-fine"
+              ],
+              "answerId": "gesture-goodbye"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Goodbye!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-fine",
+                "gesture-goodbye",
+                "gesture-morning"
+              ],
+              "answerId": "gesture-goodbye"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Quando a gente chega, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-fine"
+              ],
+              "answerId": "gesture-hello"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Quando a gente chega, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-goodbye",
+                "gesture-fine"
+              ],
+              "answerId": "gesture-hello"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Quando a gente chega, diz"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-morning",
+                "gesture-goodbye",
+                "gesture-fine"
+              ],
+              "answerId": "gesture-hello"
+            }
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "gesture-please",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "Please?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-thanks"
+              ],
+              "answerId": "gesture-thanks"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ],
+              "optionIds": [
+                "gesture-thanks",
+                "gesture-night",
+                "gesture-hello"
+              ],
+              "answerId": "gesture-thanks"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ],
+              "optionIds": [
+                "gesture-night",
+                "gesture-please",
+                "gesture-hello",
+                "gesture-thanks"
+              ],
+              "answerId": "gesture-thanks"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "gesture-morning",
+            "gesture-fine",
+            "gesture-name",
+            "gesture-night"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "gesture-fine",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "My name is Nino?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "What's your name?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-hello",
+                "gesture-name"
+              ],
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "What's your name?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-name",
+                "gesture-hello",
+                "gesture-please"
+              ],
+              "answerId": "gesture-name"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "O Nino pergunta:"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "What's your name?"
+                },
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque na resposta!"
+                }
+              ],
+              "optionIds": [
+                "gesture-name",
+                "gesture-hello",
+                "gesture-fine",
+                "gesture-please"
+              ],
+              "answerId": "gesture-name"
+            }
+          ]
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "gesture-goodbye",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Goodbye!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-hello",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Hello!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-please",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Please!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-thanks",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Thank you!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-morning",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "Good morning!"
+                }
+              ]
+            },
+            {
+              "wordId": "gesture-fine",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "I'm fine!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Good night!"
+                }
+              ],
+              "optionIds": [
+                "gesture-fine",
+                "gesture-night"
+              ],
+              "answerId": "gesture-night"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Good night!"
+                }
+              ],
+              "optionIds": [
+                "gesture-thanks",
+                "gesture-fine",
+                "gesture-night"
+              ],
+              "answerId": "gesture-night"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "Good night!"
+                }
+              ],
+              "optionIds": [
+                "gesture-morning",
+                "gesture-fine",
+                "gesture-night",
+                "gesture-thanks"
+              ],
+              "answerId": "gesture-night"
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você completou o desafio!"
+        }
+      ],
+      "sticker": {
+        "id": "sticker-lago-duck",
+        "art": "duck",
+        "name": [
+          {
+            "lang": "en-US",
+            "text": "A duck!"
+          }
+        ]
+      }
+    }
+  ]
+}

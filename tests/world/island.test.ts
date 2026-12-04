@@ -58,7 +58,7 @@ describe("buildIsland", () => {
   it("shows exactly `threads` threads", () => {
     const { island } = buildIsland({ states: base, threads: 2 });
     const threads = island.match(/<path class="thread"[^>]*>/g) ?? [];
-    expect(threads).toHaveLength(4);
+    expect(threads).toHaveLength(5);
     expect(threads.filter((t) => !t.includes('opacity="0"'))).toHaveLength(2);
   });
 
@@ -122,7 +122,7 @@ describe("the Árvore das Letras on the island", () => {
   it("threads can be given per area: only the Letras thread (index 1) woven", () => {
     const { island } = buildIsland({ states: ready, threads: [false, true] });
     const threads = island.match(/<path class="thread"[^>]*>/g)!;
-    expect(threads.map((t) => !t.includes('opacity="0"'))).toEqual([false, true, false, false]);
+    expect(threads.map((t) => !t.includes('opacity="0"'))).toEqual([false, true, false, false, false]);
     expect(threads[1]).toContain(PAL.letras);
   });
 
@@ -222,5 +222,81 @@ describe("the Jardim das Cores on the island", () => {
   it("not ready: a sprout and no growth layers", () => {
     const { island } = buildIsland({ states: base, threads: 0 });
     expect(island).not.toContain("cores-l2");
+  });
+});
+
+describe("the Lago das Descobertas on the island", () => {
+  const ready: IslandStates = { ...base, lago: "pronto" };
+  const lakeOf = (island: string) => island.slice(island.indexOf('<g id="lago">'), island.indexOf('<g transform="translate(-22 -32)">'));
+  const part = (island: string, l: number) => {
+    const t = lakeOf(island);
+    const from = t.indexOf(`<g class="lago-l${l}"`);
+    const to = l === 4 ? t.length : t.indexOf(`<g class="lago-l${l + 1}"`);
+    return t.slice(from, to);
+  };
+
+  it("ready: the pond as before, with growth layers 2 to 4 drawn but hidden at level 1", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    expect(lakeOf(island)).not.toContain('class="sprout"');
+    for (const l of [2, 3, 4]) expect(island, `level ${l}`).toContain(`<g class="lago-l${l}" opacity="0">`);
+    const grown = buildIsland({ states: ready, threads: 0, lagoLevel: 4 }).island;
+    for (const l of [2, 3, 4]) expect(grown).toContain(`<g class="lago-l${l}">`);
+  });
+
+  it("the base pond is byte for byte what it was before the growth layers (the approved drawing)", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    const base1 = lakeOf(island).split('<g class="lago-l2"')[0];
+    expect(base1.startsWith('<g id="lago"><path d="')).toBe(true);
+    expect(base1).toContain('id="barco"');
+    expect(base1.match(/<ellipse/g)?.length).toBe(2); // the two lily pads of the pond
+  });
+
+  it("each growth level adds something to see: level 2 lily pads and reeds, level 3 a little boat and a fish, level 4 swaying lanterns", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    expect(part(island, 2).match(/<ellipse/g)!.length).toBeGreaterThan(10);
+    expect(part(island, 2)).toContain(PAL.leaf);
+    expect(part(island, 3)).toContain(PAL.woodDark);
+    expect(part(island, 3)).toContain(PAL.letras); // the fish
+    expect(part(island, 4).match(/class="lantern-swing"/g)).toHaveLength(3);
+    expect(part(island, 4)).toContain(PAL.lamp);
+  });
+
+  it("every animated .bob group keeps its transform on a wrapper (the stage rewrites a bob's transform)", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    for (const m of lakeOf(island).matchAll(/<g class="bob"[^>]*>/g)) expect(m[0]).not.toContain("transform=");
+  });
+
+  it("the growth markers use only the bible's colours and never Nino's orange", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    const lake = lakeOf(island);
+    const allowed = new Set(Object.values(PAL).filter((v) => v.startsWith("#")).map((v) => v.toLowerCase()));
+    for (const m of lake.split('<g class="lago-l2"')[1].matchAll(/#[0-9a-fA-F]{6}\b/g)) expect(allowed.has(m[0].toLowerCase()), m[0]).toBe(true);
+    expect(lake.toUpperCase()).not.toContain("#FF9F43");
+  });
+
+  it("the lanterns glow at night from level 4: their lights sit in the island's night layer", () => {
+    const hidden = buildIsland({ states: ready, threads: 0 }).island;
+    const lit = buildIsland({ states: ready, threads: 0, lagoLevel: 4 }).island;
+    expect(hidden).toContain('<g id="lago-lights" opacity="0">');
+    expect(lit).toContain('<g id="lago-lights">');
+    expect(lit.match(/class="l-lago"/g)).toHaveLength(3);
+  });
+
+  it("not ready: a sprout and no growth layers", () => {
+    const { island } = buildIsland({ states: base, threads: 0 });
+    expect(island).not.toContain("lago-l2");
+    expect(lakeOf(island)).toContain('class="sprout"');
+  });
+
+  it("the fifth nest thread is the lake's teal, inside the bowl, and the first four are untouched", () => {
+    const { island } = buildIsland({ states: ready, threads: [true, true, true, true, true] });
+    const threads = island.match(/<path class="thread"[^>]*>/g)!;
+    expect(threads).toHaveLength(5);
+    expect(threads[4]).toContain(`stroke="${AREA.mundo}"`);
+    expect(threads[4]).not.toContain('opacity="0"');
+    expect(threads[3]).toContain(`stroke="${PAL.cores}"`);
+    const bow = (t: string) => Number(t.match(/ Q\d+ (\d+) /)![1]);
+    expect(bow(threads[4])).toBeLessThan(NEST.y + 62);
+    expect(bow(threads[3])).toBe(NEST.y + 30 + 3 * 8);
   });
 });

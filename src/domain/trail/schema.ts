@@ -35,9 +35,11 @@ export const COUNT_IDS = ["count-1", "count-2", "count-3", "count-4", "count-5",
 export const COLOR_IDS = ["color-red", "color-blue", "color-yellow", "color-green", "color-orange", "color-purple", "color-pink", "color-brown", "color-black", "color-white"] as const;
 /** Coloured balls: one ball shape in each colour ("ball-blue"); the plain `ball` picture is another drawing. */
 export const BALL_IDS = ["ball-red", "ball-blue", "ball-yellow", "ball-green", "ball-orange", "ball-purple", "ball-pink", "ball-brown", "ball-black", "ball-white"] as const;
-/** Drawings made for a place's sticker (not words of the letters tree): the Torre's number star, the Jardim's rainbow. */
-export const EXTRA_PICTURE_IDS = ["star", "rainbow"] as const;
-export const artIdSchema = z.enum([...ANIMAL_IDS, ...LETTER_IDS, ...WORD_IDS, ...PICTURE_IDS, ...NUMBER_IDS, ...COUNT_IDS, ...COLOR_IDS, ...BALL_IDS, ...EXTRA_PICTURE_IDS]);
+/** Gesture cards of the Lago das Descobertas: what each everyday phrase looks like ("gesture-hello" is a waving hand), no text. */
+export const GESTURE_IDS = ["gesture-hello", "gesture-goodbye", "gesture-morning", "gesture-night", "gesture-thanks", "gesture-please", "gesture-name", "gesture-fine"] as const;
+/** Drawings made for a place's sticker (not words of the letters tree): the Torre's number star, the Jardim's rainbow, the Lago's duck. */
+export const EXTRA_PICTURE_IDS = ["star", "rainbow", "duck"] as const;
+export const artIdSchema = z.enum([...ANIMAL_IDS, ...LETTER_IDS, ...WORD_IDS, ...PICTURE_IDS, ...NUMBER_IDS, ...COUNT_IDS, ...COLOR_IDS, ...BALL_IDS, ...GESTURE_IDS, ...EXTRA_PICTURE_IDS]);
 export const sceneIdSchema = z.enum([
   "forest-walk",
   "forest-bear",
@@ -48,6 +50,7 @@ export const sceneIdSchema = z.enum([
   "tree-room",
   "tower-room",
   "garden-room",
+  "lake-room",
 ]);
 
 const wordSchema = z.object({

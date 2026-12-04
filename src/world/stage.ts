@@ -77,7 +77,7 @@ function routeEnds(d: string): [[number, number], [number, number]] {
 }
 
 /** The places that grow on the island in levels 2 to 4 (layers `<area>-l2..4`, faded in from `fx.placeLevel`). */
-const GROWN = ["numeros", "cores"] as const;
+const GROWN = ["numeros", "cores", "lago"] as const;
 
 export function createStage(host: HTMLElement, o: StageOptions): Stage {
   const tl = createTimeline();
@@ -103,7 +103,7 @@ export function createStage(host: HTMLElement, o: StageOptions): Stage {
   let layers: { el: SVGSVGElement; k: number }[] = [];
   let isl: SVGSVGElement | null = null, far: SVGSVGElement | null = null, inter: SVGSVGElement | null = null;
   if (isIsland) {
-    const art = buildIsland({ states: o.states, threads: o.threads, arvoreLevel: o.arvoreLevel ?? 1, numerosLevel: o.placeLevels?.numeros ?? 1, coresLevel: o.placeLevels?.cores ?? 1 });
+    const art = buildIsland({ states: o.states, threads: o.threads, arvoreLevel: o.arvoreLevel ?? 1, numerosLevel: o.placeLevels?.numeros ?? 1, coresLevel: o.placeLevels?.cores ?? 1, lagoLevel: o.placeLevels?.lago ?? 1 });
     skySvg = svgEl(`<defs><linearGradient id="stageSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset=".55"/><stop offset="1"/></linearGradient></defs><rect width="1000" height="1000" fill="url(#stageSkyG)"/>`, "Lsky", "stage-sky");
     skySvg.setAttribute("preserveAspectRatio", "none");
     skyStops.push(...(skySvg.querySelectorAll("stop") as unknown as SVGStopElement[]));
@@ -142,7 +142,7 @@ export function createStage(host: HTMLElement, o: StageOptions): Stage {
     sprouts: isl ? [...isl.querySelectorAll(".sprout")] : [],
     treeLayers: isl ? [2, 3, 4].map(l => isl!.querySelector(`.arvore-l${l}`)) : [],
     growth: GROWN.map(area => (isl ? [2, 3, 4].map(l => isl!.querySelector(`.${area}-l${l}`)) : [])),
-    treeLights: q("#arvore-lights"), treeAura: q("#arvore-aura"), treeSway: isl?.querySelector("#letras .sway") ?? null,
+    lagoLights: q("#lago-lights"), treeLights: q("#arvore-lights"), treeAura: q("#arvore-aura"), treeSway: isl?.querySelector("#letras .sway") ?? null,
     sways: all(roots, ".sway"), drifts: all(roots, ".drift"), bobs: all(roots, ".bob"), dangles: all(roots, ".dangle"),
     lanterns: all(roots, ".lantern-swing"), ripples: all(roots, ".ripple"),
     bigLamp: inter?.querySelector("#bigLamp") ?? null, bigGlow: inter?.querySelector("#bigLampGlow") ?? null,
@@ -242,6 +242,8 @@ export function createStage(host: HTMLElement, o: StageOptions): Stage {
             g?.setAttribute("opacity", now[i].toFixed(3));
             g?.setAttribute("transform", now[i] < 1 ? `translate(0 ${((1 - now[i]) * -10).toFixed(1)})` : "");
           });
+          // the lake's lanterns glow at night once it has grown to level 4
+          if (area === "lago") setOp(els.lagoLights, now[2]);
         });
         lastT = t;
       }
