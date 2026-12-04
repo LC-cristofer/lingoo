@@ -29,6 +29,11 @@ describe("NarrationText", () => {
     expect(en[0].textContent).toBe("bear");
     expect(container.textContent).toBe("Toque no bear !");
   });
+
+  it("shows the display text of an English segment when it has one (what is voiced is another spelling)", () => {
+    const { container } = render(<NarrationText narration={[{ lang: "pt-BR", text: "Toque no" }, { lang: "en-US", text: "Red!", display: "red!" }]} />);
+    expect(container.textContent).toBe("Toque no red!");
+  });
 });
 
 describe("ProgressBar", () => {

@@ -10,7 +10,7 @@ export function NarrationText({ narration, tone = "highlight" }: { narration: Na
           {i > 0 ? " " : null}
           {segment.lang === "en-US" ? (
             <b lang="en" className={tone === "plain" ? "font-extrabold" : "font-extrabold text-sky"}>
-              {segment.text}
+              {segment.display ?? segment.text}
             </b>
           ) : (
             <span>{segment.text}</span>

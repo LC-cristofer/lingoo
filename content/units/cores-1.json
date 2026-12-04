@@ -15,7 +15,8 @@
       "say": [
         {
           "lang": "en-US",
-          "text": "Red!"
+          "text": "Red!",
+          "display": "red!"
         }
       ],
       "ask": [
@@ -25,7 +26,8 @@
         },
         {
           "lang": "en-US",
-          "text": "Red!"
+          "text": "Red!",
+          "display": "red!"
         }
       ]
     },
@@ -225,7 +227,8 @@
       "say": [
         {
           "lang": "en-US",
-          "text": "Red!"
+          "text": "Red!",
+          "display": "red!"
         }
       ],
       "ask": [
@@ -235,7 +238,8 @@
         },
         {
           "lang": "en-US",
-          "text": "Red!"
+          "text": "Red!",
+          "display": "red!"
         }
       ]
     },
@@ -278,6 +282,27 @@
         {
           "lang": "en-US",
           "text": "yellow!"
+        }
+      ]
+    },
+    {
+      "id": "ball-green",
+      "en": "green",
+      "pt": "verde",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "green!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "green!"
         }
       ]
     },
@@ -507,7 +532,8 @@
             },
             {
               "lang": "en-US",
-              "text": "Red!"
+              "text": "Red!",
+              "display": "red!"
             }
           ],
           "optionIds": [
@@ -590,7 +616,8 @@
           "say": [
             {
               "lang": "en-US",
-              "text": "Red!"
+              "text": "Red!",
+              "display": "red!"
             }
           ]
         },
@@ -606,12 +633,13 @@
                 },
                 {
                   "lang": "en-US",
-                  "text": "Red!"
+                  "text": "Red!",
+                  "display": "red!"
                 }
               ],
               "optionIds": [
                 "color-red",
-                "color-white"
+                "color-green"
               ],
               "answerId": "color-red"
             },
@@ -624,13 +652,14 @@
                 },
                 {
                   "lang": "en-US",
-                  "text": "Red!"
+                  "text": "Red!",
+                  "display": "red!"
                 }
               ],
               "optionIds": [
                 "color-blue",
                 "color-red",
-                "color-white"
+                "color-green"
               ],
               "answerId": "color-red"
             },
@@ -643,11 +672,12 @@
                 },
                 {
                   "lang": "en-US",
-                  "text": "Red!"
+                  "text": "Red!",
+                  "display": "red!"
                 }
               ],
               "optionIds": [
-                "color-white",
+                "color-green",
                 "color-yellow",
                 "color-red",
                 "color-blue"
@@ -683,7 +713,7 @@
               ],
               "optionIds": [
                 "color-blue",
-                "color-white"
+                "color-green"
               ],
               "answerId": "color-blue"
             },
@@ -700,8 +730,8 @@
                 }
               ],
               "optionIds": [
-                "color-white",
-                "color-red",
+                "color-green",
+                "color-yellow",
                 "color-blue"
               ],
               "answerId": "color-blue"
@@ -719,10 +749,10 @@
                 }
               ],
               "optionIds": [
-                "color-white",
-                "color-yellow",
+                "color-green",
+                "color-red",
                 "color-blue",
-                "color-red"
+                "color-yellow"
               ],
               "answerId": "color-blue"
             }
@@ -754,7 +784,7 @@
                 }
               ],
               "optionIds": [
-                "color-white",
+                "color-red",
                 "color-yellow"
               ],
               "answerId": "color-yellow"
@@ -773,7 +803,7 @@
               ],
               "optionIds": [
                 "color-yellow",
-                "color-white",
+                "color-red",
                 "color-green"
               ],
               "answerId": "color-yellow"
@@ -794,7 +824,7 @@
                 "color-green",
                 "color-yellow",
                 "color-blue",
-                "color-white"
+                "color-red"
               ],
               "answerId": "color-yellow"
             }
@@ -816,7 +846,7 @@
                 }
               ],
               "optionIds": [
-                "ball-white",
+                "ball-green",
                 "ball-red"
               ],
               "answerId": "ball-red"
@@ -835,7 +865,7 @@
               ],
               "optionIds": [
                 "ball-blue",
-                "ball-white",
+                "ball-green",
                 "ball-red"
               ],
               "answerId": "ball-red"
@@ -854,7 +884,7 @@
               ],
               "optionIds": [
                 "ball-yellow",
-                "ball-white",
+                "ball-green",
                 "ball-red",
                 "ball-blue"
               ],
@@ -878,7 +908,7 @@
                 }
               ],
               "optionIds": [
-                "ball-white",
+                "ball-green",
                 "ball-blue"
               ],
               "answerId": "ball-blue"
@@ -897,8 +927,8 @@
               ],
               "optionIds": [
                 "ball-blue",
-                "ball-white",
-                "ball-yellow"
+                "ball-green",
+                "ball-red"
               ],
               "answerId": "ball-blue"
             },
@@ -916,9 +946,9 @@
               ],
               "optionIds": [
                 "ball-blue",
-                "ball-white",
-                "ball-yellow",
-                "ball-red"
+                "ball-green",
+                "ball-red",
+                "ball-yellow"
               ],
               "answerId": "ball-blue"
             }
@@ -948,7 +978,8 @@
             },
             {
               "lang": "en-US",
-              "text": "Red?"
+              "text": "Red?",
+              "display": "red?"
             },
             {
               "lang": "pt-BR",
@@ -990,7 +1021,8 @@
               "say": [
                 {
                   "lang": "en-US",
-                  "text": "Red!"
+                  "text": "Red!",
+                  "display": "red!"
                 }
               ]
             },
@@ -1078,7 +1110,7 @@
               ],
               "optionIds": [
                 "color-green",
-                "color-white"
+                "color-red"
               ],
               "answerId": "color-green"
             },
@@ -1095,9 +1127,9 @@
                 }
               ],
               "optionIds": [
-                "color-yellow",
+                "color-orange",
                 "color-green",
-                "color-white"
+                "color-red"
               ],
               "answerId": "color-green"
             },
@@ -1115,9 +1147,9 @@
               ],
               "optionIds": [
                 "color-green",
-                "color-yellow",
-                "color-white",
-                "color-orange"
+                "color-orange",
+                "color-red",
+                "color-yellow"
               ],
               "answerId": "color-green"
             }
@@ -1149,7 +1181,7 @@
                 }
               ],
               "optionIds": [
-                "color-white",
+                "color-red",
                 "color-orange"
               ],
               "answerId": "color-orange"
@@ -1169,7 +1201,7 @@
               "optionIds": [
                 "color-green",
                 "color-orange",
-                "color-white"
+                "color-red"
               ],
               "answerId": "color-orange"
             },
@@ -1189,7 +1221,7 @@
                 "color-purple",
                 "color-orange",
                 "color-green",
-                "color-white"
+                "color-red"
               ],
               "answerId": "color-orange"
             }
@@ -1311,7 +1343,7 @@
                 }
               ],
               "optionIds": [
-                "color-brown",
+                "color-purple",
                 "color-pink",
                 "color-red"
               ],
@@ -1332,8 +1364,8 @@
               "optionIds": [
                 "color-pink",
                 "color-red",
-                "color-brown",
-                "color-purple"
+                "color-purple",
+                "color-orange"
               ],
               "answerId": "color-pink"
             }
@@ -2216,7 +2248,8 @@
                 },
                 {
                   "lang": "en-US",
-                  "text": "Red!"
+                  "text": "Red!",
+                  "display": "red!"
                 }
               ],
               "optionIds": [
@@ -2234,7 +2267,8 @@
                 },
                 {
                   "lang": "en-US",
-                  "text": "Red!"
+                  "text": "Red!",
+                  "display": "red!"
                 }
               ],
               "optionIds": [
@@ -2253,7 +2287,8 @@
                 },
                 {
                   "lang": "en-US",
-                  "text": "Red!"
+                  "text": "Red!",
+                  "display": "red!"
                 }
               ],
               "optionIds": [
@@ -2403,7 +2438,8 @@
               "say": [
                 {
                   "lang": "en-US",
-                  "text": "Red!"
+                  "text": "Red!",
+                  "display": "red!"
                 }
               ]
             },

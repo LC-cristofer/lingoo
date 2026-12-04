@@ -5,6 +5,8 @@ export const langSchema = z.enum(["pt-BR", "en-US"]);
 const segmentSchema = z.object({
   lang: langSchema,
   text: z.string().refine((t) => t.trim().length > 0, "segment text must not be empty"),
+  /** What the screen shows when it must differ from what is voiced ("Red!" is voiced with a capital; the screen says "red!"). Never hashed or voiced. */
+  display: z.string().optional(),
 });
 const narrationSchema = z.array(segmentSchema).min(1);
 

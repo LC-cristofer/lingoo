@@ -120,3 +120,71 @@ describe("buildSimpleUnit", () => {
     expect(story.warmup.kind).toBe("matchPairs");
   });
 });
+
+describe("buildSimpleUnit: what a lesson teaches, shows and asks", () => {
+  const optionsOf = (stop: ReturnType<typeof buildSimpleUnit>["stops"][number]) =>
+    stop.kind === "lesson" ? stop.exercises.flatMap(flat).flatMap((e) => (e.kind === "listenTap" ? [e.optionIds] : [])) : [];
+
+  it("a lesson's distractors are items of this lesson and earlier lessons only (the challenge may use all)", () => {
+    const unit = buildSimpleUnit(bank());
+    const upTo2 = new Set(["apple", "ball", "cat", "dog", "egg", "fish", "sun"]);
+    for (const set of optionsOf(unit.stops[2])) for (const id of set) expect(upTo2.has(id), `lesson 2 shows ${id}`).toBe(true);
+    // lesson 1 has only three items: the fourth card of a level-3 question is the nearest item of a later lesson
+    const sets = optionsOf(unit.stops[1]);
+    expect(sets.length).toBeGreaterThan(0);
+    for (const set of sets) {
+      const outside = set.filter((id) => !["apple", "ball", "cat"].includes(id));
+      expect(outside.length, `lesson 1 ${set}`).toBeLessThanOrEqual(1);
+      for (const id of outside) expect(id).toBe("dog");
+    }
+    const ch = unit.stops[5];
+    if (ch.kind !== "challenge") throw new Error("challenge");
+    const seen = new Set(ch.exercises.flatMap(flat).flatMap((e) => (e.kind === "listenTap" ? e.optionIds : [])));
+    expect(seen.has("moon") || seen.has("hat")).toBe(true);
+  });
+
+  it("shows an item the way it is written when it is voiced differently (audio keeps its text)", () => {
+    const b = structuredClone(bankJson);
+    const apple = b.items[0];
+    apple.en = "apple";
+    apple.say = [{ lang: "en-US", text: "Apple!" }];
+    apple.ask = [{ lang: "pt-BR", text: "Toque na" }, { lang: "en-US", text: "Apple!" }];
+    const unit = parseUnit(buildSimpleUnit(parseSimpleBank(b)));
+    const lesson = unit.stops[1];
+    if (lesson.kind !== "lesson") throw new Error("lesson");
+    const intro = lesson.exercises[0];
+    if (intro.kind !== "intro") throw new Error("intro");
+    expect(intro.say).toEqual([{ lang: "en-US", text: "Apple!", display: "apple!" }]);
+    const tap = lesson.exercises[1];
+    if (tap.kind !== "adaptive" || tap.levels[0].kind !== "listenTap") throw new Error("tap");
+    expect(tap.levels[0].prompt[1]).toEqual({ lang: "en-US", text: "Apple!", display: "apple!" });
+    const tf = lesson.exercises.flatMap(flat).find((e) => e.kind === "trueFalse" && e.isTrue);
+    expect(tf && tf.kind === "trueFalse" && tf.say[1]).toEqual({ lang: "en-US", text: "Apple?", display: "apple?" });
+    expect(unit.words[0].say).toEqual([{ lang: "en-US", text: "Apple!", display: "apple!" }]);
+    // an item voiced exactly as written has no display
+    expect(JSON.stringify(buildSimpleUnit(bank()))).not.toContain("display");
+  });
+
+  it("an item may be introduced by its own lines (a question and its answer)", () => {
+    const b = structuredClone(bankJson) as typeof bankJson & { items: { intro?: unknown }[] };
+    b.items[0].intro = [{ lang: "en-US", text: "What is it?" }, { lang: "en-US", text: "An apple." }];
+    const lesson = buildSimpleUnit(parseSimpleBank(b)).stops[1];
+    if (lesson.kind !== "lesson") throw new Error("lesson");
+    expect(lesson.exercises[0]).toMatchObject({ kind: "intro", wordId: "apple", say: [{ text: "What is it?" }, { text: "An apple." }] });
+    expect(lesson.exercises[2]).toMatchObject({ kind: "intro", wordId: "ball", say: [{ text: "ball!" }] });
+  });
+
+  it("alternatePrompts: every second item of a 4-item lesson is asked by its situation instead of the plain tap", () => {
+    const b = structuredClone(bankJson) as typeof bankJson & { unit: { alternatePrompts?: boolean } };
+    b.unit.lessons[1].itemIds = ["dog", "sun", "egg", "hat"];
+    const plain = buildSimpleUnit(parseSimpleBank(structuredClone(b))).stops[2];
+    b.unit.alternatePrompts = true;
+    const lesson = buildSimpleUnit(parseSimpleBank(b)).stops[2];
+    if (lesson.kind !== "lesson" || plain.kind !== "lesson") throw new Error("lesson");
+    expect(lesson.exercises.length).toBe(plain.exercises.length);
+    const asks = lesson.exercises.filter((e) => e.kind === "adaptive").map((e) => (e.kind === "adaptive" && e.levels[0].kind === "listenTap" ? e.levels[0].answerId : ""));
+    expect(asks).toEqual(["dog", "sun", "egg", "word-hat"]);
+    const last = lesson.exercises.filter((e) => e.kind === "adaptive")[3];
+    expect(last.kind === "adaptive" && last.levels[0].kind === "listenTap" && last.levels[0].prompt).toEqual(bankJson.items[8].prompt);
+  });
+});

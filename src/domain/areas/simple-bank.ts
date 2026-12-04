@@ -27,6 +27,8 @@ const itemSchema = z.object({
   prompt: narration.optional(),
   /** The card that answers `prompt` (its own card when omitted). */
   answerArt: artIdSchema.optional(),
+  /** What Nino says when the card is presented, when more than its `say` ("What's your name?" + "My name is Nino."). */
+  intro: narration.optional(),
 });
 
 const lessonSchema = z.object({
@@ -77,6 +79,8 @@ export const simpleBankSchema = z
       id: z.string().min(1),
       title: text,
       banner: narration,
+      /** In a lesson of four items every second item is asked by its prompt (a situation) instead of the plain tap, so the prompts fit the 12-exercise cap. */
+      alternatePrompts: z.boolean().optional(),
       lessons: z.array(lessonSchema).length(3),
       song: songSchema,
       story: storySchema,

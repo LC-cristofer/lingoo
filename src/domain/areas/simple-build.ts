@@ -1,5 +1,5 @@
 import { en, levelOptions, pt, shuffle } from "@/domain/letras/templates";
-import type { ArtId, Exercise, LessonStop, SongStop, StopExercise, StoryStop, Unit, Word } from "@/domain/trail/schema";
+import type { ArtId, Exercise, LessonStop, Narration, SongStop, StopExercise, StoryStop, Unit, Word } from "@/domain/trail/schema";
 import type { SimpleBank, SimpleItem } from "./simple-bank";
 
 // Turns a simple place's bank into its one unit (`<area>-1`), with the usual stops: song, lesson × 3, story, challenge.
@@ -21,6 +21,8 @@ type Ctx = {
   item(id: string): SimpleItem;
   /** How alike two items are: neighbours in the bank are the closest (three and four, blue and green). */
   score(a: SimpleItem): (b: SimpleItem) => number;
+  /** A narration with its display text: what is voiced stays as it is, the screen shows an item as it is written. */
+  shown(n: Narration): Narration;
 };
 
 function contextOf(bank: SimpleBank): Ctx {
@@ -34,7 +36,18 @@ function contextOf(bank: SimpleBank): Ctx {
       return it;
     },
     score: (a) => (b) => -Math.abs(index.get(a.id)! - index.get(b.id)!),
+    shown: (n) => n.map((seg) => displayOf(seg, bank.items)),
   };
+}
+
+const bare = (t: string) => t.replace(/[!?.,]+$/, "");
+/** An English segment that says an item in another letter case than it is written ("Red!" for "red") shows the written form ("red!"). */
+function displayOf(seg: Narration[number], items: readonly SimpleItem[]): Narration[number] {
+  if (seg.lang !== "en-US" || seg.display !== undefined) return seg;
+  const body = bare(seg.text);
+  const item = items.find((i) => i.en !== body && i.en.toLowerCase() === body.toLowerCase());
+  if (!item) return seg;
+  return { ...seg, display: `${item.en}${seg.text.slice(body.length)}` };
 }
 
 const answerOf = (i: SimpleItem): ArtId => i.answerArt ?? i.art;
@@ -43,21 +56,21 @@ const list = (items: readonly SimpleItem[]) => `${items.map((i) => i.en).join(",
 // ---- templates ----
 
 /** Present a card: it says its word. */
-const intro = (i: SimpleItem): Exercise => ({ kind: "intro", wordId: i.art, say: i.say });
+const intro = (ctx: Ctx, i: SimpleItem): Exercise => ({ kind: "intro", wordId: i.art, say: ctx.shown(i.intro ?? i.say) });
 
 /** Hear and tap: Nino asks for the card among 2, 3 or 4 of the place's cards. */
-function tap(ctx: Ctx, i: SimpleItem, seed: string): StopExercise {
-  const sets = levelOptions(i, ctx.items, ctx.score(i), seed);
-  return adaptive(sets.map((s) => ({ kind: "listenTap", prompt: i.ask, optionIds: s.map((x) => x.art), answerId: i.art })));
+function tap(ctx: Ctx, i: SimpleItem, seed: string, pool: readonly SimpleItem[] = ctx.items): StopExercise {
+  const sets = levelOptions(i, pool, ctx.score(i), seed);
+  return adaptive(sets.map((s) => ({ kind: "listenTap", prompt: ctx.shown(i.ask), optionIds: s.map((x) => x.art), answerId: i.art })));
 }
 
 /** The item's own question ("How many apples?"), answered by its answer card among the other answer cards. */
-function promptTap(ctx: Ctx, i: SimpleItem, seed: string): StopExercise {
+function promptTap(ctx: Ctx, i: SimpleItem, seed: string, pool: readonly SimpleItem[] = ctx.items): StopExercise {
   const answer = answerOf(i);
   // One candidate per answer card (two items may share one).
-  const others = ctx.items.filter((x, n) => answerOf(x) !== answer && ctx.items.findIndex((y) => answerOf(y) === answerOf(x)) === n);
+  const others = pool.filter((x, n) => answerOf(x) !== answer && ctx.items.findIndex((y) => answerOf(y) === answerOf(x)) === n);
   const sets = levelOptions(i, [i, ...others], ctx.score(i), seed);
-  return adaptive(sets.map((s) => ({ kind: "listenTap", prompt: i.prompt!, optionIds: s.map(answerOf), answerId: answer })));
+  return adaptive(sets.map((s) => ({ kind: "listenTap", prompt: ctx.shown(i.prompt!), optionIds: s.map(answerOf), answerId: answer })));
 }
 
 /** True or false: the card, and Nino names it (or its neighbour): "Isso é three? Certo ou errado?" */
@@ -66,17 +79,17 @@ function trueFalse(ctx: Ctx, i: SimpleItem, isTrue: boolean): Exercise {
   const said = isTrue ? i : ctx.items[n + 1] ?? ctx.items[n - 1];
   // Nino says the word the way the item is said ("Red!" -> "Red?"), which may be spelt differently from its written form
   const word = said.say.map((x) => x.text).join(" ").replace(/[!?.]+$/, "");
-  return { kind: "trueFalse", wordId: i.art, say: [pt("Isso é"), en(`${word}?`), pt("Certo ou errado?")], isTrue };
+  return { kind: "trueFalse", wordId: i.art, say: ctx.shown([pt("Isso é"), en(`${word}?`), pt("Certo ou errado?")]), isTrue };
 }
 
 /** Match each card to its spoken word (3 or 4 cards). */
 const match = (items: readonly SimpleItem[]): Exercise => ({ kind: "matchPairs", prompt: [pt("Ligue cada figura à palavra!")], wordIds: items.slice(0, 4).map((i) => i.art) });
 
 /** Tap each card and repeat after Nino (3 to 6 cards). */
-const repeat = (items: readonly SimpleItem[]): Exercise => ({
+const repeat = (ctx: Ctx, items: readonly SimpleItem[]): Exercise => ({
   kind: "tapRepeat",
   prompt: [pt("Toque em cada figura e repita comigo!")],
-  items: items.slice(0, 6).map((i) => ({ wordId: i.art, say: i.say })),
+  items: items.slice(0, 6).map((i) => ({ wordId: i.art, say: ctx.shown(i.say) })),
 });
 
 /** The first n distinct items of a list, filled from the bank when it is short (matchPairs wants 3 or 4). */
@@ -88,18 +101,29 @@ function atLeast(ctx: Ctx, items: SimpleItem[], n: number): SimpleItem[] {
 
 // ---- stops ----
 
-function lessonExercises(ctx: Ctx, S: SimpleItem[], seed: string): StopExercise[] {
+/** The cards a lesson may use as distractors: the items of this lesson and earlier lessons. A pool that leaves fewer than four distinct answer cards (the first lesson, with three items) is topped up with the nearest items of later lessons. */
+function poolOf(ctx: Ctx, taught: readonly SimpleItem[], near: SimpleItem): SimpleItem[] {
+  const pool = [...new Set(taught)];
+  const distinct = () => new Set(pool.map(answerOf)).size;
+  const rest = ctx.items.filter((i) => !pool.includes(i)).sort((a, b) => ctx.score(near)(b) - ctx.score(near)(a));
+  while (distinct() < 4 && rest.length) pool.push(rest.shift()!);
+  return pool;
+}
+
+function lessonExercises(ctx: Ctx, S: SimpleItem[], seed: string, pool: readonly SimpleItem[], alternate: boolean): StopExercise[] {
   // The closing exercises always fit: match, true, false, repeat. The cap is spent on them first, then the intros,
   // then the taps (the first items keep theirs), then the prompt questions.
-  const closing: StopExercise[] = [match(S), trueFalse(ctx, S[0], true), trueFalse(ctx, S[S.length - 1], false), repeat(S)];
+  const closing: StopExercise[] = [match(S), trueFalse(ctx, S[0], true), trueFalse(ctx, S[S.length - 1], false), repeat(ctx, S)];
   let taps = Math.max(0, Math.min(S.length, MAX_LESSON - closing.length - S.length));
   const prompts = S.filter((i) => i.prompt).slice(0, Math.min(MAX_PROMPTS, Math.max(0, MAX_LESSON - closing.length - S.length - taps)));
   const out: StopExercise[] = [];
+  // With alternatePrompts a lesson that has no room left for prompts asks every second item by its prompt instead of the plain tap.
+  const swap = alternate && prompts.length === 0;
   S.forEach((i, n) => {
-    out.push(intro(i));
-    if (taps-- > 0) out.push(tap(ctx, i, `${seed}#tap${n}`));
+    out.push(intro(ctx, i));
+    if (taps-- > 0) out.push(swap && n % 2 === 1 && i.prompt ? promptTap(ctx, i, `${seed}#ask${n}`, pool) : tap(ctx, i, `${seed}#tap${n}`, pool));
   });
-  out.push(...prompts.map((i, n) => promptTap(ctx, i, `${seed}#ask${n}`)), ...closing);
+  out.push(...prompts.map((i, n) => promptTap(ctx, i, `${seed}#ask${n}`, pool)), ...closing);
   return out;
 }
 
@@ -115,7 +139,7 @@ function challengeExercises(ctx: Ctx, items: SimpleItem[], seed: string): StopEx
     match(atLeast(ctx, [at(4), at(5), at(6), at(7)], 3)),
     trueFalse(ctx, at(5), false),
     ask(6),
-    repeat(atLeast(ctx, o.slice(0, 6), 3)),
+    repeat(ctx, atLeast(ctx, o.slice(0, 6), 3)),
     tap(ctx, at(7), `${seed}#7`),
   ];
 }
@@ -123,7 +147,7 @@ function challengeExercises(ctx: Ctx, items: SimpleItem[], seed: string): StopEx
 /** A fixed two-card question: songs never move the adaptive level. */
 function songQuestion(ctx: Ctx, i: SimpleItem, seed: string): Exercise {
   const [two] = levelOptions(i, ctx.items, ctx.score(i), seed);
-  return { kind: "listenTap", prompt: i.ask, optionIds: two.map((x) => x.art), answerId: i.art };
+  return { kind: "listenTap", prompt: ctx.shown(i.ask), optionIds: two.map((x) => x.art), answerId: i.art };
 }
 
 /** A word entry for every card the stops show, in bank order: each item's card, then the answer cards of its prompt. */
@@ -164,7 +188,7 @@ function wordsOf(ctx: Ctx, stops: Unit["stops"]): Word[] {
       s.exercises.forEach(visit);
     }
   }
-  const entry = (id: ArtId, i: SimpleItem): Word => ({ id, en: i.en, pt: i.pt, say: i.say, ask: i.ask });
+  const entry = (id: ArtId, i: SimpleItem): Word => ({ id, en: i.en, pt: i.pt, say: ctx.shown(i.say), ask: ctx.shown(i.ask) });
   const out = new Map<string, Word>();
   for (const i of ctx.items) if (used.has(i.art)) out.set(i.art, entry(i.art, i));
   for (const i of ctx.items) if (used.has(answerOf(i)) && !out.has(answerOf(i))) out.set(answerOf(i), entry(answerOf(i), i));
@@ -194,13 +218,14 @@ export function buildSimpleUnit(bank: SimpleBank): Unit {
   const lessons: LessonStop[] = u.lessons.map((lesson, n) => {
     const stopId = `${id}/lesson-${n + 1}`;
     const S = lesson.itemIds.map(ctx.item);
+    const taught = u.lessons.slice(0, n + 1).flatMap((l) => l.itemIds.map(ctx.item));
     return {
       kind: "lesson",
       id: stopId,
       title: `Lição ${n + 1}`,
       opening: lesson.opening,
       wordIds: S.map((i) => i.art),
-      exercises: lessonExercises(ctx, S, stopId),
+      exercises: lessonExercises(ctx, S, stopId, poolOf(ctx, taught, S[0]), u.alternatePrompts === true),
       closing: lesson.closing ?? [en("Great job!"), pt("Hoje você aprendeu:"), en(list(S))],
     };
   });
