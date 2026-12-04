@@ -308,5 +308,23 @@
       "lang": "pt-BR",
       "text": "Que tal uma pausa? Vou esticar as patinhas."
     }
+  ],
+  "placeNumeros": [
+    {
+      "lang": "pt-BR",
+      "text": "Essa é a Torre dos Números!"
+    }
+  ],
+  "numerosClimb": [
+    {
+      "lang": "pt-BR",
+      "text": "Vamos subir na torre!"
+    }
+  ],
+  "numerosGrew": [
+    {
+      "lang": "pt-BR",
+      "text": "A torre cresceu!"
+    }
   ]
 }

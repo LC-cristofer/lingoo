@@ -1,5 +1,10 @@
 [
   {
+    "id": "0071cc98a6344427",
+    "lang": "en-US",
+    "text": "five apples!"
+  },
+  {
     "id": "013d40e720f497b8",
     "lang": "pt-BR",
     "text": "Oi! Vamos descobrir mais letras do começo das palavras!"
@@ -59,6 +64,11 @@
     "text": "Depois de brincar, os dois dividiram uma maçã."
   },
   {
+    "id": "0a54053b982f380c",
+    "lang": "pt-BR",
+    "text": "Toque em"
+  },
+  {
     "id": "0a65073b983daea5",
     "lang": "pt-BR",
     "text": "Toque no"
@@ -100,9 +110,19 @@
     "text": "Toque em cada letra e repita comigo!"
   },
   {
+    "id": "0d251c0b8b2baeee",
+    "lang": "en-US",
+    "text": "Now I can count to ten!"
+  },
+  {
     "id": "0d5a509bb095c23b",
     "lang": "en-US",
     "text": "hen, jam, map, net, van!"
+  },
+  {
+    "id": "0da0f8ad35972800",
+    "lang": "en-US",
+    "text": "four, five, six!"
   },
   {
     "id": "0e3846549ab30a1c",
@@ -140,6 +160,11 @@
     "id": "16c40fdcdc963856",
     "lang": "en-US",
     "text": "rain?"
+  },
+  {
+    "id": "173460b3052ba15c",
+    "lang": "en-US",
+    "text": "A number star!"
   },
   {
     "id": "1756db8b7b35b4e7",
@@ -193,9 +218,19 @@
     "say_as": "Dee is for dog!"
   },
   {
+    "id": "22139c9dae06b021",
+    "lang": "en-US",
+    "text": "eight!"
+  },
+  {
     "id": "22297543ee057262",
     "lang": "en-US",
     "text": "It's a frog!"
+  },
+  {
+    "id": "225b532be1275613",
+    "lang": "pt-BR",
+    "text": "Dentro da torre, o gatinho achou uma estrela."
   },
   {
     "id": "225cd5206a4399a0",
@@ -229,14 +264,34 @@
     "text": "snake, spider, mouse!"
   },
   {
+    "id": "24e95cdf354cedab",
+    "lang": "pt-BR",
+    "text": "Essa é a Torre dos Números!"
+  },
+  {
     "id": "24f13fa102ff4d62",
     "lang": "pt-BR",
     "text": "Uma cabrinha chegou com fome."
   },
   {
+    "id": "2596dfbef51b8e4c",
+    "lang": "en-US",
+    "text": "four?"
+  },
+  {
+    "id": "2596f5bef51bb3ae",
+    "lang": "en-US",
+    "text": "four!"
+  },
+  {
     "id": "2614611f7948323e",
     "lang": "pt-BR",
     "text": "Chame um adulto!"
+  },
+  {
+    "id": "26718005f10d4b7c",
+    "lang": "en-US",
+    "text": "Two balls!"
   },
   {
     "id": "26f636c0e508ca5d",
@@ -259,9 +314,19 @@
     "text": "cup!"
   },
   {
+    "id": "2b0ac031261448ee",
+    "lang": "en-US",
+    "text": "One star!"
+  },
+  {
     "id": "2c5b47baca1fce7e",
     "lang": "en-US",
     "text": "It's a snake!"
+  },
+  {
+    "id": "2c8895bca5b832ee",
+    "lang": "en-US",
+    "text": "One, two, three, four, five!"
   },
   {
     "id": "2dd1f1f90293401e",
@@ -283,6 +348,11 @@
     "id": "30015f3a212462d8",
     "lang": "pt-BR",
     "text": "O gatinho abriu o guarda-chuva e ficou sequinho."
+  },
+  {
+    "id": "3040b16efa9eeb9b",
+    "lang": "pt-BR",
+    "text": "Vamos contar em inglês! Primeiro:"
   },
   {
     "id": "3067e1ef99950551",
@@ -416,6 +486,11 @@
     "text": "Termine uma lição para ganhar cartões!"
   },
   {
+    "id": "3ad150d8e79f6211",
+    "lang": "en-US",
+    "text": "Three apples!"
+  },
+  {
     "id": "3bb9307973f2283d",
     "lang": "en-US",
     "text": "van?"
@@ -431,6 +506,11 @@
     "lang": "en-US",
     "text": "S. S is for sun.",
     "say_as": "Ess. Ess is for sun."
+  },
+  {
+    "id": "3e0b35a977143ce6",
+    "lang": "pt-BR",
+    "text": "Vamos contar até dez em inglês!"
   },
   {
     "id": "3e3b6df188ee27c0",
@@ -495,6 +575,16 @@
     "text": "De manhã, o sol brilhava lá fora."
   },
   {
+    "id": "464a8c916c433826",
+    "lang": "en-US",
+    "text": "six?"
+  },
+  {
+    "id": "464aa6916c436454",
+    "lang": "en-US",
+    "text": "six!"
+  },
+  {
     "id": "47564871bcbfc94d",
     "lang": "pt-BR",
     "text": "Era uma vez um gatinho que foi passear na floresta."
@@ -519,6 +609,16 @@
     "lang": "en-US",
     "text": "H. H is for hat.",
     "say_as": "Aitch. Aitch is for hat."
+  },
+  {
+    "id": "48fb2bb553f1fa04",
+    "lang": "en-US",
+    "text": "one!"
+  },
+  {
+    "id": "48fb31b553f20436",
+    "lang": "en-US",
+    "text": "one?"
   },
   {
     "id": "49472d418afefab9",
@@ -567,9 +667,19 @@
     "text": "Galho um:"
   },
   {
+    "id": "4ee9f08b28dcbe32",
+    "lang": "en-US",
+    "text": "two!"
+  },
+  {
     "id": "522fba53b560f569",
     "lang": "pt-BR",
     "text": "História. Vamos!"
+  },
+  {
+    "id": "534e960ec986a9ea",
+    "lang": "pt-BR",
+    "text": "A torre cresceu!"
   },
   {
     "id": "5444e9a66da61e4c",
@@ -622,6 +732,21 @@
     "id": "5ae70f2fdf7eb84a",
     "lang": "pt-BR",
     "text": "Qual é a"
+  },
+  {
+    "id": "5b56ddce0991864b",
+    "lang": "pt-BR",
+    "text": "Você cantou os números!"
+  },
+  {
+    "id": "5d2c3d2d1bf0d657",
+    "lang": "pt-BR",
+    "text": "Vamos subir na torre!"
+  },
+  {
+    "id": "5d69dc99eba2e91b",
+    "lang": "en-US",
+    "text": "Six, seven, eight, nine, ten!"
   },
   {
     "id": "5e617bfd323a9f95",
@@ -833,6 +958,11 @@
     "text": "sun!"
   },
   {
+    "id": "6cb249767c71711b",
+    "lang": "en-US",
+    "text": "Three little apples!"
+  },
+  {
     "id": "6e9d0690c05f731e",
     "lang": "en-US",
     "text": "bear?"
@@ -874,6 +1004,11 @@
     "text": "Animals, animals, in the forest!"
   },
   {
+    "id": "75dacc8166a9b163",
+    "lang": "pt-BR",
+    "text": "No alto da torre, ele achou três maçãs."
+  },
+  {
     "id": "77473401d8e953e8",
     "lang": "pt-BR",
     "text": "Esse é o seu álbum de figurinhas!"
@@ -904,6 +1039,11 @@
     "text": "Você ganhou uma estrela!"
   },
   {
+    "id": "7b4f0756c4b530d6",
+    "lang": "pt-BR",
+    "text": "Você completou o desafio!"
+  },
+  {
     "id": "7c6ca0f401dbc23a",
     "lang": "en-US",
     "text": "T. T is for tree.",
@@ -918,6 +1058,11 @@
     "id": "7d64da098ae68cb8",
     "lang": "pt-BR",
     "text": "Esse é o ratinho. Em inglês:"
+  },
+  {
+    "id": "7dc8a01a03dd02d3",
+    "lang": "en-US",
+    "text": "four apples!"
   },
   {
     "id": "7e139e9820c1b8f2",
@@ -1115,6 +1260,11 @@
     "text": "Hoje você leu:"
   },
   {
+    "id": "954115e84dbcd267",
+    "lang": "pt-BR",
+    "text": "Vamos cantar os números em inglês! Escute e cante comigo!"
+  },
+  {
     "id": "980c9f0f1e8f3f31",
     "lang": "en-US",
     "text": "M is for moon!"
@@ -1124,6 +1274,11 @@
     "lang": "en-US",
     "text": "U is for umbrella!",
     "say_as": "You is for umbrella!"
+  },
+  {
+    "id": "9840da3b18426df8",
+    "lang": "en-US",
+    "text": "seven apples!"
   },
   {
     "id": "98992539b776c2e8",
@@ -1173,6 +1328,16 @@
     "text": "Certo ou errado?"
   },
   {
+    "id": "9d2969e40495e6f3",
+    "lang": "en-US",
+    "text": "seven!"
+  },
+  {
+    "id": "9d2987e4049619ed",
+    "lang": "en-US",
+    "text": "seven?"
+  },
+  {
     "id": "9d35cc417177df53",
     "lang": "pt-BR",
     "text": "Lição três. Vamos!"
@@ -1209,6 +1374,11 @@
     "text": "Hora da história! Primeiro, vamos lembrar as figuras."
   },
   {
+    "id": "a06d180d64e2ff3f",
+    "lang": "en-US",
+    "text": "two apples!"
+  },
+  {
     "id": "a0f838dff99862d0",
     "lang": "en-US",
     "text": "An umbrella! U is for umbrella!",
@@ -1220,10 +1390,20 @@
     "text": "Esse é o pássaro. Em inglês:"
   },
   {
+    "id": "a20196ad0097ce5a",
+    "lang": "en-US",
+    "text": "five!"
+  },
+  {
     "id": "a222ebace9203c45",
     "lang": "en-US",
     "text": "K. K is for kite.",
     "say_as": "Kay. Kay is for kite."
+  },
+  {
+    "id": "a2273029f02dcd75",
+    "lang": "en-US",
+    "text": "Two little apples!"
   },
   {
     "id": "a2eed88e9b8420ff",
@@ -1382,6 +1562,11 @@
     "say_as": "ey."
   },
   {
+    "id": "a31e4f3c147b432c",
+    "lang": "pt-BR",
+    "text": "Agora vamos aprender mais números:"
+  },
+  {
     "id": "a3d87f8ca183d4e7",
     "lang": "en-US",
     "text": "What's this? It's a frog!"
@@ -1435,6 +1620,11 @@
     "text": "Essa aventura está chegando!"
   },
   {
+    "id": "a8d5e1e366b35cde",
+    "lang": "en-US",
+    "text": "One little apple!"
+  },
+  {
     "id": "a8d6c8b0b28b387e",
     "lang": "en-US",
     "text": "V is for van!",
@@ -1444,6 +1634,16 @@
     "id": "aa0ae38b6a0302c1",
     "lang": "pt-BR",
     "text": "Hora de treinar a memória!"
+  },
+  {
+    "id": "abdfd5dfdab7e46a",
+    "lang": "en-US",
+    "text": "nine!"
+  },
+  {
+    "id": "abdfd7dfdab7e7d0",
+    "lang": "en-US",
+    "text": "nine?"
   },
   {
     "id": "ac2a1ec96a2f61c0",
@@ -1481,6 +1681,11 @@
     "id": "ae592c0a295769fa",
     "lang": "pt-BR",
     "text": "Vem! Vamos explorar a ilha!"
+  },
+  {
+    "id": "aedf3662e82804ad",
+    "lang": "en-US",
+    "text": "seven, eight, nine, ten!"
   },
   {
     "id": "afb9615188285c8e",
@@ -1529,6 +1734,11 @@
     "id": "b29a819da7d8816a",
     "lang": "pt-BR",
     "text": "Toque em cada animal e repita a frase comigo!"
+  },
+  {
+    "id": "b29b66402726042e",
+    "lang": "pt-BR",
+    "text": "Isso é"
   },
   {
     "id": "b2dd4c8549d07830",
@@ -1595,6 +1805,11 @@
     "say_as": "Aitch is for hat!"
   },
   {
+    "id": "bcb27157e51a6f42",
+    "lang": "pt-BR",
+    "text": "Quantas maçãs o gatinho achou? Toque no número!"
+  },
+  {
     "id": "bd8a92c58c149d18",
     "lang": "en-US",
     "text": "lion!"
@@ -1632,6 +1847,11 @@
     "text": "Hello, frog! Hello, snake!"
   },
   {
+    "id": "c2dd6f9a3f0286d3",
+    "lang": "pt-BR",
+    "text": "Os números lá no alto da torre:"
+  },
+  {
     "id": "c3af78817eaa0bd1",
     "lang": "pt-BR",
     "text": "Galho três: com que letra começa?"
@@ -1666,6 +1886,11 @@
     "lang": "en-US",
     "text": "P is for pig!",
     "say_as": "Pee is for pig!"
+  },
+  {
+    "id": "c99a4e8b6ec1a115",
+    "lang": "en-US",
+    "text": "ten!"
   },
   {
     "id": "ca793b0e8e9b17b8",
@@ -1787,6 +2012,11 @@
     "id": "d40bf44a51bcc56c",
     "lang": "en-US",
     "text": "Hello!"
+  },
+  {
+    "id": "d4be77d280f39355",
+    "lang": "pt-BR",
+    "text": "Mais acima, ele achou duas bolas."
   },
   {
     "id": "d5a14800b31f7d45",
@@ -1962,6 +2192,11 @@
     "text": "mouse!"
   },
   {
+    "id": "e7949f7573f27204",
+    "lang": "en-US",
+    "text": "one apple!"
+  },
+  {
     "id": "e869d84ab760e64e",
     "lang": "pt-BR",
     "text": "A árvore cresceu!"
@@ -1970,6 +2205,11 @@
     "id": "e8cd481af8b3f393",
     "lang": "pt-BR",
     "text": "Vamos subir a escada do farol?"
+  },
+  {
+    "id": "ea0e159e41642cb4",
+    "lang": "en-US",
+    "text": "three!"
   },
   {
     "id": "eaefde4189c5f7ac",
@@ -2106,5 +2346,10 @@
     "lang": "en-US",
     "text": "R is for rain!",
     "say_as": "Ar is for rain!"
+  },
+  {
+    "id": "fffb769feb0cdd82",
+    "lang": "en-US",
+    "text": "one, two, three!"
   }
 ]

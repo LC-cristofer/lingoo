@@ -25,7 +25,13 @@ export const PICTURE_IDS = [
   "orange", "pig", "queen", "rain", "sun", "tree", "umbrella", "van", "web", "box", "yoyo", "zebra", "bed",
   "bus", "cup", "fox", "hen", "map", "net",
 ] as const;
-export const artIdSchema = z.enum([...ANIMAL_IDS, ...LETTER_IDS, ...WORD_IDS, ...PICTURE_IDS]);
+/** Number cards (the numeral on a card, like the letter cards): "num-3" shows 3. */
+export const NUMBER_IDS = ["num-1", "num-2", "num-3", "num-4", "num-5", "num-6", "num-7", "num-8", "num-9", "num-10"] as const;
+/** Count cards: N small drawn apples in a tidy grid ("count-3" is three apples), no text. */
+export const COUNT_IDS = ["count-1", "count-2", "count-3", "count-4", "count-5", "count-6", "count-7", "count-8", "count-9", "count-10"] as const;
+/** Drawings made for a place's sticker (not words of the letters tree): the Torre's number star. */
+export const EXTRA_PICTURE_IDS = ["star"] as const;
+export const artIdSchema = z.enum([...ANIMAL_IDS, ...LETTER_IDS, ...WORD_IDS, ...PICTURE_IDS, ...NUMBER_IDS, ...COUNT_IDS, ...EXTRA_PICTURE_IDS]);
 export const sceneIdSchema = z.enum([
   "forest-walk",
   "forest-bear",
@@ -34,6 +40,7 @@ export const sceneIdSchema = z.enum([
   "forest-web",
   "forest-goodbye",
   "tree-room",
+  "tower-room",
 ]);
 
 const wordSchema = z.object({

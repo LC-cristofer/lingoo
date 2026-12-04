@@ -131,3 +131,46 @@ describe("the Árvore das Letras on the island", () => {
   });
 });
 
+
+describe("the Torre dos Números on the island", () => {
+  const ready: IslandStates = { ...base, numeros: "pronto" };
+  const layer = (svg: string, cls: string) => svg.match(new RegExp(`<g class="${cls}"[^>]*>`))?.[0] ?? null;
+  /** The tower's markup: from its group to the pond's (the next place). */
+  const towerOf = (island: string) => island.slice(island.indexOf('<g id="numeros">'), island.indexOf('<g transform="translate(-60 80)">'));
+  const part = (island: string, l: number) => {
+    const t = towerOf(island);
+    const from = t.indexOf(`<g class="numeros-l${l}"`);
+    const to = l === 4 ? t.length : t.indexOf(`<g class="numeros-l${l + 1}"`);
+    return t.slice(from, to);
+  };
+
+  it("ready: the tower of four number blocks and its flag, with growth layers 2 to 4 drawn but hidden at level 1", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    const tower = towerOf(island);
+    for (const n of [1, 2, 3, 4]) expect(tower).toContain(`>${n}</text>`);
+    expect(tower).not.toContain('class="sprout"');
+    for (const l of [2, 3, 4]) expect(layer(island, `numeros-l${l}`), `level ${l}`).toBe(`<g class="numeros-l${l}" opacity="0">`);
+  });
+
+  it("each growth level adds something to see: level 2 a stair of blocks 5 and 6, level 3 blocks 7-9 and bunting, level 4 a glowing 10", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    for (const n of [5, 6]) expect(part(island, 2)).toContain(`>${n}</text>`);
+    for (const n of [7, 8, 9]) expect(part(island, 3)).toContain(`>${n}</text>`);
+    expect(part(island, 3)).toContain("pennant-l3");
+    expect(part(island, 4)).toContain(">10</text>");
+    expect(part(island, 4)).toContain("url(#glowGrad)");
+  });
+
+  it("the growth markers use only the bible's colours and never Nino's orange", () => {
+    const { island } = buildIsland({ states: ready, threads: 0 });
+    const tower = towerOf(island);
+    const allowed = new Set(Object.values(PAL).filter((v) => v.startsWith("#")).map((v) => v.toLowerCase()));
+    for (const m of tower.matchAll(/#[0-9a-fA-F]{6}\b/g)) expect(allowed.has(m[0].toLowerCase()), m[0]).toBe(true);
+    expect(tower.toUpperCase()).not.toContain("#FF9F43");
+  });
+
+  it("not ready: a sprout and no growth layers", () => {
+    const { island } = buildIsland({ states: base, threads: 0 });
+    expect(island).not.toContain("numeros-l2");
+  });
+});

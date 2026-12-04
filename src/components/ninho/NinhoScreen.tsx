@@ -180,7 +180,7 @@ export function NinhoScreen() {
 
   return (
     <div className="nz-screen nn-screen" data-testid="ninho" data-side={side}>
-      <StageView scene="island" states={states} threads={threads} farolLevel={level} arvoreLevel={treeLevel} insets={insets} onStage={onStage} onViewport={onViewport} />
+      <StageView scene="island" states={states} threads={threads} farolLevel={level} arvoreLevel={treeLevel} placeLevels={Object.fromEntries(placeLevels) as Partial<Record<SimpleArea, 1 | 2 | 3 | 4>>} insets={insets} onStage={onStage} onViewport={onViewport} />
       <div className="nn-top">
         <button type="button" className="k-round k-round-glass" aria-label="Voltar para a ilha" onClick={() => router.push("/")}>
           <CloseIcon size={24} />

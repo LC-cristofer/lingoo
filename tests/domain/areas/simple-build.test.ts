@@ -68,6 +68,22 @@ describe("buildSimpleUnit", () => {
     expect(kinds).toContain("trueFalse");
   });
 
+  it("a lesson of any size (3 to 5 items) keeps its match, both true/false and its repeat inside the 12-exercise cap", () => {
+    for (const n of [3, 4, 5]) {
+      const b = structuredClone(bankJson);
+      b.unit.lessons[0].itemIds = ["apple", "ball", "cat", "dog", "egg"].slice(0, n);
+      const lesson = buildSimpleUnit(parseSimpleBank(b)).stops[1];
+      if (lesson.kind !== "lesson") throw new Error("lesson");
+      const kinds = lesson.exercises.map((e) => e.kind);
+      expect(lesson.exercises.length, `${n} items`).toBeLessThanOrEqual(12);
+      expect(kinds.filter((k) => k === "intro"), `${n} items: every item is introduced`).toHaveLength(n);
+      expect(kinds, `${n} items`).toContain("matchPairs");
+      expect(kinds, `${n} items`).toContain("tapRepeat");
+      expect(kinds.filter((k) => k === "trueFalse"), `${n} items`).toHaveLength(2);
+      expect(kinds.filter((k) => k === "adaptive").length, `${n} items`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("an item with a prompt is also asked by its prompt, answered by its answer card", () => {
     const unit = buildSimpleUnit(bank());
     const l3 = unit.stops[3];

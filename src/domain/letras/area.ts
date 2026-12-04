@@ -64,5 +64,14 @@ export type AreaLineKey = (typeof AREA_LINES)[SimpleArea][keyof (typeof AREA_LIN
 /** The pt-BR name of each simple place, as on its card. */
 export const AREA_TITLE: Record<SimpleArea, string> = { numeros: "Torre dos Números", cores: "Jardim das Cores", lago: "Lago das Descobertas" };
 
+/** The label of the way out of a stop, back to the place it was played in (the farol and the tree have their own). */
+export const AREA_BACK: Record<Area, string> = {
+  farol: "Voltar ao farol",
+  letras: "Voltar à árvore",
+  numeros: "Voltar à torre",
+  cores: "Voltar ao jardim",
+  lago: "Voltar ao lago",
+};
+
 /** The island card's button that enters a simple place. */
 export const AREA_ENTER: Record<SimpleArea, string> = { numeros: "Entrar na torre", cores: "Entrar no jardim", lago: "Ir ao lago" };

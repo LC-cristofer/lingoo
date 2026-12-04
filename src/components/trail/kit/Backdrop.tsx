@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import { isSimpleArea, type SimpleArea } from "@/domain/letras/area";
+import { AREA_BACK, isSimpleArea, type SimpleArea } from "@/domain/letras/area";
 import { AREA_INTERIORS } from "@/world/area-interiors";
 import { ARVORE_HEIGHT, ARVORE_LANDINGS, buildArvoreInterior } from "@/world/arvore-interior";
 import { FAROL_LANDINGS, buildFarolInterior } from "@/world/farol-interior";
@@ -14,6 +14,8 @@ export const LandingContext = createContext<number | null>(null);
 /** Which interior the stop screens behind "farol" backdrops show: the stop screen of a letras unit says "arvore", a simple place's its area. */
 export type InteriorId = "farol" | "arvore" | SimpleArea;
 export const InteriorContext = createContext<InteriorId>("farol");
+/** The label of the way out of a stop played in that interior ("Voltar ao farol", "Voltar à torre"…). */
+export const backLabelOf = (id: InteriorId): string => AREA_BACK[id === "arvore" ? "letras" : id];
 
 const DEFAULT_LANDING = 2;
 /** The interior is 1000 wide; the view shows a 1400-tall slice of it, centred on the landing and kept inside the wall. */

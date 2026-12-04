@@ -5,6 +5,7 @@ import letras1Json from "../../../content/units/letras-1.json";
 import letras2Json from "../../../content/units/letras-2.json";
 import letras3Json from "../../../content/units/letras-3.json";
 import letras4Json from "../../../content/units/letras-4.json";
+import numeros1Json from "../../../content/units/numeros-1.json";
 import {
   AREA_LINE_KEYS,
   parseLines,
@@ -26,6 +27,8 @@ const unitFiles: Record<string, unknown> = {
   "letras-2": letras2Json,
   "letras-3": letras3Json,
   "letras-4": letras4Json,
+  // Generated from content/areas/numeros/bank.json (npm run content:areas).
+  "numeros-1": numeros1Json,
 };
 
 // The content files are static: each is validated once, on first use, and the same object is handed out after that.

@@ -94,7 +94,7 @@ describe("NinhoScreen stickers", () => {
     fireEvent.click(slots[1]);
     const ch = getUnit("letras-2")!.stops.find((s) => s.kind === "challenge")!;
     expect(narrator.playNarration).toHaveBeenCalledWith(ch.kind === "challenge" ? ch.sticker!.name : null);
-    expect(screen.getByText("1/11")).toBeInTheDocument();
+    expect(screen.getByText("1/12")).toBeInTheDocument();
   });
 
   it("keeps the phase 1 fox sticker in a special section, saying its name", () => {

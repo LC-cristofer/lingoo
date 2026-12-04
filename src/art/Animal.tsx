@@ -40,6 +40,8 @@ import { Hen } from "./words/Hen";
 import { MapWord } from "./words/MapWord";
 import { Net } from "./words/Net";
 import { Glyph, glyphText } from "./glyphs/Glyph";
+import { CountCard, countLabel, isCountCard } from "./glyphs/NumberCards";
+import { Star } from "./words/Star";
 import { SUN, Sparkle } from "./shared";
 
 // Every animal is drawn in the same 200 × 210 space (ground shadow at y = 200, as the approved
@@ -86,11 +88,12 @@ const DRAWINGS: Partial<Record<ArtId, ComponentType>> = {
   hen: Hen,
   map: MapWord,
   net: Net,
+  star: Star,
 };
 
 /** The English word each drawing stands for: its accessible name. */
 export const ART_WORDS = Object.fromEntries(
-  artIdSchema.options.map((id) => [id, DRAWINGS[id] ? id : glyphText(id)]),
+  artIdSchema.options.map((id) => [id, DRAWINGS[id] ? id : isCountCard(id) ? countLabel(id) : glyphText(id)]),
 ) as Record<ArtId, string>;
 
 function Glow() {
@@ -125,7 +128,7 @@ export function Animal({ id, size = 200, glow = false }: { id: ArtId; size?: num
       className="art-animal"
     >
       {glow ? <Glow /> : null}
-      {Drawing ? <Drawing /> : <Glyph id={id} />}
+      {Drawing ? <Drawing /> : isCountCard(id) ? <CountCard id={id} /> : <Glyph id={id} />}
     </svg>
   );
 }

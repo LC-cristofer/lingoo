@@ -16,7 +16,7 @@ import { ExerciseView } from "./exercises/ExerciseView";
 import { AnswerTile, TileGrid } from "./kit/AnswerTile";
 import { Bubble } from "./kit/Bubble";
 import { ChunkyButton } from "./kit/ChunkyButton";
-import { Backdrop, InteriorContext } from "./kit/Backdrop";
+import { Backdrop, InteriorContext, backLabelOf } from "./kit/Backdrop";
 import { LessonTopBar } from "./kit/LessonTopBar";
 import { PlayIcon } from "./icons";
 import { NarrationText } from "./NarrationText";
@@ -139,7 +139,7 @@ export function StopClosing({ closing, words, wordIds, isChallenge = false, reco
     void narrator.playNarration([...closing, ...lines.star]);
   }, [closing, lines.star]);
   // In review mode the way out is the review list, not the map.
-  const backLabel = useContext(InteriorContext) === "arvore" ? "Voltar à árvore" : "Voltar ao farol";
+  const backLabel = backLabelOf(useContext(InteriorContext));
   const label = isChallenge ? "Continuar" : record ? backLabel : "Voltar";
   return (
     <div className="k-screen">

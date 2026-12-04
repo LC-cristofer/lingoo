@@ -269,7 +269,7 @@ describe("a simple place's return (a fake Torre dos Números)", () => {
   it("a replay opens no return (no growth, no thread); without the tower unit its stops open nothing", () => {
     expect(stopExitHref(ids[1], "done", true, false)).toBe("/");
     expect(returnPlan(progress(ids.slice(0, 3)), areas, null)).toBeNull();
-    expect(returnPlan(progress([ids[0]]), getAreaUnits()!, ids[0])).toBeNull();
+    expect(returnPlan(progress([ids[0]]), { ...getAreaUnits()!, numeros: undefined }, ids[0])).toBeNull();
   });
 
   it("playReturn: opens on the place, it grows, its thread is woven at index 2, Nino walks home along its path", async () => {

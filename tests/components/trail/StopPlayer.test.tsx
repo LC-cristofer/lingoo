@@ -27,6 +27,7 @@ vi.mock("@/components/trail/TrailProgressProvider", () => ({
 }));
 
 import { ChestReward } from "@/components/trail/ChestReward";
+import { InteriorContext } from "@/components/trail/kit/Backdrop";
 import { StopPlayer } from "@/components/trail/StopPlayer";
 import { getLines, getUnit } from "@/domain/trail/content";
 
@@ -406,5 +407,17 @@ describe("StopPlayer challenge", () => {
     render(<ChestReward stop={{ ...challenge, sticker: undefined }} lines={lines} onBack={onBack} />);
     fireEvent.click(screen.getByRole("button", { name: "Voltar ao farol" }));
     expect(onBack).toHaveBeenCalledTimes(1);
+  });
+
+  it("the way out says where it leads: the tree, the tower (a simple place), the farol by default", () => {
+    for (const [interior, label] of [["arvore", "Voltar à árvore"], ["numeros", "Voltar à torre"], ["cores", "Voltar ao jardim"], ["lago", "Voltar ao lago"]] as const) {
+      const { unmount } = render(
+        <InteriorContext.Provider value={interior}>
+          <ChestReward stop={{ ...challenge, sticker: undefined }} lines={lines} onBack={vi.fn()} />
+        </InteriorContext.Provider>,
+      );
+      expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
+      unmount();
+    }
   });
 });

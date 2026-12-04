@@ -61,10 +61,10 @@ describe("IslandScreen", () => {
     expect(ambience.stop).toHaveBeenCalled();
   });
 
-  it("carries the launch states on the pins: farol, ninho and the tree ready, the rest soon", () => {
+  it("carries the states on the pins: farol, ninho, the tree and the tower ready, the garden and the lake soon", () => {
     render(<IslandScreen mode="explore" />);
     expect(pin("Árvore das Letras")).toHaveAttribute("data-state", "pronto");
-    expect(pin("Torre dos Números")).toHaveAttribute("data-state", "futuro");
+    expect(pin("Torre dos Números")).toHaveAttribute("data-state", "pronto");
     expect(pin("Jardim das Cores")).toHaveAttribute("data-state", "futuro");
     expect(pin("Lago das Descobertas")).toHaveAttribute("data-state", "futuro");
     expect(pin("Farol das Línguas")).toHaveAttribute("data-state", "pronto");
@@ -85,7 +85,7 @@ describe("IslandScreen", () => {
 
   it("a future place says soon and plays the soon line", () => {
     render(<IslandScreen mode="explore" />);
-    fireEvent.click(pin("Torre dos Números"));
+    fireEvent.click(pin("Jardim das Cores"));
     expect(card()).toHaveTextContent("Em breve");
     expect(card()).toHaveTextContent("Um lugar novo vai nascer aqui.");
     expect(narrator.playNarration).toHaveBeenCalledWith(getLines().soonUnit);
@@ -120,7 +120,7 @@ describe("IslandScreen", () => {
 
   it("tapping the sky goes back to the whole island", () => {
     render(<IslandScreen mode="explore" />);
-    fireEvent.click(pin("Torre dos Números"));
+    fireEvent.click(pin("Jardim das Cores"));
     expect(card()).toHaveTextContent("Em breve");
     fireEvent.click(screen.getByTestId("island-sky"));
     expect(card()).toHaveTextContent("Vamos explorar?");
@@ -164,7 +164,7 @@ describe("IslandScreen", () => {
     settings = { ...defaultSettings(), motion: "auto" };
     render(<IslandScreen mode="explore" />);
     fireEvent.click(pin("Farol das Línguas"));
-    fireEvent.click(pin("Torre dos Números"));
+    fireEvent.click(pin("Jardim das Cores"));
     expect(card()).toHaveTextContent("Em breve");
     await new Promise((r) => setTimeout(r, 300));
     expect(screen.queryByRole("button", { name: "Entrar no farol" })).not.toBeInTheDocument();
@@ -175,7 +175,7 @@ describe("IslandScreen", () => {
     settings = { ...defaultSettings(), motion: "auto" };
     render(<IslandScreen mode="explore" />);
     fireEvent.click(pin("Árvore das Letras"));
-    fireEvent.click(pin("Torre dos Números"));
+    fireEvent.click(pin("Jardim das Cores"));
     expect(card()).toHaveTextContent("Em breve");
     await new Promise((r) => setTimeout(r, 300));
     expect(screen.queryByRole("button", { name: "Entrar na árvore" })).not.toBeInTheDocument();
@@ -304,7 +304,7 @@ describe("IslandScreen", () => {
 
     it("an arrival resets the card and the focus left from the last visit (a hidden route comes back)", async () => {
       const { rerender } = render(<IslandScreen mode="explore" />);
-      fireEvent.click(pin("Torre dos Números"));
+      fireEvent.click(pin("Jardim das Cores"));
       expect(card()).toHaveTextContent("Em breve");
       settings = { ...defaultSettings(), motion: "auto", openingSeen: true, lastVisit: dateKey(new Date()) }; // rebuilds the stage
       rerender(<IslandScreen mode="explore" />);

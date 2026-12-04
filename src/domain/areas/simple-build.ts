@@ -87,17 +87,17 @@ function atLeast(ctx: Ctx, items: SimpleItem[], n: number): SimpleItem[] {
 // ---- stops ----
 
 function lessonExercises(ctx: Ctx, S: SimpleItem[], seed: string): StopExercise[] {
+  // The closing exercises always fit: match, true, false, repeat. The cap is spent on them first, then the intros,
+  // then the taps (the first items keep theirs), then the prompt questions.
+  const closing: StopExercise[] = [match(S), trueFalse(ctx, S[0], true), trueFalse(ctx, S[S.length - 1], false), repeat(S)];
+  let taps = Math.max(0, Math.min(S.length, MAX_LESSON - closing.length - S.length));
+  const prompts = S.filter((i) => i.prompt).slice(0, Math.min(MAX_PROMPTS, Math.max(0, MAX_LESSON - closing.length - S.length - taps)));
   const out: StopExercise[] = [];
-  S.forEach((i, n) => out.push(intro(i), tap(ctx, i, `${seed}#tap${n}`)));
-  const prompts = S.filter((i) => i.prompt).slice(0, MAX_PROMPTS);
-  const extras: StopExercise[] = [
-    ...prompts.map((i, n) => promptTap(ctx, i, `${seed}#ask${n}`)),
-    match(S),
-    trueFalse(ctx, S[0], true),
-    trueFalse(ctx, S[S.length - 1], false),
-    repeat(S),
-  ];
-  for (const e of extras) if (out.length < MAX_LESSON) out.push(e);
+  S.forEach((i, n) => {
+    out.push(intro(i));
+    if (taps-- > 0) out.push(tap(ctx, i, `${seed}#tap${n}`));
+  });
+  out.push(...prompts.map((i, n) => promptTap(ctx, i, `${seed}#ask${n}`)), ...closing);
   return out;
 }
 

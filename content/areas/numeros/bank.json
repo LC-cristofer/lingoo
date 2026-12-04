@@ -1,0 +1,589 @@
+{
+  "area": "numeros",
+  "unit": {
+    "id": "numeros-1",
+    "title": "Numbers 1–10",
+    "banner": [
+      {
+        "lang": "pt-BR",
+        "text": "Vamos contar até dez em inglês!"
+      }
+    ],
+    "lessons": [
+      {
+        "opening": [
+          {
+            "lang": "pt-BR",
+            "text": "Vamos contar em inglês! Primeiro:"
+          },
+          {
+            "lang": "en-US",
+            "text": "one, two, three!"
+          }
+        ],
+        "itemIds": [
+          "one",
+          "two",
+          "three"
+        ]
+      },
+      {
+        "opening": [
+          {
+            "lang": "pt-BR",
+            "text": "Agora vamos aprender mais números:"
+          },
+          {
+            "lang": "en-US",
+            "text": "four, five, six!"
+          }
+        ],
+        "itemIds": [
+          "four",
+          "five",
+          "six"
+        ]
+      },
+      {
+        "opening": [
+          {
+            "lang": "pt-BR",
+            "text": "Os números lá no alto da torre:"
+          },
+          {
+            "lang": "en-US",
+            "text": "seven, eight, nine, ten!"
+          }
+        ],
+        "itemIds": [
+          "seven",
+          "eight",
+          "nine",
+          "ten"
+        ]
+      }
+    ],
+    "song": {
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Vamos cantar os números em inglês! Escute e cante comigo!"
+        }
+      ],
+      "bpm": 100,
+      "introBars": 1,
+      "lyrics": [
+        {
+          "bar": 1,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "One, two, three, four, five!"
+            }
+          ]
+        },
+        {
+          "bar": 3,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Six, seven, eight, nine, ten!"
+            }
+          ]
+        },
+        {
+          "bar": 5,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "One little apple!"
+            }
+          ],
+          "itemId": "one"
+        },
+        {
+          "bar": 7,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Two little apples!"
+            }
+          ],
+          "itemId": "two"
+        },
+        {
+          "bar": 9,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Three little apples!"
+            }
+          ],
+          "itemId": "three"
+        },
+        {
+          "bar": 11,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Now I can count to ten!"
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você cantou os números!"
+        }
+      ]
+    },
+    "story": {
+      "title": "A torre do gatinho",
+      "pages": [
+        {
+          "scene": "tower-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Dentro da torre, o gatinho achou uma estrela."
+            },
+            {
+              "lang": "en-US",
+              "text": "One star!"
+            }
+          ],
+          "hotspots": [
+            {
+              "itemId": "one",
+              "x": 0.68,
+              "y": 0.62
+            }
+          ]
+        },
+        {
+          "scene": "tower-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Mais acima, ele achou duas bolas."
+            },
+            {
+              "lang": "en-US",
+              "text": "Two balls!"
+            }
+          ],
+          "hotspots": [
+            {
+              "itemId": "one",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "itemId": "two",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        },
+        {
+          "scene": "tower-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "No alto da torre, ele achou três maçãs."
+            },
+            {
+              "lang": "en-US",
+              "text": "Three apples!"
+            }
+          ],
+          "hotspots": [
+            {
+              "itemId": "two",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "itemId": "three",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        }
+      ],
+      "question": {
+        "prompt": [
+          {
+            "lang": "pt-BR",
+            "text": "Quantas maçãs o gatinho achou? Toque no número!"
+          }
+        ],
+        "optionIds": [
+          "two",
+          "three"
+        ],
+        "answerId": "three"
+      }
+    },
+    "challenge": {
+      "itemIds": [
+        "three",
+        "five",
+        "seven",
+        "eight",
+        "ten",
+        "six",
+        "one",
+        "two",
+        "four",
+        "nine"
+      ],
+      "sticker": {
+        "art": "star",
+        "name": [
+          {
+            "lang": "en-US",
+            "text": "A number star!"
+          }
+        ]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "one",
+      "en": "one",
+      "pt": "um",
+      "art": "num-1",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "one!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "one!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "one apple!"
+        }
+      ],
+      "answerArt": "count-1"
+    },
+    {
+      "id": "two",
+      "en": "two",
+      "pt": "dois",
+      "art": "num-2",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "two!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "two!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "two apples!"
+        }
+      ],
+      "answerArt": "count-2"
+    },
+    {
+      "id": "three",
+      "en": "three",
+      "pt": "três",
+      "art": "num-3",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "three!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "three!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "three apples!"
+        }
+      ],
+      "answerArt": "count-3"
+    },
+    {
+      "id": "four",
+      "en": "four",
+      "pt": "quatro",
+      "art": "num-4",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "four!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "four!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "four apples!"
+        }
+      ],
+      "answerArt": "count-4"
+    },
+    {
+      "id": "five",
+      "en": "five",
+      "pt": "cinco",
+      "art": "num-5",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "five!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "five!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "five apples!"
+        }
+      ],
+      "answerArt": "count-5"
+    },
+    {
+      "id": "six",
+      "en": "six",
+      "pt": "seis",
+      "art": "num-6",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "six!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "six!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "six apples!"
+        }
+      ],
+      "answerArt": "count-6"
+    },
+    {
+      "id": "seven",
+      "en": "seven",
+      "pt": "sete",
+      "art": "num-7",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "seven!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "seven!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "seven apples!"
+        }
+      ],
+      "answerArt": "count-7"
+    },
+    {
+      "id": "eight",
+      "en": "eight",
+      "pt": "oito",
+      "art": "num-8",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "eight!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "eight!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "eight apples!"
+        }
+      ],
+      "answerArt": "count-8"
+    },
+    {
+      "id": "nine",
+      "en": "nine",
+      "pt": "nove",
+      "art": "num-9",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "nine!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "nine!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "nine apples!"
+        }
+      ],
+      "answerArt": "count-9"
+    },
+    {
+      "id": "ten",
+      "en": "ten",
+      "pt": "dez",
+      "art": "num-10",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "ten!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "ten!"
+        }
+      ],
+      "prompt": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque em"
+        },
+        {
+          "lang": "en-US",
+          "text": "ten apples!"
+        }
+      ],
+      "answerArt": "count-10"
+    }
+  ]
+}

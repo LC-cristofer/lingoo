@@ -86,6 +86,16 @@ describe("StoryScene", () => {
     expect(ball.style.left).toBe("68%");
   });
 
+  it("tower-room draws the wall of blocks instead of the forest, with the number cards at their hotspots", () => {
+    const { container } = render(<StoryScene scene="tower-room" hotspots={[{ wordId: "num-3", x: 0.6, y: 0.5 }]} onHotspot={() => {}} />);
+    expect(container.querySelector('[data-variant="tower-room"]')).not.toBeNull();
+    expect(container.querySelector('[data-variant="story"]')).toBeNull();
+    const fills = [...container.querySelectorAll('[data-variant="tower-room"] [fill]')].map((e) => e.getAttribute("fill"));
+    expect(fills).toContain("#C98A4B");
+    expect(fills).not.toContain("#FF9F43");
+    expect((container.querySelector('[data-hotspot="num-3"]') as HTMLElement).style.left).toBe("60%");
+  });
+
   it("shows a pond on forest-pond and a web and a cheese on forest-web", () => {
     const pond = render(<StoryScene scene="forest-pond" hotspots={[]} onHotspot={() => {}} />);
     expect(pond.container.querySelector('[data-prop="pond"]')).not.toBeNull();

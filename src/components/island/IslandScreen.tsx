@@ -626,7 +626,7 @@ export function IslandScreen({ mode = "auto", volta = null, held = false, onStag
     >
       {/* While the break overlay is up everything behind it is inert: no focus, no taps, no reading. */}
       <div className="nz-inert-wrap" inert={phase === "pause"}>
-        <StageView scene="island" states={states} threads={woven} farolLevel={level} arvoreLevel={treeLevel} insets={insets} onStage={onStageMount} onViewport={onViewport} />
+        <StageView scene="island" states={states} threads={woven} farolLevel={level} arvoreLevel={treeLevel} placeLevels={placeLevels} insets={insets} onStage={onStageMount} onViewport={onViewport} />
         <div className="nz-island-sky" data-testid="island-sky" onClick={tapWorld} />
         <span ref={zzRef} className="nz-zz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
         <Pins stage={stage} states={pinStates} glow={ready ? glow : null} onPress={(id) => void pressPlace(id)} />

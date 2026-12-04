@@ -75,6 +75,8 @@ export function AreaScreen({ area, interior }: AreaScreenProps) {
   // The camera rests on the suggested stop; with the whole unit done, on the last platform.
   const focusIndex = suggestedIndex >= 0 ? suggestedIndex : Math.max(0, stops.length - 1);
   const doneCount = statuses.filter((s) => s === "done").length;
+  // The place's growth level (1-4). The stage names its one level prop `farolLevel` (it first lit the farol's lamp); inside a
+  // simple place it drives the interior's beacon (`bigLamp`) the same way, whichever place this is.
   const level = unit ? placeLevel(p, unit) : 1;
 
   const intro: Message = { title: AREA_TITLE[area], text: unit ? `Inglês · ${unit.title}` : "" };
@@ -261,7 +263,7 @@ export function AreaScreen({ area, interior }: AreaScreenProps) {
     <div ref={rootRef} className="nz-screen ar-screen" data-area={area} data-ready={ready} data-camera={camSet ? "set" : undefined} data-testid="area">
       {hydrated && unit ? (
         <>
-          <StageView scene="area" interior={interior} farolLevel={level} insets={insets} onStage={onStage} onViewport={onViewport} />
+          <StageView scene="area" interior={interior} farolLevel={level /* the place level: see above */} insets={insets} onStage={onStage} onViewport={onViewport} />
           <div className="nz-hits">
             {stops.map((s, i) => (
               <button

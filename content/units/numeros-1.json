@@ -1,0 +1,2515 @@
+{
+  "id": "numeros-1",
+  "title": "Numbers 1–10",
+  "banner": [
+    {
+      "lang": "pt-BR",
+      "text": "Vamos contar até dez em inglês!"
+    }
+  ],
+  "words": [
+    {
+      "id": "num-1",
+      "en": "one",
+      "pt": "um",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "one!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "one!"
+        }
+      ]
+    },
+    {
+      "id": "num-2",
+      "en": "two",
+      "pt": "dois",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "two!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "two!"
+        }
+      ]
+    },
+    {
+      "id": "num-3",
+      "en": "three",
+      "pt": "três",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "three!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "three!"
+        }
+      ]
+    },
+    {
+      "id": "num-4",
+      "en": "four",
+      "pt": "quatro",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "four!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "four!"
+        }
+      ]
+    },
+    {
+      "id": "num-5",
+      "en": "five",
+      "pt": "cinco",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "five!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "five!"
+        }
+      ]
+    },
+    {
+      "id": "num-6",
+      "en": "six",
+      "pt": "seis",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "six!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "six!"
+        }
+      ]
+    },
+    {
+      "id": "num-7",
+      "en": "seven",
+      "pt": "sete",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "seven!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "seven!"
+        }
+      ]
+    },
+    {
+      "id": "num-8",
+      "en": "eight",
+      "pt": "oito",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "eight!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "eight!"
+        }
+      ]
+    },
+    {
+      "id": "num-9",
+      "en": "nine",
+      "pt": "nove",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "nine!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "nine!"
+        }
+      ]
+    },
+    {
+      "id": "num-10",
+      "en": "ten",
+      "pt": "dez",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "ten!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "ten!"
+        }
+      ]
+    },
+    {
+      "id": "count-1",
+      "en": "one",
+      "pt": "um",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "one!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "one!"
+        }
+      ]
+    },
+    {
+      "id": "count-2",
+      "en": "two",
+      "pt": "dois",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "two!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "two!"
+        }
+      ]
+    },
+    {
+      "id": "count-3",
+      "en": "three",
+      "pt": "três",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "three!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "three!"
+        }
+      ]
+    },
+    {
+      "id": "count-4",
+      "en": "four",
+      "pt": "quatro",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "four!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "four!"
+        }
+      ]
+    },
+    {
+      "id": "count-5",
+      "en": "five",
+      "pt": "cinco",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "five!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "five!"
+        }
+      ]
+    },
+    {
+      "id": "count-6",
+      "en": "six",
+      "pt": "seis",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "six!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "six!"
+        }
+      ]
+    },
+    {
+      "id": "count-7",
+      "en": "seven",
+      "pt": "sete",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "seven!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "seven!"
+        }
+      ]
+    },
+    {
+      "id": "count-8",
+      "en": "eight",
+      "pt": "oito",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "eight!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "eight!"
+        }
+      ]
+    },
+    {
+      "id": "count-10",
+      "en": "ten",
+      "pt": "dez",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "ten!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "pt-BR",
+          "text": "Toque no"
+        },
+        {
+          "lang": "en-US",
+          "text": "ten!"
+        }
+      ]
+    },
+    {
+      "id": "star",
+      "en": "A number star!",
+      "pt": "figurinha",
+      "say": [
+        {
+          "lang": "en-US",
+          "text": "A number star!"
+        }
+      ],
+      "ask": [
+        {
+          "lang": "en-US",
+          "text": "A number star!"
+        }
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "kind": "song",
+      "id": "numeros-1/song",
+      "title": "Música",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Vamos cantar os números em inglês! Escute e cante comigo!"
+        }
+      ],
+      "bpm": 100,
+      "introBars": 1,
+      "lyrics": [
+        {
+          "bar": 1,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "One, two, three, four, five!"
+            }
+          ]
+        },
+        {
+          "bar": 3,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Six, seven, eight, nine, ten!"
+            }
+          ]
+        },
+        {
+          "bar": 5,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "One little apple!"
+            }
+          ],
+          "wordId": "num-1"
+        },
+        {
+          "bar": 7,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Two little apples!"
+            }
+          ],
+          "wordId": "num-2"
+        },
+        {
+          "bar": 9,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Three little apples!"
+            }
+          ],
+          "wordId": "num-3"
+        },
+        {
+          "bar": 11,
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "Now I can count to ten!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "listenTap",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque no"
+            },
+            {
+              "lang": "en-US",
+              "text": "one!"
+            }
+          ],
+          "optionIds": [
+            "num-1",
+            "num-10"
+          ],
+          "answerId": "num-1"
+        },
+        {
+          "kind": "listenTap",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque no"
+            },
+            {
+              "lang": "en-US",
+              "text": "two!"
+            }
+          ],
+          "optionIds": [
+            "num-2",
+            "num-10"
+          ],
+          "answerId": "num-2"
+        },
+        {
+          "kind": "listenTap",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque no"
+            },
+            {
+              "lang": "en-US",
+              "text": "three!"
+            }
+          ],
+          "optionIds": [
+            "num-10",
+            "num-3"
+          ],
+          "answerId": "num-3"
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você cantou os números!"
+        }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "id": "numeros-1/lesson-1",
+      "title": "Lição 1",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Vamos contar em inglês! Primeiro:"
+        },
+        {
+          "lang": "en-US",
+          "text": "one, two, three!"
+        }
+      ],
+      "wordIds": [
+        "num-1",
+        "num-2",
+        "num-3"
+      ],
+      "exercises": [
+        {
+          "kind": "intro",
+          "wordId": "num-1",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "one!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "one!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-1"
+              ],
+              "answerId": "num-1"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "one!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-1",
+                "num-2"
+              ],
+              "answerId": "num-1"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "one!"
+                }
+              ],
+              "optionIds": [
+                "num-1",
+                "num-10",
+                "num-3",
+                "num-2"
+              ],
+              "answerId": "num-1"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "num-2",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "two!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "two!"
+                }
+              ],
+              "optionIds": [
+                "num-2",
+                "num-10"
+              ],
+              "answerId": "num-2"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "two!"
+                }
+              ],
+              "optionIds": [
+                "num-1",
+                "num-10",
+                "num-2"
+              ],
+              "answerId": "num-2"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "two!"
+                }
+              ],
+              "optionIds": [
+                "num-2",
+                "num-1",
+                "num-10",
+                "num-3"
+              ],
+              "answerId": "num-2"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "num-3",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "three!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "three!"
+                }
+              ],
+              "optionIds": [
+                "num-3",
+                "num-10"
+              ],
+              "answerId": "num-3"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "three!"
+                }
+              ],
+              "optionIds": [
+                "num-3",
+                "num-10",
+                "num-2"
+              ],
+              "answerId": "num-3"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "three!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-2",
+                "num-3",
+                "num-4"
+              ],
+              "answerId": "num-3"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "one apple!"
+                }
+              ],
+              "optionIds": [
+                "count-1",
+                "count-10"
+              ],
+              "answerId": "count-1"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "one apple!"
+                }
+              ],
+              "optionIds": [
+                "count-10",
+                "count-2",
+                "count-1"
+              ],
+              "answerId": "count-1"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "one apple!"
+                }
+              ],
+              "optionIds": [
+                "count-10",
+                "count-2",
+                "count-1",
+                "count-3"
+              ],
+              "answerId": "count-1"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "two apples!"
+                }
+              ],
+              "optionIds": [
+                "count-10",
+                "count-2"
+              ],
+              "answerId": "count-2"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "two apples!"
+                }
+              ],
+              "optionIds": [
+                "count-1",
+                "count-10",
+                "count-2"
+              ],
+              "answerId": "count-2"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "two apples!"
+                }
+              ],
+              "optionIds": [
+                "count-2",
+                "count-1",
+                "count-3",
+                "count-10"
+              ],
+              "answerId": "count-2"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "num-1",
+            "num-2",
+            "num-3"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "num-1",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "one?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "num-3",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "four?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "num-1",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "one!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-2",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "two!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-3",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "three!"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Hoje você aprendeu:"
+        },
+        {
+          "lang": "en-US",
+          "text": "one, two, three!"
+        }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "id": "numeros-1/lesson-2",
+      "title": "Lição 2",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Agora vamos aprender mais números:"
+        },
+        {
+          "lang": "en-US",
+          "text": "four, five, six!"
+        }
+      ],
+      "wordIds": [
+        "num-4",
+        "num-5",
+        "num-6"
+      ],
+      "exercises": [
+        {
+          "kind": "intro",
+          "wordId": "num-4",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "four!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "four!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-4"
+              ],
+              "answerId": "num-4"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "four!"
+                }
+              ],
+              "optionIds": [
+                "num-3",
+                "num-4",
+                "num-10"
+              ],
+              "answerId": "num-4"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "four!"
+                }
+              ],
+              "optionIds": [
+                "num-4",
+                "num-3",
+                "num-5",
+                "num-10"
+              ],
+              "answerId": "num-4"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "num-5",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "five!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "five!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-5"
+              ],
+              "answerId": "num-5"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "five!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-5",
+                "num-4"
+              ],
+              "answerId": "num-5"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "five!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-4",
+                "num-6",
+                "num-5"
+              ],
+              "answerId": "num-5"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "num-6",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "six!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "six!"
+                }
+              ],
+              "optionIds": [
+                "num-1",
+                "num-6"
+              ],
+              "answerId": "num-6"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "six!"
+                }
+              ],
+              "optionIds": [
+                "num-6",
+                "num-1",
+                "num-5"
+              ],
+              "answerId": "num-6"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "six!"
+                }
+              ],
+              "optionIds": [
+                "num-5",
+                "num-6",
+                "num-7",
+                "num-1"
+              ],
+              "answerId": "num-6"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "four apples!"
+                }
+              ],
+              "optionIds": [
+                "count-10",
+                "count-4"
+              ],
+              "answerId": "count-4"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "four apples!"
+                }
+              ],
+              "optionIds": [
+                "count-3",
+                "count-10",
+                "count-4"
+              ],
+              "answerId": "count-4"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "four apples!"
+                }
+              ],
+              "optionIds": [
+                "count-10",
+                "count-5",
+                "count-3",
+                "count-4"
+              ],
+              "answerId": "count-4"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "five apples!"
+                }
+              ],
+              "optionIds": [
+                "count-5",
+                "count-10"
+              ],
+              "answerId": "count-5"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "five apples!"
+                }
+              ],
+              "optionIds": [
+                "count-5",
+                "count-4",
+                "count-10"
+              ],
+              "answerId": "count-5"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "five apples!"
+                }
+              ],
+              "optionIds": [
+                "count-10",
+                "count-4",
+                "count-5",
+                "count-6"
+              ],
+              "answerId": "count-5"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "num-4",
+            "num-5",
+            "num-6"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "num-4",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "four?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "num-6",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "seven?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "num-4",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "four!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-5",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "five!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-6",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "six!"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Hoje você aprendeu:"
+        },
+        {
+          "lang": "en-US",
+          "text": "four, five, six!"
+        }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "id": "numeros-1/lesson-3",
+      "title": "Lição 3",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Os números lá no alto da torre:"
+        },
+        {
+          "lang": "en-US",
+          "text": "seven, eight, nine, ten!"
+        }
+      ],
+      "wordIds": [
+        "num-7",
+        "num-8",
+        "num-9",
+        "num-10"
+      ],
+      "exercises": [
+        {
+          "kind": "intro",
+          "wordId": "num-7",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "seven!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "seven!"
+                }
+              ],
+              "optionIds": [
+                "num-7",
+                "num-1"
+              ],
+              "answerId": "num-7"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "seven!"
+                }
+              ],
+              "optionIds": [
+                "num-7",
+                "num-8",
+                "num-1"
+              ],
+              "answerId": "num-7"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "seven!"
+                }
+              ],
+              "optionIds": [
+                "num-1",
+                "num-6",
+                "num-8",
+                "num-7"
+              ],
+              "answerId": "num-7"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "num-8",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "eight!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "eight!"
+                }
+              ],
+              "optionIds": [
+                "num-8",
+                "num-1"
+              ],
+              "answerId": "num-8"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "eight!"
+                }
+              ],
+              "optionIds": [
+                "num-9",
+                "num-8",
+                "num-1"
+              ],
+              "answerId": "num-8"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "eight!"
+                }
+              ],
+              "optionIds": [
+                "num-7",
+                "num-8",
+                "num-1",
+                "num-9"
+              ],
+              "answerId": "num-8"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "num-9",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "nine!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "nine!"
+                }
+              ],
+              "optionIds": [
+                "num-9",
+                "num-1"
+              ],
+              "answerId": "num-9"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "nine!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-1",
+                "num-9"
+              ],
+              "answerId": "num-9"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "nine!"
+                }
+              ],
+              "optionIds": [
+                "num-1",
+                "num-9",
+                "num-10",
+                "num-8"
+              ],
+              "answerId": "num-9"
+            }
+          ]
+        },
+        {
+          "kind": "intro",
+          "wordId": "num-10",
+          "say": [
+            {
+              "lang": "en-US",
+              "text": "ten!"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "ten!"
+                }
+              ],
+              "optionIds": [
+                "num-1",
+                "num-10"
+              ],
+              "answerId": "num-10"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "ten!"
+                }
+              ],
+              "optionIds": [
+                "num-9",
+                "num-10",
+                "num-1"
+              ],
+              "answerId": "num-10"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "ten!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-9",
+                "num-8",
+                "num-1"
+              ],
+              "answerId": "num-10"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "num-7",
+            "num-8",
+            "num-9",
+            "num-10"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "num-7",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "seven?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "num-10",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "nine?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "num-7",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "seven!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-8",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "eight!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-9",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "nine!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-10",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "ten!"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Hoje você aprendeu:"
+        },
+        {
+          "lang": "en-US",
+          "text": "seven, eight, nine, ten!"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "id": "numeros-1/story",
+      "title": "A torre do gatinho",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "Hora da história! Primeiro, vamos lembrar as figuras."
+        }
+      ],
+      "warmup": {
+        "kind": "matchPairs",
+        "prompt": [
+          {
+            "lang": "pt-BR",
+            "text": "Ligue cada figura à palavra!"
+          }
+        ],
+        "wordIds": [
+          "num-1",
+          "num-2",
+          "num-3"
+        ]
+      },
+      "pages": [
+        {
+          "scene": "tower-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Dentro da torre, o gatinho achou uma estrela."
+            },
+            {
+              "lang": "en-US",
+              "text": "One star!"
+            }
+          ],
+          "hotspots": [
+            {
+              "wordId": "num-1",
+              "x": 0.68,
+              "y": 0.62
+            }
+          ]
+        },
+        {
+          "scene": "tower-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Mais acima, ele achou duas bolas."
+            },
+            {
+              "lang": "en-US",
+              "text": "Two balls!"
+            }
+          ],
+          "hotspots": [
+            {
+              "wordId": "num-1",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "wordId": "num-2",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        },
+        {
+          "scene": "tower-room",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "No alto da torre, ele achou três maçãs."
+            },
+            {
+              "lang": "en-US",
+              "text": "Three apples!"
+            }
+          ],
+          "hotspots": [
+            {
+              "wordId": "num-2",
+              "x": 0.5,
+              "y": 0.74
+            },
+            {
+              "wordId": "num-3",
+              "x": 0.74,
+              "y": 0.6
+            }
+          ]
+        }
+      ],
+      "question": {
+        "kind": "listenTap",
+        "prompt": [
+          {
+            "lang": "pt-BR",
+            "text": "Quantas maçãs o gatinho achou? Toque no número!"
+          }
+        ],
+        "optionIds": [
+          "num-2",
+          "num-3"
+        ],
+        "answerId": "num-3"
+      },
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Well done!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você ouviu uma história em inglês!"
+        }
+      ]
+    },
+    {
+      "kind": "challenge",
+      "id": "numeros-1/challenge",
+      "title": "Desafio",
+      "opening": [
+        {
+          "lang": "pt-BR",
+          "text": "É hora do desafio! Mostre tudo o que você aprendeu!"
+        }
+      ],
+      "wordIds": [
+        "num-3",
+        "num-5",
+        "num-7",
+        "num-8",
+        "num-10",
+        "num-6"
+      ],
+      "exercises": [
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "one!"
+                }
+              ],
+              "optionIds": [
+                "num-1",
+                "num-10"
+              ],
+              "answerId": "num-1"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "one!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-1",
+                "num-2"
+              ],
+              "answerId": "num-1"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "one!"
+                }
+              ],
+              "optionIds": [
+                "num-2",
+                "num-10",
+                "num-3",
+                "num-1"
+              ],
+              "answerId": "num-1"
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "five apples!"
+                }
+              ],
+              "optionIds": [
+                "count-10",
+                "count-5"
+              ],
+              "answerId": "count-5"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "five apples!"
+                }
+              ],
+              "optionIds": [
+                "count-10",
+                "count-4",
+                "count-5"
+              ],
+              "answerId": "count-5"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "five apples!"
+                }
+              ],
+              "optionIds": [
+                "count-5",
+                "count-4",
+                "count-6",
+                "count-10"
+              ],
+              "answerId": "count-5"
+            }
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "num-6",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "six?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": true
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "two!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-2"
+              ],
+              "answerId": "num-2"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "two!"
+                }
+              ],
+              "optionIds": [
+                "num-2",
+                "num-1",
+                "num-10"
+              ],
+              "answerId": "num-2"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "two!"
+                }
+              ],
+              "optionIds": [
+                "num-3",
+                "num-2",
+                "num-10",
+                "num-1"
+              ],
+              "answerId": "num-2"
+            }
+          ]
+        },
+        {
+          "kind": "matchPairs",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Ligue cada figura à palavra!"
+            }
+          ],
+          "wordIds": [
+            "num-3",
+            "num-8",
+            "num-7",
+            "num-10"
+          ]
+        },
+        {
+          "kind": "trueFalse",
+          "wordId": "num-8",
+          "say": [
+            {
+              "lang": "pt-BR",
+              "text": "Isso é"
+            },
+            {
+              "lang": "en-US",
+              "text": "nine?"
+            },
+            {
+              "lang": "pt-BR",
+              "text": "Certo ou errado?"
+            }
+          ],
+          "isTrue": false
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "seven apples!"
+                }
+              ],
+              "optionIds": [
+                "count-7",
+                "count-1"
+              ],
+              "answerId": "count-7"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "seven apples!"
+                }
+              ],
+              "optionIds": [
+                "count-6",
+                "count-7",
+                "count-1"
+              ],
+              "answerId": "count-7"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque em"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "seven apples!"
+                }
+              ],
+              "optionIds": [
+                "count-7",
+                "count-1",
+                "count-6",
+                "count-8"
+              ],
+              "answerId": "count-7"
+            }
+          ]
+        },
+        {
+          "kind": "tapRepeat",
+          "prompt": [
+            {
+              "lang": "pt-BR",
+              "text": "Toque em cada figura e repita comigo!"
+            }
+          ],
+          "items": [
+            {
+              "wordId": "num-1",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "one!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-5",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "five!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-6",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "six!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-2",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "two!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-3",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "three!"
+                }
+              ]
+            },
+            {
+              "wordId": "num-8",
+              "say": [
+                {
+                  "lang": "en-US",
+                  "text": "eight!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "adaptive",
+          "levels": [
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "ten!"
+                }
+              ],
+              "optionIds": [
+                "num-1",
+                "num-10"
+              ],
+              "answerId": "num-10"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "ten!"
+                }
+              ],
+              "optionIds": [
+                "num-1",
+                "num-10",
+                "num-9"
+              ],
+              "answerId": "num-10"
+            },
+            {
+              "kind": "listenTap",
+              "prompt": [
+                {
+                  "lang": "pt-BR",
+                  "text": "Toque no"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "ten!"
+                }
+              ],
+              "optionIds": [
+                "num-10",
+                "num-9",
+                "num-8",
+                "num-1"
+              ],
+              "answerId": "num-10"
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "lang": "en-US",
+          "text": "Great job!"
+        },
+        {
+          "lang": "pt-BR",
+          "text": "Você completou o desafio!"
+        }
+      ],
+      "sticker": {
+        "id": "sticker-numeros-star",
+        "art": "star",
+        "name": [
+          {
+            "lang": "en-US",
+            "text": "A number star!"
+          }
+        ]
+      }
+    }
+  ]
+}

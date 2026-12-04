@@ -5,7 +5,7 @@ import { useSettings } from "@/components/nestoy/SettingsProvider";
 import { LAUNCH_STATES } from "@/domain/nestoy/island-view";
 import type { AreaInterior } from "@/world/area-interiors";
 import type { Viewport } from "@/world/camera";
-import type { IslandStates, Threads } from "@/world/island";
+import type { IslandStates, PlaceId, Threads } from "@/world/island";
 import { createStage, type Stage } from "@/world/stage";
 
 export type StageInsets = { top: number; bottom: number; left?: number; right?: number };
@@ -20,6 +20,8 @@ type StageViewProps = {
   farolLevel: 1 | 2 | 3 | 4;
   /** The Árvore das Letras' growth on the island (read when the stage is built; the return animates it itself). */
   arvoreLevel?: 1 | 2 | 3 | 4;
+  /** The simple places' growth on the island (read when the stage is built, so the island opens already grown). */
+  placeLevels?: Partial<Record<PlaceId, 1 | 2 | 3 | 4>>;
   /** What the UI over the world covers, in px: the camera keeps its subject between them. */
   insets: StageInsets;
   /** The live stage once mounted, and null once destroyed. */
@@ -59,15 +61,15 @@ export function useSideLayout(): boolean {
 }
 
 /** A full-bleed host for the world stage: builds it, keeps its viewport in step with the box, destroys it on unmount. */
-export function StageView({ scene, interior, states = LAUNCH_STATES, threads = 0, farolLevel, arvoreLevel = 1, insets, onStage, onViewport }: StageViewProps) {
+export function StageView({ scene, interior, states = LAUNCH_STATES, threads = 0, farolLevel, arvoreLevel = 1, placeLevels, insets, onStage, onViewport }: StageViewProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<Stage | null>(null);
   const reduced = useReducedMotion();
   const { hydrated } = useSettings();
   // Latest props for the long-lived callbacks below.
-  const live = useRef({ insets, onStage, onViewport, states, threads, farolLevel, arvoreLevel, interior });
+  const live = useRef({ insets, onStage, onViewport, states, threads, farolLevel, arvoreLevel, placeLevels, interior });
   useEffect(() => {
-    live.current = { insets, onStage, onViewport, states, threads, farolLevel, arvoreLevel, interior };
+    live.current = { insets, onStage, onViewport, states, threads, farolLevel, arvoreLevel, placeLevels, interior };
   });
   const push = useRef<() => void>(() => {});
   const statesKey = JSON.stringify(states);
@@ -77,8 +79,8 @@ export function StageView({ scene, interior, states = LAUNCH_STATES, threads = 0
     const host = hostRef.current;
     // Until the stored settings are in, `reduced` is a guess: building now would mean a second build when it flips.
     if (!host || !hydrated) return;
-    const { states: st, threads: th, farolLevel: lv, arvoreLevel: av, interior: inside } = live.current;
-    const stage = createStage(host, { scene, states: st, threads: th, farolLevel: lv, arvoreLevel: av, reduced, interior: inside });
+    const { states: st, threads: th, farolLevel: lv, arvoreLevel: av, placeLevels: pl, interior: inside } = live.current;
+    const stage = createStage(host, { scene, states: st, threads: th, farolLevel: lv, arvoreLevel: av, placeLevels: pl, reduced, interior: inside });
     stageRef.current = stage;
     const sync = () => {
       const { insets: i, onViewport: cb } = live.current;

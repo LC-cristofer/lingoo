@@ -6,7 +6,7 @@ import { Sticker } from "@/art/scenes/Sticker";
 import { narrator } from "@/audio/narrator";
 import type { Lines, LessonStop } from "@/domain/trail/schema";
 import { ChunkyButton } from "./kit/ChunkyButton";
-import { Backdrop, InteriorContext } from "./kit/Backdrop";
+import { Backdrop, InteriorContext, backLabelOf } from "./kit/Backdrop";
 import { NarrationText } from "./NarrationText";
 
 type ChestRewardProps = {
@@ -19,7 +19,7 @@ type ChestRewardProps = {
 export function ChestReward({ stop, lines, onBack }: ChestRewardProps) {
   const [open, setOpen] = useState(false);
   const sticker = stop.sticker;
-  const back = useContext(InteriorContext) === "arvore" ? "Voltar à árvore" : "Voltar ao farol";
+  const back = backLabelOf(useContext(InteriorContext));
 
   useEffect(() => {
     void narrator.playNarration(lines.chestPrompt);

@@ -28,9 +28,12 @@ describe("the area registry", () => {
   it("the path accepts every area; the simple places' lines are optional", () => {
     const path = parsePath([{ unitId: "numeros-1", title: "Numbers 1–10", icon: "🔢", hasContent: true, area: "numeros" }]);
     expect(path[0]).toMatchObject({ area: "numeros", island: "descoberta" });
-    const lines = parseLines(linesJson);
+    // (the Torre's lines are recorded now: leave them out to see a place without its lines)
+    const { placeNumeros: _place, numerosClimb: _climb, numerosGrew: _grew, ...bare } = linesJson;
+    void [_place, _climb, _grew];
+    const lines = parseLines(bare);
     expect(lines.placeNumeros).toBeUndefined();
-    const withLine = parseLines({ ...linesJson, placeNumeros: [{ lang: "pt-BR", text: "Essa é a Torre dos Números!" }] });
+    const withLine = parseLines({ ...bare, placeNumeros: [{ lang: "pt-BR", text: "Essa é a Torre dos Números!" }] });
     expect(withLine[AREA_LINES.numeros.place]).toEqual([{ lang: "pt-BR", text: "Essa é a Torre dos Números!" }]);
   });
 });
